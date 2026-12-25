@@ -59,7 +59,6 @@ The page sets these at runtime as `--c-ink-a`, `--c-ink-b`, `--c-ink-a-text` and
 **Type tints go on small type only:**
 - the issue number;
 - "Cem's pick";
-- album category tags;
 - "Shared thread" lines.
 
 **Body text** is always `--c-ink` or `--c-ink-2`. Text is never set in ink on ink.
@@ -218,3 +217,5 @@ From 640px up, all of these are aligned or hidden, and shader misregistration dr
 - **Without WebGL:** the same two screens are drawn as Canvas 2D arcs, as a still.
 - **Back-issue covers:** painted once by an offscreen renderer.
 - **Text:** the shader never sits behind text. The canvases are `aria-hidden`, and the figure caption describes the cover.
+
+**Albums carry no category tags** (owner, 2026-12-25): no new/old/classic labels.

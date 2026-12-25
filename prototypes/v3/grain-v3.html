@@ -328,7 +328,7 @@ dialog.sheet[open]{animation:sheet-up var(--m-sheet) ease-out}
     <div class="brk" aria-hidden="true"></div>
     <section class="sec" id="albums" aria-labelledby="albums-h">
       <h2 id="albums-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> Albums of the week</h2>
-      <p class="sec-sub">New, old and classic records, with a line on where to start. Where a record leads to a room in town, it says so.</p>
+      <p class="sec-sub">Records worth your week, with a line on where to start. Where a record leads to a room in town, it says so.</p>
       <ol id="albums-list"></ol>
     </section>
 
@@ -836,7 +836,7 @@ window.CMV_DATA = {"as_of":"2026-12-25","week":{"id":"2026-w52","starts":"2026-1
       var year = a.year_original + (a.reissue ? ' (reissued ' + a.reissue.year + ')' : '');
       var listen = a.links.apple || a.links.official;
       return '<li class="al al-' + esc(a.category) + '">' +
-        '<div class="al-side"><p class="al-tag">' + esc(a.category) + '</p><p class="al-meta">' + esc(a.label) + ' · ' + esc(year) + '</p></div>' +
+        '<div class="al-side"><p class="al-meta">' + esc(a.label) + ' · ' + esc(year) + '</p></div>' +
         '<div class="al-body">' +
         '<h3 class="al-h"><span class="al-artist">' + esc(a.artist) + '</span> <span class="al-title">' + esc(a.title) + '</span></h3>' +
         '<p class="al-cue">' + esc(a.blurb) + '</p>' + rooms +
