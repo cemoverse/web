@@ -21,28 +21,32 @@ The system rests on three ideas:
 | `--c-scrim` | `rgba(20,21,23,.5)` | `rgba(0,0,0,.6)` | Backdrop behind the credits sheet. Flat, no blur. |
 | `--c-blend` | `multiply` | `screen` | How ink marks overprint each other. |
 
-### Riso inks
+### Riso inks and the weekly rotation
 
-| Ink | Bucket | Full ink (marks) | Type tint, light | Type tint, dark |
-|---|---|---|---|---|
-| Blue | jazz | `#0078BF` | `#00598F` | `#5FB2F0` |
-| Green | drone | `#00A95C` | `#00703D` | `#3FD58A` |
-| Fluorescent Pink | club | `#FF48B0` | `#B0136F` | `#FF7CC4` |
-| Orange | diaspora | `#FF6C2F` | `#A83800` | `#FF8A57` |
+20 two-ink combos rotate one per week: combo = (ISO week + 8) mod 20, so 2026-w52 is combo 1. The page sets `--c-ink-a`, `--c-ink-b`, `--c-ink-a-text` and `--c-ink-b-text` at runtime. Type tints are computed so each ink's text version passes 4.6:1 on paper and surface in both themes; hex values live in the page's `INKS` table.
 
-The page sets these at runtime as `--c-ink-a`, `--c-ink-b`, `--c-ink-a-text` and `--c-ink-b-text`.
-
-### Ink-picking rule
-
-1. Map every genre tag on the week's events into four buckets, using these regexes:
-   - jazz: `jazz|bop|ensemble|trumpet|harp|vocal`
-   - drone: `drone|experimental|film|ambient|minimal|noise`
-   - club: `house|club|dance|dj|disco|techno`
-   - diaspora: `persian|diaspora|brazil|latin|cumbia|colombian|dominican`
-
-   A tag can count toward more than one bucket.
-2. **Ink A** is the largest bucket and **ink B** the second largest. Ties go to bucket order: jazz, drone, club, diaspora.
-3. Week 52 comes out as jazz 38%, club 33%, so Blue and Fluorescent Pink.
+| # | Ink A | Ink B |
+|---|---|---|
+| 1 | Blue | Fluorescent Pink |
+| 2 | Teal | Orange |
+| 3 | Federal Blue | Sunflower |
+| 4 | Burgundy | Mint |
+| 5 | Green | Bright Red |
+| 6 | Purple | Yellow |
+| 7 | Medium Blue | Fluorescent Orange |
+| 8 | Hunter Green | Scarlet |
+| 9 | Aqua | Burgundy |
+| 10 | Violet | Kelly Green |
+| 11 | Marine Red | Cornflower |
+| 12 | Moss | Fluorescent Pink |
+| 13 | Brown | Aqua |
+| 14 | Federal Blue | Orange |
+| 15 | Blue | Sunflower |
+| 16 | Green | Purple |
+| 17 | Burgundy | Sunflower |
+| 18 | Cornflower | Brown |
+| 19 | Kelly Green | Federal Blue |
+| 20 | Orange | Violet |
 
 ### Where ink may go
 
