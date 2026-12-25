@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cemoverse · Guide</title>
+<meta name="description" content="A Cemoverse guide: a short, hand-picked list of NYC shows around one moment.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Mono:wght@400&display=swap">
+<style>
+/* Shared with grain-v3.html (copied so this page stands alone): tokens, base, masthead, cover, sections, rows. */
+/* ===== tokens (mirrors grain-v3-tokens.md) ===== */
+:root{
+  --f-text:"Bricolage Grotesque",Arial,sans-serif;
+  --f-mono:"DM Mono","Courier New",monospace;
+  --b:.9375rem;
+  --t--1:calc(var(--b) / 1.2);
+  --t-0:var(--b);
+  --t-1:calc(var(--b) * 1.2);
+  --t-2:calc(var(--b) * 1.44);
+  --t-3:calc(var(--b) * 1.728);
+  --t-display:min(calc(var(--b) * 2.488), 2.4rem);
+  --lh-tight:1.15; --lh-text:1.5; --lh-prose:1.55;
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.25rem; --s-6:1.5rem; --s-7:2rem; --s-8:3rem; --s-9:4rem;
+  --r:0;
+  --m-fast:120ms; --m-sheet:240ms; --m-breath:10s;
+  --focus-w:3px; --focus-o:2px;
+  --rule-heavy:3px;
+  --tap:2.75rem;
+  --mk-s:.75rem; --mk-m:1.25rem;
+  --measure:68ch; --page:70rem; --gutter:1rem;
+  /* set per issue from the data; week-52 defaults */
+  --c-ink-a:#0078BF; --c-ink-b:#FF48B0; --c-ink-a-text:#0068A6; --c-ink-b-text:#C40070;
+}
+[data-theme="light"]{
+  --c-bg:#EEF0F1; --c-surface:#E2E5E7; --c-ink:#141517; --c-ink-2:#4A4E53; --c-rule:#BAC0C5;
+  --c-focus:#141517; --c-blend:multiply; --c-scrim:rgba(20,21,23,.5);
+}
+[data-theme="dark"]{
+  --c-bg:#0D0D0E; --c-surface:#19191B; --c-ink:#ECEDEE; --c-ink-2:#A6A9AD; --c-rule:#2E2F32;
+  --c-focus:#ECEDEE; --c-blend:screen; --c-scrim:rgba(0,0,0,.6);
+  --c-ink-a-text:#0088D9; --c-ink-b-text:#FF4AB1;
+}
+@media (min-width:40rem){:root{--b:1rem; --gutter:2.5rem}}
+
+/* ===== base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--jump-h, 5.75rem) + var(--s-2))}
+body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 var(--t-0)/var(--lh-text) var(--f-text);font-optical-sizing:auto;overflow-x:hidden;overflow-wrap:break-word}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:var(--c-ink-a-text)}
+a:hover{text-decoration-color:var(--c-ink-b-text)}
+button{border-radius:var(--r)}
+img,canvas,svg{display:block;max-width:100%}
+:focus-visible{outline:var(--focus-w) solid var(--c-focus);outline-offset:var(--focus-o)}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--s-3);top:-4rem;z-index:20;background:var(--c-ink);color:var(--c-bg);padding:var(--s-2) var(--s-3)}
+.skip:focus{top:var(--s-3)}
+.wrap{max-width:var(--page);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.ia{fill:var(--c-ink-a)}
+.ib{fill:var(--c-ink-b);mix-blend-mode:var(--c-blend)}
+.sa{stroke:var(--c-ink-a)} .sb{stroke:var(--c-ink-b);mix-blend-mode:var(--c-blend)}
+.ink-b-key .ib{stroke:var(--c-ink-a);stroke-width:1px;vector-effect:non-scaling-stroke}
+.noscript{padding:var(--s-4)}
+
+/* ===== masthead ===== */
+.mast{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);padding-top:var(--s-3);padding-bottom:var(--s-3);border-bottom:2px solid var(--c-ink)}
+.brand{font:600 var(--t-1)/1 var(--f-text);letter-spacing:-.01em;text-decoration:none}
+.mast-sub{margin:0;flex:1 1 12rem;font-size:var(--t--1);color:var(--c-ink-2)}
+.theme{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink);background:none;border:2px solid var(--c-ink);min-height:var(--tap);padding:0 var(--s-3);display:inline-flex;gap:var(--s-2);align-items:center;cursor:pointer}
+.theme-box{width:var(--mk-s);height:var(--mk-s);border:2px solid currentColor}
+.theme[aria-pressed="true"] .theme-box{background:var(--c-ink-b)}
+
+/* ===== cover: the one display moment ===== */
+.cover{display:grid;gap:var(--s-6);padding-top:var(--s-6);padding-bottom:var(--s-7)}
+.print{margin:0}
+.print canvas{width:100%;aspect-ratio:5/4;height:auto;background:var(--c-surface);border:2px solid var(--c-ink)}
+.print-reg{display:flex;margin-top:var(--s-2)}
+.reg{position:relative;flex:none;width:var(--mk-s);height:var(--mk-s)}
+.reg svg{position:absolute;inset:0;width:var(--mk-s);height:var(--mk-s);fill:none;stroke-width:1.5}
+.issue{margin:0;font:700 var(--t-display)/1 var(--f-text);letter-spacing:-.02em}
+.issue-n{position:relative;display:inline-block;color:var(--c-ink-a-text)}
+.issue-dates{margin:var(--s-2) 0 0;font:600 var(--t-2)/1.2 var(--f-text)}
+.issue-count{margin:var(--s-2) 0 0;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.lede{margin:var(--s-5) 0 0;max-width:var(--measure)}
+.lede p{margin:0}
+.lede-t{font:400 var(--t-1)/1.45 var(--f-text)}
+.byline{margin-top:var(--s-1)!important;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.cal{margin:var(--s-5) 0 0;display:grid;gap:var(--s-2);justify-items:start}
+.btn{display:inline-flex;align-items:center;gap:var(--s-2);min-height:var(--tap);padding:0 var(--s-4);background:var(--c-ink);color:var(--c-bg);border:2px solid var(--c-ink);font:600 var(--t-0)/1.1 var(--f-text);text-decoration:none;transition:background-color var(--m-fast),color var(--m-fast)}
+.btn:hover{background:var(--c-bg);color:var(--c-ink)}
+.cal-note{font-size:var(--t--1);color:var(--c-ink-2);max-width:28rem}
+
+/* ===== day jump ===== */
+.dayjump{position:sticky;top:0;z-index:5;background:var(--c-bg);border-bottom:2px solid var(--c-ink)}
+.dayjump ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.dj a,.dj>span{display:grid;justify-items:center;padding:var(--s-2) 0;min-height:3.25rem;text-decoration:none;line-height:1.15}
+.dj-d{font-size:var(--t--1)}
+.dj-n{font:600 var(--t-1)/1 var(--f-text)}
+.dj-c{font:400 var(--t--1)/1.2 var(--f-mono);color:var(--c-ink-2)}
+.dj.is-empty,.dj.is-past{color:var(--c-ink-2)}
+.dj.is-today{background:var(--c-surface)}
+.dj.is-today .dj-n{text-decoration:underline;text-decoration-color:var(--c-ink-b);text-decoration-thickness:var(--rule-heavy);text-underline-offset:.15em}
+.ink-b-key .dj.is-today .dj-n{text-decoration-color:var(--c-ink-a)}
+.dj a:hover{background:var(--c-surface)}
+.dj-next{margin:0;padding:var(--s-2) 0;font-size:var(--t--1);border-top:1px solid var(--c-rule)}
+
+/* ===== sections ===== */
+.sec{padding-top:var(--s-8)}
+.sec-h{display:flex;align-items:center;gap:var(--s-2);margin:0;padding-top:var(--s-3);border-top:2px solid var(--c-ink);font:600 var(--t-2)/var(--lh-tight) var(--f-text);letter-spacing:-.01em}
+.mark{width:var(--mk-m);height:calc(var(--mk-m) * .8);flex:none}
+.sec-sub{margin:var(--s-2) 0 0;max-width:var(--measure);color:var(--c-ink-2)}
+.brk{display:block;height:1.5rem;margin-top:var(--s-8);overflow:hidden}
+.brk svg{width:100%;height:1.5rem}
+.stamp{width:var(--mk-m);height:var(--mk-m);flex:none;fill:var(--c-ink-a);mix-blend-mode:var(--c-blend)}
+.empty{margin:var(--s-3) 0 0;max-width:var(--measure);font:400 var(--t-1)/1.4 var(--f-text)}
+
+/* ===== the week ===== */
+.day{margin-top:var(--s-7)}
+.day-h{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);margin:0;font:600 var(--t-2)/1.1 var(--f-text)}
+.day-mark{width:var(--mk-m);height:auto;aspect-ratio:3/2;flex:none}
+.day-date{font-weight:400;color:var(--c-ink-2)}
+.day-today{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-bg);background:var(--c-ink);padding:var(--s-1) var(--s-2)}
+.day-note{margin:var(--s-2) 0 0;max-width:var(--measure);color:var(--c-ink-2);line-height:var(--lh-prose)}
+.day-none{margin:var(--s-2) 0 0;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.earlier{margin-top:var(--s-7);border-top:1px solid var(--c-rule);border-bottom:1px solid var(--c-rule)}
+.earlier>summary{display:flex;align-items:center;gap:var(--s-2);min-height:var(--tap);cursor:pointer;font:600 var(--t-0)/1.2 var(--f-text)}
+.earlier-n{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink-2)}
+.earlier[open]{padding-bottom:var(--s-5)}
+.earlier .day:first-of-type{margin-top:var(--s-3)}
+.rows{list-style:none;margin:var(--s-3) 0 0;padding:0;border-top:1px solid var(--c-ink)}
+.row{display:grid;grid-template-columns:3.75rem minmax(0,1fr);grid-template-areas:"t m" ". w" ". a" "e e";column-gap:var(--s-3);padding:var(--s-4) 0;border-bottom:1px solid var(--c-rule)}
+.r-time{grid-area:t;display:flex;flex-direction:column;font:400 var(--t-0)/1.3 var(--f-mono)}
+.r-doors,.r-tba{font:400 var(--t--1)/1.3 var(--f-mono);color:var(--c-ink-2)}
+.r-main{grid-area:m;min-width:0}
+.r-main p{margin:0}
+.r-artists{font:600 var(--t-1)/1.25 var(--f-text)}
+.artist{text-decoration:none}
+.artist:hover{text-decoration:underline;text-decoration-color:var(--c-ink-b-text)}
+.r-support{display:block;margin-top:var(--s-1);font:400 var(--t-0)/1.4 var(--f-text);color:var(--c-ink-2)}
+.r-support .artist{color:var(--c-ink);display:inline-block;max-width:100%;padding-block:calc((var(--tap) - 1.4em) / 2);margin-block:calc((var(--tap) - 1.4em) / -2)}
+.r-where{margin-top:var(--s-1)!important}
+.r-venue{font-weight:600}
+.r-why{grid-area:w;margin:var(--s-3) 0 0;max-width:var(--measure);line-height:var(--lh-prose)}
+.r-why .rest{color:var(--c-ink-2)}
+.pick{display:inline-flex;align-items:center;gap:var(--s-1);margin-right:var(--s-2);font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink-a-text);vertical-align:.05em}
+.r-actions{grid-area:a;display:flex;flex-wrap:wrap;gap:0 var(--s-4);align-items:center;margin-top:var(--s-2)}
+.listen{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink);background:none;border:0;padding:0;min-height:var(--tap);display:inline-flex;gap:var(--s-2);align-items:center;cursor:pointer;text-decoration:underline;text-decoration-color:var(--c-ink-a-text);text-decoration-thickness:2px;text-underline-offset:.2em}
+.listen:hover{text-decoration-color:var(--c-ink-b-text)}
+.tri{width:0;height:0;border-style:solid;border-width:.3rem 0 .3rem .5rem;border-color:transparent transparent transparent currentColor}
+.listen[aria-expanded="true"] .tri{border-width:0;width:.5rem;height:.6rem;border-left:.18rem solid currentColor;border-right:.18rem solid currentColor}
+.out{font-size:var(--t--1);min-height:var(--tap);display:inline-flex;align-items:center}
+.embed{grid-area:e;margin-top:var(--s-3)}
+.embed-frame{border:2px dashed var(--c-ink);padding:var(--s-4);font-size:var(--t--1)}
+.embed-frame p{margin:0}
+details.more{display:inline}
+details.more summary{display:inline-block;cursor:pointer;padding-block:calc((var(--tap) - 1.4em) / 2);margin-block:calc((var(--tap) - 1.4em) / -2)}
+.cal-add{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink-2);background:none;border:0;padding:var(--s-2) 0;min-height:var(--tap);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.2em}
+.cal-add:hover,.cal-add:focus-visible{color:var(--c-ink);text-decoration-color:var(--c-ink-a-text)}
+.cal-add.is-done{color:var(--c-ink-2);text-decoration:none}
+
+/* ===== guide ===== */
+.g-kick{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-2);margin:0 0 var(--s-2);font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.g-kick a{color:var(--c-ink);display:inline-flex;align-items:center;min-height:var(--tap)}
+.g-tag{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink);border:1px solid var(--c-ink);padding:var(--s-1) var(--s-2)}
+.g-title{margin:0;font:600 var(--t-display)/1.05 var(--f-text);letter-spacing:-.02em}
+.g-intro{max-width:var(--measure);margin:var(--s-4) 0 0;line-height:var(--lh-prose)}
+.r-date{display:flex;flex-direction:column;font:400 var(--t--1)/1.3 var(--f-mono);color:var(--c-ink-2);margin-bottom:var(--s-1)}
+.r-artists .a-plain{font-weight:600}
+.g-back{margin-top:var(--s-2)}
+.g-back a{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:600}
+
+/* ===== colophon ===== */
+.colophon{padding-top:var(--s-8);padding-bottom:var(--s-9)}
+#colophon-body{margin-top:var(--s-4);font-size:var(--t--1)}
+.col-block h3{margin:0 0 var(--s-2);font:600 var(--t-0)/1.3 var(--f-text)}
+.col-block p{margin:0 0 var(--s-2);max-width:var(--measure)}
+/* ===== instagram link (mast + colophon) ===== */
+.ig{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink-2);text-decoration:underline;text-decoration-color:var(--c-ink-a-text);text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:2.75rem}
+.ig:hover,.ig:focus-visible{color:var(--c-ink)}
+.mast .ig{margin-left:auto;margin-right:var(--s-4)}
+
+/* ===== phones: a little riso looseness ===== */
+@media (max-width:39.99rem){
+  .print canvas{transform:rotate(-.6deg)}
+  .reg .reg-b{transform:translate(2px,-1.5px)}
+  .stamp{transform:rotate(-9deg)}
+}
+/* ===== 640px and up ===== */
+@media (min-width:40rem){
+  .brk{display:none}
+  .cover{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-8);padding-top:var(--s-8);padding-bottom:var(--s-8);align-items:start}
+  .print canvas{aspect-ratio:4/3}
+  .sec{padding-top:var(--s-9)}
+  .row{grid-template-columns:5.5rem minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"t m w" ". a w";column-gap:var(--s-6)}
+  .r-why{margin-top:0}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#picks">Skip to the picks</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5l2.9 7.1 7.6.6-5.8 4.9 1.8 7.5L12 17.6l-6.5 4 1.8-7.5-5.8-4.9 7.6-.6z"/></symbol>
+</svg>
+<header class="mast wrap" id="top">
+  <a class="brand" id="brand" href="grain-v3.html">Cemoverse</a>
+  <p class="mast-sub">NYC live music, one issue a week</p>
+  <a class="ig" id="ig-mast" href="https://www.instagram.com/cemoverse.xyz/" rel="noopener" target="_blank">Instagram</a>
+  <button type="button" id="theme-toggle" class="theme" aria-pressed="false"><span class="theme-box" aria-hidden="true"></span>Dark mode</button>
+</header>
+
+<main id="guide">
+  <section class="cover wrap" aria-labelledby="g-title">
+    <div class="print">
+      <canvas id="cover-canvas" aria-hidden="true"></canvas>
+      <div class="print-reg" aria-hidden="true">
+        <span class="reg">
+          <svg viewBox="0 0 16 16" class="reg-a"><circle class="sa" cx="8" cy="8" r="4.5"/><path class="sa" d="M8 0v16M0 8h16"/></svg>
+          <svg viewBox="0 0 16 16" class="reg-b"><circle class="sb" cx="8" cy="8" r="4.5"/><path class="sb" d="M8 0v16M0 8h16"/></svg>
+        </span>
+      </div>
+    </div>
+    <div class="cover-meta">
+      <p class="g-kick" id="g-kick"></p>
+      <h1 class="g-title" id="g-title"></h1>
+      <p class="issue-dates" id="g-dates"></p>
+      <p class="issue-count" id="g-count"></p>
+      <div class="lede"><p class="lede-t" id="g-dek"></p><p class="byline">Cemoverse</p></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p class="g-intro" id="g-intro"></p>
+    <div id="picks" tabindex="-1"></div>
+
+    <footer class="colophon" id="colophon" aria-labelledby="colophon-h">
+      <h2 id="colophon-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> Colophon</h2>
+      <div id="colophon-body"></div>
+    </footer>
+  </div>
+</main>
+
+<p class="vh" id="cal-live" aria-live="polite"></p>
+<noscript><p class="noscript">This guide needs JavaScript to load.</p></noscript>
+
+<script>
+/* Guide data. The export writes this block; sections take event_ids (resolved against pool) or inline events. */
+window.CMV_GUIDE = {
+ "id": "2027-01-showcase-rush",
+ "sample": true,
+ "_sample_note": "Illustrative placeholder picks for the prototype only. Real January data replaces this block; nothing here is a confirmed booking.",
+ "title": "January: the showcase rush",
+ "dek": "Ten days when every room runs double. A short list for getting through it.",
+ "dates": {
+  "start": "2027-01-08",
+  "end": "2027-01-18"
+ },
+ "intro": "Every January the showcases stack up: marathon wristbands, label nights, sets in rooms that usually host something else. You can’t see it all, and you shouldn’t try. These are the nights worth planning around, a few away from the crowd, and some for after the official sets end.",
+ "issue_href": "grain-v3.html",
+ "pool": [
+  {
+   "id": "sample-20270112-barbes",
+   "date": "2027-01-12",
+   "time": "20:00",
+   "doors": null,
+   "time_tbd": false,
+   "venue": {
+    "name": "Barbès",
+    "neighborhood": "Park Slope"
+   },
+   "artists": [
+    {
+     "name": "Artist to be announced",
+     "role": "headliner"
+    }
+   ],
+   "ticket_url": null,
+   "listing_url": "https://www.barbesbrooklyn.com/",
+   "why": "A weekly residency that carries on as if nothing else were happening. Twenty minutes from the crowds and a different city entirely."
+  },
+  {
+   "id": "sample-20270114-roulette",
+   "date": "2027-01-14",
+   "time": "20:00",
+   "doors": "19:30",
+   "time_tbd": false,
+   "venue": {
+    "name": "Roulette",
+    "neighborhood": "Downtown Brooklyn"
+   },
+   "artists": [
+    {
+     "name": "Artist to be announced",
+     "role": "headliner"
+    }
+   ],
+   "ticket_url": null,
+   "listing_url": "https://roulette.org/",
+   "why": "Seated, quiet and about an hour long. The reset you’ll want by Thursday."
+  }
+ ],
+ "sections": [
+  {
+   "title": "The marathon nights",
+   "note": "One wristband, many rooms. Pick a home base and wander out from it.",
+   "events": [
+    {
+     "id": "sample-20270109-lpr",
+     "date": "2027-01-09",
+     "time": "18:00",
+     "doors": null,
+     "time_tbd": false,
+     "venue": {
+      "name": "Le Poisson Rouge",
+      "neighborhood": "Greenwich Village"
+     },
+     "artists": [
+      {
+       "name": "Lineup to come",
+       "role": "headliner"
+      }
+     ],
+     "ticket_url": null,
+     "listing_url": "https://lpr.com/",
+     "weight": "standout",
+     "why": "Six rooms on one wristband. Start early, stay near the doors, and leave the last set to chance."
+    },
+    {
+     "id": "sample-20270110-nublu",
+     "date": "2027-01-10",
+     "time": "19:00",
+     "doors": null,
+     "time_tbd": false,
+     "venue": {
+      "name": "Nublu",
+      "neighborhood": "East Village"
+     },
+     "artists": [
+      {
+       "name": "Lineup to come",
+       "role": "headliner"
+      }
+     ],
+     "ticket_url": null,
+     "listing_url": "https://nublu.net/",
+     "weight": "strong",
+     "owner_pick": true,
+     "why": "Night two is looser than night one. The small room is where the surprises tend to land."
+    }
+   ]
+  },
+  {
+   "title": "Off the festival",
+   "note": "Same week, no lanyards.",
+   "event_ids": [
+    "sample-20270112-barbes",
+    "sample-20270114-roulette"
+   ]
+  },
+  {
+   "title": "Late",
+   "note": "For after the last official set.",
+   "events": [
+    {
+     "id": "sample-20270115-public-records",
+     "date": "2027-01-15",
+     "time": "23:00",
+     "doors": null,
+     "time_tbd": false,
+     "venue": {
+      "name": "Public Records",
+      "neighborhood": "Gowanus"
+     },
+     "artists": [
+      {
+       "name": "Selector to be announced",
+       "role": "headliner"
+      }
+     ],
+     "ticket_url": null,
+     "listing_url": "https://publicrecords.nyc/",
+     "weight": "strong",
+     "why": "The showcases wind down around midnight. This is where the players go after."
+    },
+    {
+     "id": "sample-20270116-elsewhere",
+     "date": "2027-01-16",
+     "time": null,
+     "doors": "23:00",
+     "time_tbd": false,
+     "venue": {
+      "name": "Elsewhere",
+      "neighborhood": "Bushwick"
+     },
+     "artists": [
+      {
+       "name": "Lineup to come",
+       "role": "headliner"
+      }
+     ],
+     "ticket_url": null,
+     "listing_url": "https://www.elsewherebrooklyn.com/",
+     "weight": "closer",
+     "why": "One long closing set on the last Saturday. Pace yourself all week for this one."
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script>
+(function () {
+  function hx(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
+  var FRAG = [
+    'precision mediump float;',
+    'uniform vec2 uRes;uniform float uTime;uniform float uSeed;uniform float uMis;uniform vec3 uPtr;uniform vec2 uScr;uniform vec2 uTilt;',
+    'uniform vec4 uShows[16];uniform float uCount;uniform vec3 uA;uniform vec3 uB;uniform vec3 uBg;uniform float uDark;',
+    'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+    'float vn(vec2 p){vec2 i=floor(p);vec2 f=fract(p);vec2 u=f*f*(3.0-2.0*f);',
+    ' return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),u.x),mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),u.x),u.y);}',
+    'float fbm(vec2 p){float s=0.0;float a=0.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.07+vec2(3.1,7.7);a*=0.5;}return s;}',
+    'float dots(vec2 px,float ang,float cell,float dens){',
+    ' float c=cos(ang);float s=sin(ang);vec2 g=vec2(c*px.x-s*px.y,s*px.x+c*px.y)/cell;',
+    ' vec2 f=fract(g)-0.5;float r=sqrt(clamp(dens,0.0,0.72))*0.66;',
+    ' float aa=1.2/cell;return 1.0-smoothstep(r-aa,r+aa,length(f));}',
+    'void main(){',
+    ' vec2 px=gl_FragCoord.xy;vec2 uv=px/uRes;float asp=uRes.x/uRes.y;vec2 p=vec2(uv.x*asp,uv.y);',
+    ' float cell=max(5.0,min(uRes.x,uRes.y)/34.0);',
+    ' vec2 o=vec2(uSeed*41.0,uSeed*17.0);',
+    ' float da=fbm(p*2.2+o)*0.55-0.12;float db=fbm(p*1.7+o+9.0)*0.5-0.15;',
+    ' for(int i=0;i<16;i++){',
+    '  if(float(i)>=uCount) break;',
+    '  vec4 s=uShows[i];',
+    '  vec2 c=vec2((0.1+0.8*s.x)*asp,0.15+0.7*(1.0-s.y));',
+    '  vec2 d=p-c;float r=0.10+0.12*s.z+0.06*s.w;',
+    '  float b=exp(-dot(d,d)/(r*r));',
+    '  float late=smoothstep(0.35,0.65,s.y);',
+    '  da+=b*(1.0-late)*0.8+b*0.04;db+=b*late*0.8+b*0.04;',
+    ' }',
+    ' vec2 dp=p-uPtr.xy/uRes.y;float pr=exp(-dot(dp,dp)/0.02)*uPtr.z;',
+    ' vec2 push=dp/(length(dp)+0.02)*pr*cell*1.4;',
+    ' da+=pr*0.42;db+=pr*0.28;',
+    ' float br=0.035*sin(uTime*0.5+p.x*2.0+p.y*1.3);',
+    ' vec2 tilt=uTilt*cell*1.5;',
+    ' vec2 mis=vec2(cell*0.22,-cell*0.13)*(0.5+uSeed)*uMis+vec2(cell*0.55,-cell*0.35)*uScr.y+push*0.6+uTilt*cell*0.3;',
+    ' vec2 sa=vec2(0.0,uScr.x*cell*5.0)+tilt;vec2 sb=vec2(0.0,-uScr.x*cell*3.0)-tilt;',
+    ' float a=dots(px-push+mis+sa,0.2618,cell,da+br);',
+    ' float b=dots(px-push*0.7+sb,1.3090,cell*1.06,db-br);',
+    ' float grain=(h21(px*0.73+fract(uSeed)*50.0)-0.5)*0.06;',
+    ' vec3 onPaper=uBg*mix(vec3(1.0),uA,a*0.92)*mix(vec3(1.0),uB,b*0.92);',
+    ' vec3 onBlack=uBg+(1.0-uBg)*(1.0-(1.0-uA*a*0.85)*(1.0-uB*b*0.85));',
+    ' vec3 col=mix(onPaper,onBlack,uDark)+grain;',
+    ' gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);',
+    '}'
+  ].join('\n');
+
+  // Riso inks; tl/td are the type tints of each ink for light / dark paper.
+  var INKS = {"Blue": {"name": "Blue", "hex": "#0078BF", "tl": "#0068A6", "td": "#0088D9"}, "Fluorescent Pink": {"name": "Fluorescent Pink", "hex": "#FF48B0", "tl": "#C40070", "td": "#FF4AB1"}, "Teal": {"name": "Teal", "hex": "#00838A", "tl": "#006F75", "td": "#009199"}, "Orange": {"name": "Orange", "hex": "#FF6C2F", "tl": "#B83600", "td": "#FF6D30"}, "Federal Blue": {"name": "Federal Blue", "hex": "#3D5588", "tl": "#3D5588", "td": "#6984BC"}, "Sunflower": {"name": "Sunflower", "hex": "#FFB511", "tl": "#875D00", "td": "#FFB512"}, "Burgundy": {"name": "Burgundy", "hex": "#914E72", "tl": "#904E71", "td": "#B16F93"}, "Mint": {"name": "Mint", "hex": "#82D8D5", "tl": "#236F6C", "td": "#83D8D5"}, "Hunter Green": {"name": "Hunter Green", "hex": "#407060", "tl": "#3F6E5F", "td": "#528F7A"}, "Bright Red": {"name": "Bright Red", "hex": "#F15060", "tl": "#C91022", "td": "#F15060"}, "Purple": {"name": "Purple", "hex": "#765BA7", "tl": "#7257A3", "td": "#8F79B7"}, "Yellow": {"name": "Yellow", "hex": "#FFE800", "tl": "#706600", "td": "#FFE800"}, "Medium Blue": {"name": "Medium Blue", "hex": "#3255A4", "tl": "#3154A2", "td": "#5F81CE"}, "Fluorescent Orange": {"name": "Fluorescent Orange", "hex": "#FF7477", "tl": "#CC0004", "td": "#FF7578"}, "Lake": {"name": "Lake", "hex": "#235BA8", "tl": "#235BA8", "td": "#5C86BF"}, "Bubble Gum": {"name": "Bubble Gum", "hex": "#F984CA", "tl": "#934E77", "td": "#F984CA"}, "Aqua": {"name": "Aqua", "hex": "#5EC8E5", "tl": "#156C84", "td": "#5FC8E5"}, "Plum": {"name": "Plum", "hex": "#845991", "tl": "#7F558B", "td": "#9A77A5"}, "Kelly Green": {"name": "Kelly Green", "hex": "#67B346", "tl": "#40702C", "td": "#67B446"}, "Marine Red": {"name": "Marine Red", "hex": "#D2515E", "tl": "#BA303E", "td": "#D55B67"}, "Cornflower": {"name": "Cornflower", "hex": "#62A8E5", "tl": "#1C67A8", "td": "#64A9E5"}, "Moss": {"name": "Moss", "hex": "#68724D", "tl": "#5E6746", "td": "#7D895D"}, "Brown": {"name": "Brown", "hex": "#925F52", "tl": "#89594D", "td": "#AB7669"}, "Grape": {"name": "Grape", "hex": "#6C5D80", "tl": "#6C5D80", "td": "#8B7F9B"}, "Melon": {"name": "Melon", "hex": "#FFAE3B", "tl": "#875C1F", "td": "#FFAE3B"}, "Green": {"name": "Green", "hex": "#00A95C", "tl": "#00733E", "td": "#00AB5D"}, "Crimson": {"name": "Crimson", "hex": "#E45D50", "tl": "#A9453B", "td": "#E45D50"}, "Indigo": {"name": "Indigo", "hex": "#484D7A", "tl": "#484D7A", "td": "#7D81A1"}, "Turquoise": {"name": "Turquoise", "hex": "#00AA93", "tl": "#007262", "td": "#00AA93"}};
+  // 20 two-ink combos, rotated weekly: combo = (ISO week + 8) % 20, so 2026-w52 is combo 1. Ink A is always the darker ink.
+  var COMBOS = [["Blue", "Fluorescent Pink"], ["Teal", "Orange"], ["Federal Blue", "Sunflower"], ["Burgundy", "Mint"], ["Hunter Green", "Bright Red"], ["Purple", "Yellow"], ["Medium Blue", "Fluorescent Orange"], ["Lake", "Bubble Gum"], ["Burgundy", "Aqua"], ["Plum", "Kelly Green"], ["Marine Red", "Cornflower"], ["Moss", "Fluorescent Pink"], ["Brown", "Aqua"], ["Grape", "Melon"], ["Blue", "Sunflower"], ["Purple", "Green"], ["Crimson", "Mint"], ["Brown", "Cornflower"], ["Federal Blue", "Kelly Green"], ["Indigo", "Turquoise"]];
+  var PAPER = { light: '#EEF0F1', dark: '#0D0D0E' };
+  var CUR_WEEK = 52;
+  var COMBO_PREVIEW = (function () { try { var m = /[?&]combo=(\d+)/.exec(location.search); return m ? (+m[1] - 1) % 20 : -1; } catch (e) { return -1; } })();
+  function comboIndex(week, archive) { if (COMBO_PREVIEW >= 0 && !archive) return COMBO_PREVIEW; return (((week || CUR_WEEK) + 8) % 20 + 20) % 20; }
+  function pick(mix) {
+    var w = mix && mix.week; var c = COMBOS[comboIndex(w, w && w !== CUR_WEEK)];
+    return [INKS[c[0]], INKS[c[1]]];
+  }
+  function lum(h) {
+    return hx(h).map(function (c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); })
+      .reduce(function (s, c, i) { return s + c * [0.2126, 0.7152, 0.0722][i]; }, 0);
+  }
+  function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function palette(theme, mix) {
+    var k = pick(mix), d = theme === 'dark';
+    return { bg: hx(d ? PAPER.dark : PAPER.light), a: hx(k[0].hex), b: hx(k[1].hex), dark: d ? 1 : 0, inks: k };
+  }
+  function cssVars(theme, u) {
+    var k = pick(u.mix), d = theme === 'dark';
+    return { '--c-ink-a': k[0].hex, '--c-ink-b': k[1].hex, '--c-ink-a-text': d ? k[0].td : k[0].tl, '--c-ink-b-text': d ? k[1].td : k[1].tl };
+  }
+  function css(c, a) { return 'rgba(' + c.map(function (v) { return Math.round(v * 255); }).join(',') + ',' + a + ')'; }
+  function fallback2D(ctx, w, h, u) {
+    var p = u.pal, dark = p.dark > 0.5, asp = w / h, cell = Math.max(5, Math.min(w, h) / 34), mis = u.mis == null ? 1 : u.mis;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = css(p.bg, 1); ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+    function dens(x, y, late) {
+      var v = 0.12 + 0.18 * Math.sin((x * 3 + u.seed * 9) * 1.7) * Math.cos((y * 2 + u.seed * 5) * 1.3);
+      u.shows.forEach(function (s) {
+        var cx = (0.1 + 0.8 * s[0]) * asp, cy = 0.15 + 0.7 * (1 - s[1]), dx = x * asp - cx, dy = y - cy;
+        var r = 0.10 + 0.12 * s[2] + 0.06 * s[3], b = Math.exp(-(dx * dx + dy * dy) / (r * r));
+        var lt = s[1] > 0.5 ? 1 : 0;
+        v += b * (late ? lt : 1 - lt) * 0.8 + b * 0.04;
+      });
+      return Math.min(0.72, Math.max(0, v));
+    }
+    [[p.a, 0.2618, 0, cell * 0.22 * (0.5 + u.seed) * mis], [p.b, 1.309, 1, 0]].forEach(function (L) {
+      var ang = L[1], c = Math.cos(ang), s = Math.sin(ang), cs = L[2] ? cell * 1.06 : cell;
+      ctx.fillStyle = css(L[0], dark ? 0.85 : 0.92);
+      var R = Math.hypot(w, h) / cs + 2;
+      for (var i = -R; i < R; i++) for (var j = -R; j < R; j++) {
+        var gx = (i + 0.5) * cs, gy = (j + 0.5) * cs;
+        var x = c * gx + s * gy - L[3], y = -s * gx + c * gy;
+        if (x < -cs || y < -cs || x > w + cs || y > h + cs) continue;
+        var d = dens(x / w, y / h, L[2]); if (d < 0.02) continue;
+        ctx.beginPath(); ctx.arc(x, h - y, Math.sqrt(d) * 0.66 * cs, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  window.CMV_DIR = { name: 'grain-v3', frag: FRAG, palette: palette, cssVars: cssVars, fallback2D: fallback2D, pick: pick, inks: INKS, combos: COMBOS, comboIndex: comboIndex, lum: lum, contrast: contrast, paper: PAPER };
+})();
+</script>
+<script>
+/* Cemoverse guide runtime: the issue's renderer and row component, trimmed. Raw WebGL, no libraries. */
+(function () {
+  'use strict';
+  var G = window.CMV_GUIDE, DIR = window.CMV_DIR;
+  var doc = document, root = doc.documentElement;
+  if (!G || !G.sections) return;
+
+  /* ---------- utils (as in the issue) ---------- */
+  function $(s, r) { return (r || doc).querySelector(s); }
+  function $all(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function md(s) { return esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>'); }
+  function hash(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0) % 100000) / 100000;
+  }
+  function rng(seed) { var s = Math.floor(seed * 2147483646) + 1; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+  var STAR_SVG = '<svg class="stamp" aria-hidden="true"><use href="#i-star"/></svg>';
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function d8(s) { return new Date(s + 'T12:00:00Z'); }
+  function dow(s) { return DAYS[d8(s).getUTCDay()]; }
+  function mdShort(s) { var d = d8(s); return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
+  function fmtTime(t) {
+    if (!t) return '';
+    var p = t.split(':'), h = +p[0], m = p[1];
+    return (h % 12 || 12) + (m !== '00' ? ':' + m : '') + '\u00a0' + (h >= 12 ? 'pm' : 'am');
+  }
+  function splitWhy(s) {
+    var m = String(s).match(/^(.+?[.!?])\s+(?=[A-Z\u201C"])/);
+    if (!m || (m[1].split('*').length - 1) % 2) return [s, ''];
+    return [m[1], s.slice(m[0].length)];
+  }
+  function mq(q) { return window.matchMedia ? window.matchMedia(q) : { matches: false }; }
+  var mqReduce = mq('(prefers-reduced-motion: reduce)');
+  var mqDark = mq('(prefers-color-scheme: dark)');
+  var mqPhone = mq('(max-width: 39.99rem)');
+  function onChange(m, fn) { if (m.addEventListener) m.addEventListener('change', fn); }
+  function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
+  var SLOT_W = { standout: 1, strong: 0.82, closer: 0.72, alternate: 0.6 };
+  function hourNorm(e) {
+    var t = e.time || e.doors; if (!t) return 0.55;
+    var h = +t.split(':')[0] + (+t.split(':')[1]) / 60; if (h < 12) h += 24;
+    return Math.min(1, Math.max(0, (h - 12) / 16));
+  }
+
+  /* ---------- data: resolve sections ---------- */
+  var POOL = {};
+  (G.pool || []).forEach(function (e) { POOL[e.id] = e; });
+  var SECTIONS = G.sections.map(function (s) {
+    var es = (s.events || []).concat((s.event_ids || []).map(function (id) { return POOL[id]; })).filter(Boolean);
+    es.sort(function (a, b) { return (a.date + (a.time || a.doors || '')).localeCompare(b.date + (b.time || b.doors || '')); });
+    return { title: s.title, note: s.note, events: es };
+  }).filter(function (s) { return s.events.length; });
+  var ALL = SECTIONS.reduce(function (a, s) { return a.concat(s.events); }, []);
+  var START = (G.dates && G.dates.start) || (ALL[0] && ALL[0].date), END = (G.dates && G.dates.end) || START;
+
+  /* ---------- inks: guide.inks names a combo; otherwise the combo of the start date's ISO week ---------- */
+  function isoWeek(s) {
+    var d = d8(s), day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day);
+    var y0 = Date.UTC(d.getUTCFullYear(), 0, 1); return Math.ceil(((d - y0) / 864e5 + 1) / 7);
+  }
+  function comboFor() {
+    var pv = /[?&]combo=(\d+)/.exec(location.search);
+    if (pv) return (+pv[1] - 1) % 20;
+    if (G.inks && G.inks.length === 2) {
+      for (var i = 0; i < DIR.combos.length; i++) if (DIR.combos[i][0] === G.inks[0] && DIR.combos[i][1] === G.inks[1]) return i;
+    }
+    return DIR.comboIndex(isoWeek(START), true);
+  }
+  // DIR.pick reads a combo from mix.week; this maps the combo back to a week number that is never the current issue's
+  var COMBO = comboFor(), INK_WEEK = ((COMBO - 8) % 20 + 20) % 20 + 20;
+
+  function guideUniforms() {
+    var span = Math.max(1, (d8(END) - d8(START)) / 864e5), nights = {}, stars = 0;
+    var shows = ALL.slice(0, 16).map(function (e) {
+      nights[e.date] = 1; if (e.owner_pick) stars++;
+      return [clamp((d8(e.date) - d8(START)) / 864e5 / span, 0, 1), hourNorm(e), SLOT_W[e.weight] || 0.82, e.owner_pick ? 1 : 0];
+    });
+    var mix = [0.25, 0.25, 0.25, 0.25]; mix.week = INK_WEEK;
+    return { seed: hash(String(G.id)), seedStr: 'guide:' + G.id, mix: mix, shows: shows, count: shows.length, nights: Object.keys(nights).length, stars: stars };
+  }
+  var guideU = guideUniforms();
+
+  /* ---------- input: pointer, scroll and (phones) tilt ---------- */
+  var POINTER = { x: 0, y: 0, on: false }, ACT = { t: -1e9 };
+  function poke() { ACT.t = now(); }
+  window.addEventListener('pointermove', function (e) { POINTER.x = e.clientX; POINTER.y = e.clientY; POINTER.on = true; poke(); }, { passive: true });
+  window.addEventListener('pointerdown', function (e) { POINTER.x = e.clientX; POINTER.y = e.clientY; POINTER.on = true; poke(); }, { passive: true });
+  window.addEventListener('scroll', poke, { passive: true });
+  doc.documentElement.addEventListener('pointerleave', function () { POINTER.on = false; });
+  window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') POINTER.on = false; }, { passive: true });
+  function pointerIn(canvas) {
+    if (!POINTER.on) return false;
+    var r = canvas.getBoundingClientRect();
+    return !!r.width && POINTER.x >= r.left && POINTER.x <= r.right && POINTER.y >= r.top && POINTER.y <= r.bottom;
+  }
+  // tilt is read relative to how the phone was first held, so any resting angle is neutral; +-20deg reaches full travel
+  var TILT = { x: 0, y: 0, base: null, on: false, asked: false, nudge: '' };
+  function tiltAllowed() { return mqPhone.matches && !mqReduce.matches; }
+  function onTilt(e) {
+    if (e.beta == null || e.gamma == null) return;
+    if (!tiltAllowed()) { TILT.x = TILT.y = 0; return; }
+    if (!TILT.base) TILT.base = { b: e.beta, g: e.gamma };
+    TILT.x = clamp((e.gamma - TILT.base.g) / 20, -1, 1);
+    TILT.y = clamp((e.beta - TILT.base.b) / 20, -1, 1);
+    var n = (TILT.x * 0.5).toFixed(1) + 'px ' + (TILT.y * 0.5).toFixed(1) + 'px';
+    if (n !== TILT.nudge) {
+      TILT.nudge = n;
+      var al = doc.getElementById('albums-list');
+      if (al) { al.style.setProperty('--tilt-x', (TILT.x * 0.5).toFixed(1) + 'px'); al.style.setProperty('--tilt-y', (TILT.y * 0.5).toFixed(1) + 'px'); }
+    }
+  }
+  function enableTilt() {
+    if (TILT.on) return;
+    TILT.on = true;
+    window.addEventListener('deviceorientation', onTilt, { passive: true });
+  }
+  function setupTilt() {
+    var DOE = window.DeviceOrientationEvent;
+    if (!DOE || !tiltAllowed()) return;
+    if (typeof DOE.requestPermission !== 'function') { enableTilt(); return; }
+    // iOS asks once, and only from a tap on the cover itself
+    var cv = $('#cover-canvas');
+    if (cv) cv.addEventListener('click', function () {
+      if (TILT.asked) return;
+      TILT.asked = true;
+      try { DOE.requestPermission().then(function (s) { if (s === 'granted') enableTilt(); }, function () {}); } catch (e) { /* unavailable */ }
+    });
+  }
+
+  /* ---------- WebGL ---------- */
+  var VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+  function compile(gl, type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn('[cmv] shader:', gl.getShaderInfoLog(s)); return null; }
+    return s;
+  }
+  function makeRenderer(canvas, preserve) {
+    var gl = null;
+    try { gl = canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: !!preserve, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+    if (!gl) return null;
+    var vs = compile(gl, gl.VERTEX_SHADER, VERT), fs = compile(gl, gl.FRAGMENT_SHADER, DIR.frag);
+    if (!vs || !fs) return null;
+    var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('[cmv] link:', gl.getProgramInfoLog(pr)); return null; }
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var L = {};
+    ['uRes', 'uTime', 'uSeed', 'uMis', 'uShows', 'uCount', 'uA', 'uB', 'uBg', 'uDark', 'uPtr', 'uScr', 'uTilt'].forEach(function (n) {
+      L[n] = gl.getUniformLocation(pr, n) || gl.getUniformLocation(pr, n + '[0]');
+    });
+    var showBuf = new Float32Array(64), str = 0, vel = 0, lastY = window.scrollY || 0, tx = 0, ty = 0;
+    return {
+      busy: function () { return str > 0.01 || Math.abs(vel) > 0.3 || Math.abs(TILT.x - tx) > 0.005 || Math.abs(TILT.y - ty) > 0.005; },
+      draw: function (u, t, live, keepScroll) {
+        var w = canvas.width, h = canvas.height, pal = u.pal, px = 0, py = 0, inside = 0, drift = 0, y = window.scrollY || 0;
+        if (live) {
+          if (pointerIn(canvas)) {
+            var r = canvas.getBoundingClientRect();
+            inside = 1; px = (POINTER.x - r.left) / r.width * w; py = (1 - (POINTER.y - r.top) / r.height) * h;
+            this.px = px; this.py = py;
+          } else { px = this.px || 0; py = this.py || 0; }
+          vel = vel * 0.88 + (y - lastY) * 0.12; lastY = y;
+          str += (inside - str) * 0.08; drift = y * 0.0018;
+          tx += (TILT.x - tx) * 0.1; ty += (TILT.y - ty) * 0.1;
+        } else { str = 0; vel = 0; lastY = y; drift = keepScroll ? y * 0.0018 : 0; }
+        gl.viewport(0, 0, w, h);
+        showBuf.fill(0);
+        u.shows.forEach(function (s, i) { if (i < 16) showBuf.set(s, i * 4); });
+        if (L.uRes) gl.uniform2f(L.uRes, w, h);
+        if (L.uTime) gl.uniform1f(L.uTime, t);
+        if (L.uSeed) gl.uniform1f(L.uSeed, u.seed);
+        if (L.uMis) gl.uniform1f(L.uMis, u.mis);
+        if (L.uShows) gl.uniform4fv(L.uShows, showBuf);
+        if (L.uCount) gl.uniform1f(L.uCount, Math.min(16, u.count));
+        if (L.uA) gl.uniform3fv(L.uA, pal.a);
+        if (L.uB) gl.uniform3fv(L.uB, pal.b);
+        if (L.uBg) gl.uniform3fv(L.uBg, pal.bg);
+        if (L.uDark) gl.uniform1f(L.uDark, pal.dark);
+        if (L.uPtr) gl.uniform3f(L.uPtr, px, py, live ? str : 0);
+        if (L.uScr) gl.uniform2f(L.uScr, drift, live ? Math.min(1, Math.abs(vel) / 30) : 0);
+        if (L.uTilt) gl.uniform2f(L.uTilt, live && tiltAllowed() ? tx : 0, live && tiltAllowed() ? -ty : 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    };
+  }
+  function currentTheme() { return root.getAttribute('data-theme') || 'light'; }
+  function withPalette(u) { u.pal = DIR.palette(currentTheme(), u.mix); u.mis = mqPhone.matches ? 1 : 0.45; return u; }
+
+  /* A Stage breathes one canvas while it is visible: full frame rate while pointer, scroll or tilt act on it,
+     about 12fps otherwise. Reduced motion gets one still frame; no WebGL gets a 2D still. */
+  var IDLE_MS = 1500, IDLE_FRAME = 1000 / 12;
+  var Stage = (function () {
+    var all = [];
+    function Stage(canvas, getU) {
+      this.canvas = canvas; this.getU = getU; this.visible = true; this.raf = 0; this.paused = false; this.t = null;
+      this.r = window.CMV_FORCE_NO_GL ? null : makeRenderer(canvas, false);
+      if (!this.r && canvas.parentNode) { // a canvas that handed out a WebGL context can't give a 2D one
+        var fresh = canvas.cloneNode(false); canvas.parentNode.replaceChild(fresh, canvas); this.canvas = canvas = fresh;
+      }
+      this.mode = this.r ? 'webgl' : 'fallback';
+      canvas.setAttribute('data-render', this.mode);
+      var self = this;
+      if ('IntersectionObserver' in window) {
+        this.io = new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; self.sync(); }, { threshold: 0 });
+        this.io.observe(canvas);
+      }
+      if ('ResizeObserver' in window) { this.ro = new ResizeObserver(function () { self.resize(); }); this.ro.observe(canvas); }
+      all.push(this); this.resize();
+    }
+    Stage.prototype.time = function () { if (this.t == null) this.t = 40 + this.getU().seed * 100; return this.t; };
+    Stage.prototype.resize = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var w = Math.max(1, Math.round((this.canvas.clientWidth || 300) * dpr));
+      var h = Math.max(1, Math.round((this.canvas.clientHeight || 150) * dpr));
+      if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
+      this.still(); this.sync();
+    };
+    Stage.prototype.still = function () {
+      var u = withPalette(this.getU());
+      if (this.r) this.r.draw(u, mqReduce.matches ? 40 + u.seed * 100 : this.time(), false, !mqReduce.matches);
+      else { var ctx = this.canvas.getContext('2d'); if (ctx) DIR.fallback2D(ctx, this.canvas.width, this.canvas.height, u); }
+    };
+    Stage.prototype.sync = function () {
+      var should = this.r && this.visible && !mqReduce.matches && !doc.hidden && !this.paused;
+      var self = this;
+      if (should && !this.raf) {
+        var last = now(), lastDraw = -1e9;
+        var loop = function (ts) {
+          self.raf = requestAnimationFrame(loop);
+          var n = typeof ts === 'number' ? ts : now();
+          self.time(); self.t += Math.max(0, Math.min(0.1, (n - last) / 1000)); last = n;
+          var active = pointerIn(self.canvas) || now() - ACT.t < IDLE_MS || self.r.busy();
+          if (!active && n - lastDraw < IDLE_FRAME) return;
+          lastDraw = n;
+          self.u = self.u || withPalette(self.getU());
+          self.r.draw(self.u, self.t, true);
+        };
+        this.raf = requestAnimationFrame(loop);
+      } else if (!should && this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; this.still(); }
+    };
+    Stage.prototype.refresh = function () { this.u = null; this.still(); };
+    Stage.refreshAll = function () { all.forEach(function (s) { s.refresh(); }); };
+    Stage.syncAll = function () { all.forEach(function (s) { s.sync(); }); };
+    onChange(mqReduce, function () { Stage.syncAll(); });
+    doc.addEventListener('visibilitychange', function () { Stage.syncAll(); });
+    return Stage;
+  })();
+
+  /* ---------- theme ---------- */
+  var THEME_KEY = 'cmv-theme';
+  function storedTheme() { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
+  function setTheme(t, persist) {
+    root.setAttribute('data-theme', t);
+    var b = $('#theme-toggle');
+    if (b) b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    if (persist) { try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* private mode */ } }
+    var cv = DIR.cssVars(t, guideU);
+    Object.keys(cv).forEach(function (k) { root.style.setProperty(k, cv[k]); });
+    var inkB = DIR.pick(guideU.mix)[1].hex, paper = t === 'dark' ? DIR.paper.dark : DIR.paper.light;
+    root.classList.toggle('ink-b-key', DIR.contrast(inkB, paper) < 1.8);
+    Stage.refreshAll();
+  }
+
+  function halftoneBreak(seed) {
+    var r = rng(seed), out = '';
+    [['ia', 0, 4], ['ib', 4, 10]].forEach(function (L) {
+      for (var row = 0; row < 3; row++) for (var col = 0; col < 50; col++) {
+        var k = 1 - col / 50, rad = Math.max(0, 3.1 * Math.sqrt(k) * (0.75 + 0.25 * r()));
+        if (rad < 0.35) continue;
+        out += '<circle class="' + L[0] + '" cx="' + (col * 8 + L[1] + (row % 2) * 4).toFixed(1) + '" cy="' + (L[2] + row * 5).toFixed(1) + '" r="' + rad.toFixed(2) + '"/>';
+      }
+    });
+    return '<svg viewBox="0 0 400 24" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">' + out + '</svg>';
+  }
+  var MARK = '<svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg>';
+
+  /* ---------- the row: date and time, artists, venue, why, then + Calendar and Tickets & info ---------- */
+  function timeCell(e) {
+    var dd = '<span class="r-date"><span>' + dow(e.date) + '</span><span>' + mdShort(e.date) + '</span></span>';
+    if (e.time && !e.time_tbd) return dd + '<time datetime="' + e.date + 'T' + e.time + '">' + fmtTime(e.time) + '</time>' + (e.doors ? '<span class="r-doors">doors ' + fmtTime(e.doors) + '</span>' : '');
+    if (e.doors) return dd + '<span class="r-tba">Doors</span><time datetime="' + e.date + 'T' + e.doors + '">' + fmtTime(e.doors) + '</time>';
+    return dd + '<span class="r-tba">Time TBA</span>';
+  }
+  function row(e) {
+    var arts = e.artists || [];
+    var head = arts.filter(function (a) { return a.role !== 'support'; }), sup = arts.filter(function (a) { return a.role === 'support'; });
+    var names = arts.map(function (a) { return a.name; });
+    var reason = splitWhy(e.why || (e.board && e.board.note) || '');
+    var link = e.ticket_url || e.listing_url, start = e.time && !e.time_tbd ? e.time : (e.doors || '');
+    var title = names.join(', ') || e.venue.name;
+    return '<li class="row" id="e-' + esc(e.id) + '">' +
+      '<div class="r-time">' + timeCell(e) + '</div>' +
+      '<div class="r-main">' +
+      '<p class="r-artists">' + head.map(function (a) { return '<span class="a-plain">' + esc(a.name) + '</span>'; }).join(', ') +
+      (sup.length ? '<span class="r-support">with ' + sup.map(function (a) { return esc(a.name); }).join(', ') + '</span>' : '') + '</p>' +
+      '<p class="r-where"><span class="r-venue">' + esc(e.venue.name) + '</span>' + (e.venue.neighborhood ? ' · ' + esc(e.venue.neighborhood) : '') + '</p>' +
+      '</div>' +
+      '<p class="r-why">' + (e.owner_pick ? '<span class="pick">' + STAR_SVG + 'Cem’s pick</span>' : '') + md(reason[0]) + (reason[1] ? ' <span class="rest">' + md(reason[1]) + '</span>' : '') + '</p>' +
+      '<div class="r-actions">' +
+      '<button type="button" class="cal-add" data-title="' + esc(title) + '" data-date="' + esc(e.date) + '" data-time="' + esc(start) + '" data-loc="' + esc(e.venue.name + (e.venue.neighborhood ? ', ' + e.venue.neighborhood : '')) + '" data-url="' + esc(link || '') + '" data-id="' + esc(e.id) + '"><span aria-hidden="true">+</span> Calendar<span class="vh"> for ' + esc(title) + '</span></button>' +
+      (link ? '<a class="out" href="' + esc(link) + '" rel="noopener" target="_blank">Tickets &amp; info<span class="vh"> for ' + esc(title) + ' (opens venue site)</span></a>' : '') +
+      '</div></li>';
+  }
+
+  function dateRange(a, b) {
+    var x = d8(a), y = d8(b);
+    if (a === b) return MONTHS_L[x.getUTCMonth()] + ' ' + x.getUTCDate() + ', ' + x.getUTCFullYear();
+    if (x.getUTCMonth() === y.getUTCMonth()) return MONTHS_L[x.getUTCMonth()] + ' ' + x.getUTCDate() + '–' + y.getUTCDate() + ', ' + y.getUTCFullYear();
+    return MONTHS_L[x.getUTCMonth()] + ' ' + x.getUTCDate() + '–' + MONTHS_L[y.getUTCMonth()] + ' ' + y.getUTCDate() + ', ' + y.getUTCFullYear();
+  }
+  var ISSUE = G.issue_href || 'grain-v3.html';
+  var SITE = { instagram: 'https://www.instagram.com/cemoverse.xyz/' };
+
+  function render() {
+    doc.title = 'Cemoverse · ' + G.title;
+    $('#brand').href = ISSUE;
+    $('#g-kick').innerHTML = '<a href="' + esc(ISSUE) + '">This week’s issue</a><span aria-hidden="true">/</span><span>Guide</span>' + (G.sample ? '<span class="g-tag">Sample</span>' : '');
+    $('#g-title').textContent = G.title;
+    $('#g-dates').textContent = dateRange(START, END);
+    $('#g-count').textContent = ALL.length + (ALL.length === 1 ? ' pick' : ' picks') + ' · ' + SECTIONS.length + (SECTIONS.length === 1 ? ' part' : ' parts');
+    $('#g-dek').innerHTML = md(G.dek || '');
+    var intro = $('#g-intro'); intro.innerHTML = md(G.intro || ''); intro.hidden = !G.intro;
+    var brk = '<div class="brk" aria-hidden="true">' + halftoneBreak(guideU.seed) + '</div>';
+    $('#picks').innerHTML = SECTIONS.map(function (s, i) {
+      return brk + '<section class="sec" id="s-' + (i + 1) + '" aria-labelledby="s-' + (i + 1) + '-h">' +
+        '<h2 class="sec-h" id="s-' + (i + 1) + '-h">' + MARK + ' ' + esc(s.title) + '</h2>' +
+        (s.note ? '<p class="sec-sub">' + md(s.note) + '</p>' : '') +
+        '<ol class="rows">' + s.events.map(row).join('') + '</ol></section>';
+    }).join('') + brk;
+    var k = DIR.pick(guideU.mix);
+    $('#colophon-body').innerHTML = '<div class="col-block"><h3>Made in New York</h3>' +
+      '<p>Picked by hand, printed in two riso inks: ' + esc(k[0].name) + ' and ' + esc(k[1].name) + '.</p>' +
+      '<p class="g-back"><a href="' + esc(ISSUE) + '">Back to this week’s issue</a></p>' +
+      '<p><a class="ig" href="' + esc(SITE.instagram) + '" rel="noopener" target="_blank">Follow on Instagram</a></p></div>';
+  }
+
+  var coverStage = null;
+  function boot() {
+    root.setAttribute('data-theme', storedTheme() || (mqDark.matches ? 'dark' : 'light'));
+    $('#theme-toggle').addEventListener('click', function () { setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); });
+    onChange(mqDark, function (e) { if (!storedTheme()) setTheme(e.matches ? 'dark' : 'light', false); });
+    onChange(mqPhone, function () { Stage.refreshAll(); });
+    coverStage = new Stage($('#cover-canvas'), function () { return guideU; });
+    root.setAttribute('data-cover-render', coverStage.mode);
+    render();
+    setTheme(currentTheme(), false);
+    setupTilt();
+  }
+  window.CMV = { guideU: guideU, sections: SECTIONS, combo: COMBO, Stage: Stage };
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script>
+/* Album art toggle and per-event calendar files. The .ics is built in the browser here;
+   production serves static text/calendar files at /ics/e/<id>.ics and the button becomes a plain link. */
+(function () {
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var VTIMEZONE = ['BEGIN:VTIMEZONE', 'TZID:America/New_York', 'X-LIC-LOCATION:America/New_York',
+    'BEGIN:DAYLIGHT', 'TZOFFSETFROM:-0500', 'TZOFFSETTO:-0400', 'TZNAME:EDT', 'DTSTART:19700308T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU', 'END:DAYLIGHT',
+    'BEGIN:STANDARD', 'TZOFFSETFROM:-0400', 'TZOFFSETTO:-0500', 'TZNAME:EST', 'DTSTART:19701101T020000', 'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU', 'END:STANDARD',
+    'END:VTIMEZONE'];
+  function ics(d) {
+    var date = d.date.replace(/-/g, ''), lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Cemoverse//Issue//EN', 'CALSCALE:GREGORIAN'];
+    if (d.time) lines = lines.concat(VTIMEZONE);
+    lines.push('BEGIN:VEVENT', 'UID:' + d.id + '@cemoverse', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z');
+    if (d.time) {
+      // start at the set time, or at doors when the set time is TBA; three hours by default
+      var t = d.time.split(':'), h = +t[0], m = +t[1], eh = h + 3, ed = d.date;
+      if (eh >= 24) { var x = new Date(d.date + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); ed = x.toISOString().slice(0, 10); eh -= 24; }
+      lines.push('DTSTART;TZID=America/New_York:' + date + 'T' + pad(h) + pad(m) + '00', 'DTEND;TZID=America/New_York:' + ed.replace(/-/g, '') + 'T' + pad(eh) + pad(m) + '00');
+    } else {
+      var n = new Date(d.date + 'T00:00:00Z'); n.setUTCDate(n.getUTCDate() + 1);
+      lines.push('DTSTART;VALUE=DATE:' + date, 'DTEND;VALUE=DATE:' + n.toISOString().slice(0, 10).replace(/-/g, ''));
+    }
+    function esc(v) { return String(v).replace(/[\\;,]/g, function (c) { return '\\' + c; }); }
+    lines.push('SUMMARY:' + esc(d.title), 'LOCATION:' + esc(d.loc));
+    if (d.url) lines.push('URL:' + d.url);
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    return lines.join('\r\n') + '\r\n';
+  }
+  function announce(msg) {
+    var live = document.getElementById('cal-live'); if (!live) return;
+    live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 50);
+  }
+  document.addEventListener('click', function (ev) {
+    var art = ev.target.closest && ev.target.closest('.al-art');
+    if (art) { art.setAttribute('aria-pressed', art.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); return; }
+    var b = ev.target.closest && ev.target.closest('.cal-add');
+    if (!b) return;
+    try {
+      var blob = new Blob([ics(b.dataset)], { type: 'text/calendar' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = b.dataset.id + '.ics';
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      b.classList.add('is-done'); b.firstChild.textContent = '✓';
+      announce('Added to calendar');
+    } catch (e) { /* download blocked */ }
+  });
+})();
+</script>
+</body>
+</html>

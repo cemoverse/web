@@ -309,3 +309,104 @@ Checked with the CPU port, 2026-12-25:
 - It is meant to be felt, not seen, and matches the cover's idle breath.
 
 **Off** under `prefers-reduced-motion`, and in still frames (archive covers, no-WebGL fallback).
+
+## Modules
+
+Modules are optional parts of the system. Each issue switches them on through its data. **When a module's data is absent, it renders nothing: no heading, no empty state, no placeholder.** Modules use only the tokens above: no new fonts, colours, radii or shadows.
+
+### Find me at this show
+
+One show a month where Cem meets readers before the set.
+
+**Data:** `issue.meetup`. All fields are strings.
+
+| Field | Required | Meaning |
+|---|---|---|
+| `event_id` | yes | Id of a show in this issue's `events`. If the id does not match a show, nothing renders. |
+| `meet_time` | no | `HH:MM`, 24-hour, New York time. |
+| `meet_spot` | no | Where to look, e.g. "the Atrium bar". Defaults to the venue name. |
+| `note` | no | The note, in Cem's own words. If it is missing, the page writes "Come say hi. I'll be at {meet_spot} from {meet_time}, before {headliner}." |
+| `rsvp_url` | no | An external link (the site is static). Without it there is no RSVP link. |
+
+**When it renders:**
+- **Note block:** after the cover and before the day jump. It comes down once the show's night has passed in New York.
+- **Row marker:** on that show's row, under the venue line: two small ink dots and "Find me here from {time}". It stays all week.
+- `?meetup=0` previews the issue without the module.
+
+**Look:**
+- The block is a `--c-surface` box with a 1px `--c-ink` top rule, capped at `--measure`. It carries the two-dot day mark, which takes the phone ink-B offset.
+- Inside, in order:
+  - a mono `--t--1` label, "Find me at this show", in `--c-ink-2`;
+  - the show (day, date and venue) at `--t-1` 600, linking to its row;
+  - the note at `--t-0`;
+  - "Say you're coming" (the `.out` link style), then "Cem" in mono `--c-ink-2`.
+- The row marker is mono `--t--1` in `--c-ink-2`, with `--mk-s` dots.
+
+**Copy rules:**
+- Warm and low-key, like a note on a record-shop counter. Use first person. Keep it to one or two short sentences.
+- Say where and when, then stop. Don't use exclamation marks, hype or "don't miss".
+- The note is signed "Cem". Everything else on the page keeps the "Cemoverse" voice.
+
+### Moved up
+
+A one-line remark when an act Cemoverse covered in a small room now plays a bigger one.
+
+**Data:** `artist.moved_up = {venue, year}`. `venue` is the earlier room, as a display name. `year` is a number.
+
+**When it renders:**
+- The export writes `moved_up` only when the current venue's size tier is above the earlier venue's. The page never works out tiers itself: if the field is present, the line shows.
+- **On a show row:** one line under the venue, for the first flagged artist on the bill.
+  - For a headliner, it reads "Last on Cemoverse at {venue}, {year}."
+  - For a support act, it reads "{Name}: last on Cemoverse at {venue}, {year}."
+- **In the credits sheet:** the same sentence sits under the artist's name.
+
+**Look:** mono `--t--1` in `--c-ink-2`. It gets no ink, no stamp, no arrow and no badge.
+
+**Copy rules:**
+- It is a fact, not a boast. Don't add "first", "we called it", "rising" or anything similar.
+- The sentence is fixed. Only the venue and the year change.
+
+### Guides
+
+A page type for a hand-picked set of shows around a moment, e.g. "January: the showcase rush". It is a sibling of the issue: `guide-v3.html`.
+
+**Data:**
+
+```
+guide = {
+  id, title, dek, dates: {start, end}, intro,
+  sections: [{title, note, event_ids | events[]}],
+  inks?,          // ["Ink A", "Ink B"], one of the 20 combos
+  issue_href?,    // back link; defaults to the current issue
+  pool?,          // events that sections reference by event_ids
+  sample?         // true only for illustrative data
+}
+```
+
+- Events use the issue's event shape: `id`, `date`, `time`, `doors`, `time_tbd`, `venue: {name, neighborhood}`, `artists: [{name, role}]`, `ticket_url` and `listing_url`.
+  - `why` is the one- or two-sentence reason.
+  - `weight` is optional (`standout`, `strong`, `closer` or `alternate`) and only shapes the cover.
+  - `owner_pick` adds "★ Cem's pick".
+- **Inks:** if `guide.inks` is missing, the guide uses the combo of the ISO week of `dates.start`. `?combo=N` previews a combo.
+- **The issue lists guides in `issue.guides = [{id, title, dates, href}]`.** It shows a small "Guides" list under Previous transmissions only when that array has entries.
+
+**When it renders:**
+- **Cover:** the issue's riso shader, seeded from `hash(guide.id)`. Each pick places a dot cluster: x is its date across the guide's range, y its hour, as in the issue.
+  - The kicker reads "This week's issue / Guide" and links back to the issue.
+  - Then come the title (`--t-display` at 600; 700 stays reserved for the issue number), the date range at `--t-2`, a mono count ("6 picks · 3 parts"), the dek and the "Cemoverse" byline.
+- **Intro:** prose, capped at `--measure`.
+- **Sections:** the issue's section heading (two-square mark), the note as `.sec-sub`, then rows. Picks inside a section sort by date, then time. A section with no resolvable picks is dropped.
+- **Row:** the issue's row component.
+  - The time column stacks day, date and time.
+  - Then come the artists, venue · neighborhood and the why (first sentence in ink, the rest in ink 2).
+  - The actions are "+ Calendar" and "Tickets & info". There is no Listen button and no price line.
+- **Colophon:** the inks, "Back to this week's issue", and the Instagram link. The masthead carries Instagram and the theme toggle, as in the issue.
+- Phone looseness, halftone breaks, reduced motion, no-WebGL fallback and tilt all behave as in the issue.
+
+**Sample data:** `sample: true` shows one small "Sample" tag in the kicker. Any other caveat lives in the data (`_sample_note`), never in visible copy.
+
+**Copy rules:**
+- Curatorial, not a directory: six to twelve picks, each with a reason.
+- Name the moment in the title. Section titles are short and plain ("The marathon nights", "Off the festival", "Late").
+- No prices, no age limits, and no "best of" or ranking language.
+- The public voice is "Cemoverse". Owner picks are "★ Cem's pick".
