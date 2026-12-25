@@ -223,3 +223,8 @@ From 640px up, all of these are aligned or hidden, and shader misregistration dr
 - **Text:** the shader never sits behind text. The canvases are `aria-hidden`, and the figure caption describes the cover.
 
 **Albums carry no category tags** (owner, 2026-12-25): no new/old/classic labels.
+
+### Interaction (cover shader)
+- **Pointer / finger:** within ~0.14 of the cursor, both screens' dots swell (ink A +0.42, ink B +0.28) and push outward, and the two screens separate a little more, like ink squeezed under a roller. Eases in and out at 8% per frame.
+- **Scroll:** ink A drifts down and ink B up (parallax, 5 and 3 cells per 0.0018·scrollY), and misregistration widens with scroll speed, settling back when you stop.
+- Off under `prefers-reduced-motion` and in still frames (archive covers, no-WebGL fallback).

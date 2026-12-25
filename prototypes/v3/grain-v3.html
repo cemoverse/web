@@ -385,7 +385,7 @@ window.CMV_DATA = {"as_of":"2026-12-25","week":{"id":"2026-w52","starts":"2026-1
   function hx(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
   var FRAG = [
     'precision mediump float;',
-    'uniform vec2 uRes;uniform float uTime;uniform float uSeed;uniform float uMis;',
+    'uniform vec2 uRes;uniform float uTime;uniform float uSeed;uniform float uMis;uniform vec3 uPtr;uniform vec2 uScr;',
     'uniform vec4 uShows[16];uniform float uCount;uniform vec3 uA;uniform vec3 uB;uniform vec3 uBg;uniform float uDark;',
     'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
     'float vn(vec2 p){vec2 i=floor(p);vec2 f=fract(p);vec2 u=f*f*(3.0-2.0*f);',
@@ -409,10 +409,14 @@ window.CMV_DATA = {"as_of":"2026-12-25","week":{"id":"2026-w52","starts":"2026-1
     '  float late=smoothstep(0.35,0.65,s.y);',
     '  da+=b*(1.0-late)*0.9+b*0.15;db+=b*late*0.9+b*0.15;',
     ' }',
+    ' vec2 dp=p-uPtr.xy/uRes.y;float pr=exp(-dot(dp,dp)/0.02)*uPtr.z;',
+    ' vec2 push=dp/(length(dp)+0.02)*pr*cell*1.4;',
+    ' da+=pr*0.42;db+=pr*0.28;',
     ' float br=0.07*sin(uTime*0.5+p.x*2.0+p.y*1.3);',
-    ' vec2 mis=vec2(cell*0.22,-cell*0.13)*(0.5+uSeed)*uMis;',
-    ' float a=dots(px+mis,0.2618,cell,da+br);',
-    ' float b=dots(px,1.3090,cell*1.06,db-br);',
+    ' vec2 mis=vec2(cell*0.22,-cell*0.13)*(0.5+uSeed)*uMis+vec2(cell*0.55,-cell*0.35)*uScr.y+push*0.6;',
+    ' vec2 sa=vec2(0.0,uScr.x*cell*5.0);vec2 sb=vec2(0.0,-uScr.x*cell*3.0);',
+    ' float a=dots(px-push+mis+sa,0.2618,cell,da+br);',
+    ' float b=dots(px-push*0.7+sb,1.3090,cell*1.06,db-br);',
     ' float grain=(h21(px*0.73+fract(uSeed)*50.0)-0.5)*0.06;',
     ' vec3 onPaper=uBg*mix(vec3(1.0),uA,a*0.92)*mix(vec3(1.0),uB,b*0.92);',
     ' vec3 onBlack=uBg+uA*a*0.92+uB*b*0.92-uA*uB*a*b*0.6;',
@@ -611,13 +615,22 @@ window.CMV_DATA = {"as_of":"2026-12-25","week":{"id":"2026-w52","starts":"2026-1
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     var L = {};
-    ['uRes', 'uTime', 'uSeed', 'uMis', 'uShows', 'uCount', 'uA', 'uB', 'uBg', 'uDark'].forEach(function (n) {
+    ['uRes', 'uTime', 'uSeed', 'uMis', 'uShows', 'uCount', 'uA', 'uB', 'uBg', 'uDark', 'uPtr', 'uScr'].forEach(function (n) {
       L[n] = gl.getUniformLocation(pr, n) || gl.getUniformLocation(pr, n + '[0]');
     });
-    var showBuf = new Float32Array(64);
+    var showBuf = new Float32Array(64), str = 0, vel = 0, lastY = window.scrollY || 0;
     return {
-      draw: function (u, t) {
-        var w = canvas.width, h = canvas.height, pal = u.pal;
+      draw: function (u, t, live) {
+        var w = canvas.width, h = canvas.height, pal = u.pal, px = 0, py = 0, inside = 0, drift = 0;
+        if (live) {
+          var r = canvas.getBoundingClientRect();
+          if (r.width && POINTER.on && POINTER.x >= r.left && POINTER.x <= r.right && POINTER.y >= r.top && POINTER.y <= r.bottom) {
+            inside = 1; px = (POINTER.x - r.left) / r.width * w; py = (1 - (POINTER.y - r.top) / r.height) * h;
+            this.px = px; this.py = py;
+          } else { px = this.px || 0; py = this.py || 0; }
+          var y = window.scrollY || 0; vel = vel * 0.88 + (y - lastY) * 0.12; lastY = y;
+          str += (inside - str) * 0.08; drift = y * 0.0018;
+        } else { str = 0; vel = 0; }
         gl.viewport(0, 0, w, h);
         showBuf.fill(0);
         u.shows.forEach(function (s, i) { if (i < 16) showBuf.set(s, i * 4); });
@@ -631,10 +644,18 @@ window.CMV_DATA = {"as_of":"2026-12-25","week":{"id":"2026-w52","starts":"2026-1
         if (L.uB) gl.uniform3fv(L.uB, pal.b);
         if (L.uBg) gl.uniform3fv(L.uBg, pal.bg);
         if (L.uDark) gl.uniform1f(L.uDark, pal.dark);
+        if (L.uPtr) gl.uniform3f(L.uPtr, px, py, live ? str : 0);
+        if (L.uScr) gl.uniform2f(L.uScr, live ? drift : 0, live ? Math.min(1, Math.abs(vel) / 30) : 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
     };
   }
+  /* pointer for the cover shader: dots swell and the two screens push apart under the cursor or finger */
+  var POINTER = { x: 0, y: 0, on: false };
+  window.addEventListener('pointermove', function (e) { POINTER.x = e.clientX; POINTER.y = e.clientY; POINTER.on = true; }, { passive: true });
+  window.addEventListener('pointerdown', function (e) { POINTER.x = e.clientX; POINTER.y = e.clientY; POINTER.on = true; }, { passive: true });
+  doc.documentElement.addEventListener('pointerleave', function () { POINTER.on = false; });
+  window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') POINTER.on = false; }, { passive: true });
   function currentTheme() { return root.getAttribute('data-theme') || 'light'; }
   function withPalette(u) { u.pal = DIR.palette(currentTheme(), u.mix); u.mis = mqPhone.matches ? 1 : 0.45; return u; }
 
@@ -675,7 +696,7 @@ window.CMV_DATA = {"as_of":"2026-12-25","week":{"id":"2026-w52","starts":"2026-1
       var self = this;
       if (should && !this.raf) {
         var base = 40 + this.getU().seed * 100, start = performance.now();
-        var loop = function (now) { self.raf = requestAnimationFrame(loop); self.u = self.u || withPalette(self.getU()); self.r.draw(self.u, base + (now - start) / 1000); };
+        var loop = function (now) { self.raf = requestAnimationFrame(loop); self.u = self.u || withPalette(self.getU()); self.r.draw(self.u, base + (now - start) / 1000, true); };
         this.raf = requestAnimationFrame(loop);
       } else if (!should && this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; this.still(); }
     };
