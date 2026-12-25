@@ -1,0 +1,96 @@
+{
+  "schema": "cemoverse-albums/0-sample",
+  "week_id": "2026-w52",
+  "note": "Sample picks for the v2 prototypes. Every field comes from a published 'Listening picks' entry (Dec 16-25, 2026 digests); nothing invented. Category is 'new' unless the source supports old/classic. No cover art: designed for its absence.",
+  "albums": [
+    {
+      "id": "theo-bleckmann-elegy",
+      "artist": "Theo Bleckmann",
+      "title": "Elegy",
+      "label": "ECM",
+      "release_date": "2017-01-27",
+      "year_original": 2017,
+      "category": "old",
+      "featured_track": "Little Elegy",
+      "blurb": "ECM recommends the vocalise of “Little Elegy” and the ambient band’s collective space on “Semblance”.",
+      "links": {
+        "official": "https://ecmrecords.com/product/elegy-theo-bleckmann/",
+        "apple": "https://music.apple.com/us/album/elegy/1443217460"
+      },
+      "via": "ECM",
+      "related_artist_slugs": ["theo-bleckmann"],
+      "related_event_ids": ["20261223-jazz-gallery-theo-bleckmann"]
+    },
+    {
+      "id": "trio-ramberget-god-jul",
+      "artist": "Trio Ramberget",
+      "title": "God Jul",
+      "label": "Trio Ramberget",
+      "release_date": "2026-11-27",
+      "year_original": 2026,
+      "category": "new",
+      "featured_track": "Jul, jul, Strålande Jul",
+      "blurb": "Start with “Jul, jul, Strålande Jul”: trombone, double bass and bass clarinet keep the carol gentle, melancholic and patient.",
+      "links": {
+        "apple": "https://music.apple.com/us/album/god-jul/6816083554",
+        "review": "https://acloserlisten.com/2026/12/25/trio-ramberget-god-jul/"
+      },
+      "via": "A Closer Listen",
+      "related_artist_slugs": [],
+      "related_event_ids": []
+    },
+    {
+      "id": "shuteen-erdenebaatar-bright-folk",
+      "artist": "Shuteen Erdenebaatar",
+      "title": "Bright Folk",
+      "label": "Motéma Music",
+      "release_date": "2026-11-20",
+      "year_original": 2026,
+      "category": "new",
+      "featured_track": "Do You See the Stars I See?",
+      "blurb": "Start with “Do You See the Stars I See?” and follow the piano against the quartet rather than waiting for a solo.",
+      "links": {
+        "apple": "https://music.apple.com/us/album/bright-folk/6806411997",
+        "official": "https://www.shuteenerdenebaatar.com/discography"
+      },
+      "via": "Cornes avec les doigts",
+      "related_artist_slugs": [],
+      "related_event_ids": []
+    },
+    {
+      "id": "joe-henderson-at-the-lighthouse",
+      "artist": "Joe Henderson Quintet",
+      "title": "At the Lighthouse: If You’re Not Part of the Solution, You’re Part of the Problem",
+      "label": "Craft Recordings (deluxe reissue)",
+      "release_date": "2026-11-20",
+      "year_original": 1970,
+      "reissue": { "label": "Craft Recordings", "year": 2026 },
+      "category": "old",
+      "featured_track": null,
+      "blurb": "Listen for George Cables’s electric piano against Joe Henderson and Woody Shaw’s horns. The digital set has 23 performances, up from six on the original.",
+      "links": {
+        "apple": "https://music.apple.com/us/album/at-the-lighthouse-if-youre-not-part-of-the/6795337286"
+      },
+      "via": "Jazz and Coffee",
+      "related_artist_slugs": ["george-cables"],
+      "related_event_ids": []
+    },
+    {
+      "id": "ellington-strayhorn-nutcracker-suite",
+      "artist": "Duke Ellington & Billy Strayhorn",
+      "title": "The Nutcracker Suite",
+      "label": "Columbia",
+      "release_date": null,
+      "year_original": 1960,
+      "category": "classic",
+      "featured_track": "Sugar Rum Cherry",
+      "blurb": "Start with “Sugar Rum Cherry,” where the Sugar Plum Fairy trades her celesta for low reeds and a slow swing.",
+      "links": {
+        "apple": "https://music.apple.com/us/album/the-nutcracker-suite-expanded-edition/1655984531"
+      },
+      "via": "Jazz Noted",
+      "related_artist_slugs": [],
+      "related_event_ids": []
+    }
+  ]
+}

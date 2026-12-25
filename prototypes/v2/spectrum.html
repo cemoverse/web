@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cemoverse · Week 52 · December 21–27, 2026 · Spectrum</title>
+<meta name="description" content="Cemoverse, week 52: ten NYC shows across five nights, each with a one-line why, plus five records to hear.">
+<meta name="color-scheme" content="light dark">
+<!--
+CEMOVERSE v2 · DIRECTION: SPECTRUM
+Reference world (color, type and shader only, not a page metaphor): scientific charts and
+spectrograms: thin precise rules, a data-ink attitude, an oscilloscope's single trace.
+
+FONTS (Google Fonts)
+- IBM Plex Sans 300–600: listings, numbers, headings. A precise grotesk with true tabular figures,
+  so times, counts and prices align like a table; 300 for the big issue number.
+- Alegreya 400/500: Spider's notes, the lede and empty states only. A humanist serif, so the
+  editor's voice reads as a person beside the data.
+
+COLOR (both modes designed: chart paper by day, the scope at night)
+- Ground     #FFFFFF / #0A0C0E  true white chart paper (not off-white) / near-black
+- Surface    #F0F2F4 / #13171B  canvas placeholder, embed frame, today cell
+- Data ink   #0E1216 / #E7EBEE  text and the spectrogram's single ink, 18.8:1 / 16.3:1
+- Ink 2      #4A535C / #9AA4AD  secondary text, 7.8:1 / 7.7:1
+- Rule       #C9D0D6 / #262C32  1 px hairlines
+- Vermilion  #C0341E / #FF6B4F  ★ picks, today, focus ring (5.6:1 / 7.0:1); shader uses #D33A22 by day
+
+SHADER: the cover is the data. Seven bands, one per night; each show is a frequency peak with
+harmonics (height = start time, strength = Spider's slot); ★ picks print in vermilion; empty nights
+stay noise (this week shows the Christmas gap). Drone share raises the noise floor, club share
+speeds the flicker. One oscilloscope trace across the top sums the week. Output is quantized to ten
+levels, like a printed chart.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* ===== Spectrum tokens ===== */
+:root{
+  --f-display:"IBM Plex Sans","Helvetica Neue",sans-serif;
+  --f-text:"IBM Plex Sans","Helvetica Neue",sans-serif;
+  --f-mono:"IBM Plex Sans","Helvetica Neue",sans-serif;
+  --f-note:"Alegreya","Palatino Linotype",serif;
+  --t-0:.75rem; --t-1:.875rem; --t-2:1rem; --t-3:1.25rem; --t-4:1.625rem; --t-5:2.375rem; --t-6:clamp(5rem,26vw,10rem);
+  --lh-tight:1.1; --lh-text:1.5;
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem; --s-6:2rem; --s-7:3rem; --s-8:4.5rem;
+  --r-0:0; --r-1:0;
+  --m-fast:120ms; --m-slow:600ms;
+  --hair:1px;
+  --focus-w:2px; --focus-o:2px;
+  --measure:36rem; --page:78rem;
+}
+/* chart paper: true white, one data ink, one highlight */
+[data-theme="light"]{
+  --c-bg:#FFFFFF; --c-surface:#F0F2F4; --c-ink:#0E1216; --c-ink-2:#4A535C; --c-rule:#C9D0D6;
+  --c-star:#C0341E; --c-focus:#C0341E;
+}
+/* the scope at night: phosphor-neutral ink on near-black, highlight warms up */
+[data-theme="dark"]{
+  --c-bg:#0A0C0E; --c-surface:#13171B; --c-ink:#E7EBEE; --c-ink-2:#9AA4AD; --c-rule:#262C32;
+  --c-star:#FF6B4F; --c-focus:#FF6B4F;
+}
+/* ===== Spectrum system ===== */
+body{background:var(--c-bg);color:var(--c-ink);font:400 var(--t-2)/var(--lh-text) var(--f-text);font-variant-numeric:tabular-nums lining-nums}
+a{color:inherit;text-decoration-thickness:var(--hair);text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+.masthead{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4);max-width:var(--page);margin:0 auto;border-bottom:var(--hair) solid var(--c-rule)}
+.brand{font:600 var(--t-2)/1 var(--f-display);text-decoration:none}
+.mast-sub{font-size:var(--t-0);color:var(--c-ink-2)}
+.theme{font:500 var(--t-0)/1 var(--f-text);color:var(--c-ink);background:none;border:var(--hair) solid var(--c-ink);padding:var(--s-2) var(--s-3);cursor:pointer;display:inline-flex;gap:var(--s-2);align-items:center;min-height:2.75rem}
+.theme-box{width:.75rem;height:.75rem;border:var(--hair) solid var(--c-ink)}
+.theme[aria-pressed="true"] .theme-box{background:var(--c-ink)}
+
+.cover{max-width:var(--page);margin:0 auto;padding:var(--s-4);display:grid;gap:var(--s-4)}
+.cover-art canvas{width:100%;aspect-ratio:16/10;height:auto;background:var(--c-surface);border-bottom:var(--hair) solid var(--c-ink)}
+.cover-axis{display:grid;grid-template-columns:repeat(7,1fr);list-style:none;margin:0;padding:0}
+.cover-axis li{display:grid;padding-top:var(--s-1);border-left:var(--hair) solid var(--c-rule);padding-left:var(--s-1);font-size:var(--t-0);line-height:1.3}
+.cover-axis li:first-child{border-left-color:transparent}
+.ax-n{color:var(--c-ink-2)}
+.cover-meta{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-4);align-items:end}
+.issue{margin:0;grid-row:1 / span 2;display:grid;line-height:1}
+.issue-w{font:500 var(--t-1)/1 var(--f-text);color:var(--c-ink-2)}
+.issue-n{font:300 var(--t-6)/.85 var(--f-display);letter-spacing:-.04em}
+.issue-dates{margin:0;font:500 var(--t-3)/1.2 var(--f-text)}
+.issue-count{margin:var(--s-1) 0 0;font-size:var(--t-1);color:var(--c-ink-2)}
+.lede{grid-column:1 / -1;margin:var(--s-5) 0 0;font:400 var(--t-3)/1.4 var(--f-note);max-width:var(--measure)}
+.lede .prov{font-family:var(--f-text);font-size:var(--t-1)}
+.cal{grid-column:1 / -1;margin:var(--s-4) 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
+.btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:var(--s-2) var(--s-4);background:var(--c-ink);color:var(--c-bg);font:500 var(--t-2)/1.1 var(--f-text);text-decoration:none}
+.btn:hover{background:var(--c-star);color:var(--c-bg);text-decoration:none}
+.cal-note{font-size:var(--t-0);color:var(--c-ink-2);max-width:22rem}
+
+.dayjump{position:sticky;top:0;z-index:5;background:var(--c-bg);max-width:var(--page);margin:var(--s-5) auto 0;padding:0 var(--s-4);border-block:var(--hair) solid var(--c-ink)}
+.dayjump ol{display:grid;grid-template-columns:repeat(7,1fr)}
+.dj a,.dj>span{display:grid;padding:var(--s-2) var(--s-1);min-height:3.5rem;text-decoration:none;line-height:1.2}
+.dj+.dj{border-left:var(--hair) solid var(--c-rule)}
+.dj-d{font-size:var(--t-0);color:var(--c-ink-2)}
+.dj-n{font:500 var(--t-3)/1.1 var(--f-display)}
+.dj-c{font-size:.6875rem;color:var(--c-ink-2)}
+.dj.is-empty .dj-n{color:var(--c-ink-2);font-weight:300}
+.dj.is-today{background:var(--c-surface)}
+.dj.is-today .dj-d{color:var(--c-star)}
+.dj a:hover .dj-n{text-decoration:underline}
+.dj-next{margin:0;padding:var(--s-2) var(--s-1);font-size:var(--t-1);border-top:var(--hair) solid var(--c-rule)}
+
+.picks,.board,.albums,.archive,.colophon{max-width:var(--page);margin:0 auto;padding:var(--s-7) var(--s-4) 0}
+.sec-h{font:500 var(--t-4)/var(--lh-tight) var(--f-display);margin:0 0 var(--s-2)}
+.sec-h .star{color:var(--c-star)}
+.sec-sub{margin:0 0 var(--s-2);color:var(--c-ink-2);font-size:var(--t-1);max-width:var(--measure)}
+.about-spider{font-family:var(--f-note);font-size:var(--t-2)}
+.empty{font:400 var(--t-3)/1.4 var(--f-note);margin:var(--s-3) 0 var(--s-2);max-width:var(--measure)}
+.empty-sub{color:var(--c-ink-2);margin:0;max-width:var(--measure);font-size:var(--t-1)}
+
+.day{margin-top:var(--s-6);scroll-margin-top:7rem}
+.day-h{font:500 var(--t-3)/1.2 var(--f-display);margin:0;padding-bottom:var(--s-2);border-bottom:var(--hair) solid var(--c-ink);display:flex;gap:var(--s-2);align-items:baseline}
+.day-date{color:var(--c-ink-2);font-weight:400}
+.day-today{font-size:var(--t-0);color:var(--c-star);font-weight:500}
+.day-note{margin:var(--s-2) 0 0;font:400 var(--t-2)/1.45 var(--f-note);color:var(--c-ink-2);max-width:var(--measure)}
+.day-note .prov{font-family:var(--f-text);font-size:var(--t-0)}
+.day-none{margin:var(--s-2) 0 0;color:var(--c-ink-2);font-size:var(--t-1)}
+
+.row{display:grid;grid-template-columns:4rem 1fr;gap:var(--s-3);padding:var(--s-3) 0 var(--s-4);border-bottom:var(--hair) solid var(--c-rule)}
+.r-time{display:flex;flex-direction:column;font:500 var(--t-2)/1.3 var(--f-text)}
+.r-doors,.r-tba{font-size:var(--t-0);color:var(--c-ink-2);font-weight:400}
+.r-main p{margin:0}
+.r-artists{font:500 var(--t-3)/1.25 var(--f-text)}
+.artist{text-decoration:none}
+.artist:hover{text-decoration:underline}
+.artist.head{font-weight:600}
+.r-support{display:block;font-size:var(--t-1);color:var(--c-ink-2);font-weight:400;margin-top:var(--s-1)}
+.r-support .artist{color:var(--c-ink)}
+.r-where{margin-top:var(--s-1)!important;font-size:var(--t-1)}
+.r-venue{font-weight:500}
+.r-price{font-size:var(--t-1);color:var(--c-ink-2)}
+.r-na{font-style:italic}
+.r-why{margin-top:var(--s-2)!important;font:400 1.0625rem/1.45 var(--f-note);max-width:var(--measure)}
+.prov{font:500 var(--t-0)/1 var(--f-text);margin-right:var(--s-1);padding:.15em var(--s-1);border:var(--hair) solid currentColor;display:inline-block;vertical-align:.12em}
+.prov-spider{color:var(--c-ink)}
+.prov-cem,.star{color:var(--c-star)}
+.r-actions{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);align-items:center;margin-top:var(--s-3)}
+.listen{font:500 var(--t-1)/1 var(--f-text);color:var(--c-ink);background:none;border:var(--hair) solid var(--c-ink);min-height:2.75rem;padding:0 var(--s-3);display:inline-flex;gap:var(--s-2);align-items:center;cursor:pointer}
+.listen:hover,.listen[aria-expanded="true"]{background:var(--c-ink);color:var(--c-bg)}
+.tri{width:0;height:0;border-style:solid;border-width:.32rem 0 .32rem .55rem;border-color:transparent transparent transparent currentColor}
+.listen[aria-expanded="true"] .tri{border-width:0;width:.55rem;height:.65rem;border-left:.18rem solid currentColor;border-right:.18rem solid currentColor}
+.out{font-size:var(--t-1);min-height:2.75rem;display:inline-flex;align-items:center}
+.embed{margin-top:var(--s-3)}
+.embed-frame{border:var(--hair) solid var(--c-ink);padding:var(--s-3) var(--s-4);min-height:7.5rem;display:grid;gap:var(--s-2);font-size:var(--t-1);background:var(--c-surface)}
+.embed-k{font-weight:600}
+.embed-q{color:var(--c-ink-2)}
+
+#albums-list{margin-top:var(--s-4);border-top:var(--hair) solid var(--c-ink)}
+.al{display:grid;grid-template-columns:4rem 1fr;gap:var(--s-3);padding:var(--s-4) 0;border-bottom:var(--hair) solid var(--c-rule)}
+.al-tag{margin:0;font-size:var(--t-1);color:var(--c-ink-2)}
+.al-classic .al-tag,.al-old .al-tag{font-style:italic}
+.al-body p{margin:var(--s-1) 0 0;max-width:var(--measure)}
+.al-h{margin:0;font:500 var(--t-3)/1.25 var(--f-text)}
+.al-artist{display:block;font-weight:400;font-size:var(--t-2);color:var(--c-ink-2)}
+.al-meta{font-size:var(--t-1);color:var(--c-ink-2)}
+.al-cue{font:400 1.0625rem/1.45 var(--f-note)}
+.al-rooms{margin-top:var(--s-3)!important;font-size:var(--t-1);padding-top:var(--s-2);border-top:var(--hair) dashed var(--c-rule)}
+.al-rooms-k{color:var(--c-star);font-weight:500}
+.al-links{display:flex;gap:var(--s-4);align-items:baseline;margin-top:var(--s-3)!important;font-size:var(--t-1)}
+.al-via{color:var(--c-ink-2);font-size:var(--t-0)}
+
+#archive-list{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-4) var(--s-3);margin-top:var(--s-4)}
+.ar figure{margin:0}
+.ar a{text-decoration:none;display:block}
+.ar canvas{width:100%;height:auto;aspect-ratio:16/10;background:var(--c-surface);border-bottom:var(--hair) solid var(--c-ink)}
+.ar figcaption{display:grid;padding-top:var(--s-2);line-height:1.35;font-size:var(--t-1)}
+.ar-l{font-weight:600}
+.ar-current .ar-l{color:var(--c-star)}
+.ar-s{font-size:var(--t-0);color:var(--c-ink-2)}
+
+.colophon{padding-bottom:var(--s-8)}
+#colophon-body{display:grid;gap:var(--s-5);margin-top:var(--s-3);border-top:var(--hair) solid var(--c-ink);padding-top:var(--s-4)}
+.col-block h3{font:600 var(--t-1)/1.2 var(--f-text);margin:0 0 var(--s-2)}
+.col-block p,.col-block li{margin:0 0 var(--s-2);font-size:var(--t-1);max-width:var(--measure)}
+.col-k{font-weight:600;margin-right:var(--s-1)}
+.swatches li{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}
+.sw{width:1.25rem;height:1.25rem;border:var(--hair) solid var(--c-rule)}
+code{font:400 var(--t-0)/1.4 var(--f-text);background:var(--c-surface);padding:0 var(--s-1)}
+
+.artist-view{max-width:var(--page);margin:0 auto;padding:0 var(--s-4) var(--s-8)}
+.av-back{margin:0;padding:var(--s-3) 0;font-size:var(--t-1)}
+.av-art canvas{width:100%;height:9rem;background:var(--c-surface);border-bottom:var(--hair) solid var(--c-ink)}
+.av-name{font:400 var(--t-5)/1.05 var(--f-display);margin:var(--s-4) 0 0}
+.av-sec{margin-top:var(--s-6)}
+.av-sec h2{font:500 var(--t-2)/1.2 var(--f-text);margin:0;padding-bottom:var(--s-2);border-bottom:var(--hair) solid var(--c-ink)}
+.av-list li{padding:var(--s-3) 0;border-bottom:var(--hair) solid var(--c-rule);display:grid;gap:var(--s-1)}
+.av-apps li{grid-template-columns:4rem 1fr;gap:var(--s-3)}
+.av-date{font-weight:500}
+.av-what{display:grid}
+.av-venue,.av-because{color:var(--c-ink-2);font-size:var(--t-1)}
+.av-list .r-why{margin:0}
+.noscript{padding:var(--s-4)}
+
+@media (min-width:56rem){
+  .masthead{padding:var(--s-4) var(--s-6)}
+  .cover{padding:var(--s-5) var(--s-6);grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s-6);align-items:end}
+  .cover-art canvas{aspect-ratio:21/10}
+  .cover-meta{grid-template-columns:1fr}
+  .issue{grid-row:auto}
+  .picks,.board,.albums,.archive,.colophon,.artist-view{padding-left:var(--s-6);padding-right:var(--s-6)}
+  .dayjump{padding:0 var(--s-6)}
+  .row{grid-template-columns:6rem minmax(0,1fr)}
+  .r-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,5fr);column-gap:var(--s-5)}
+  .r-artists{grid-column:1}
+  .r-where{grid-column:1}
+  .r-price{grid-column:2;grid-row:1;text-align:right;margin-top:.3em!important}
+  .r-why{grid-column:3;grid-row:1 / span 2;margin-top:0!important}
+  .r-actions,.embed{grid-column:1 / -1}
+  .al{grid-template-columns:8rem 1fr}
+  #archive-list{grid-template-columns:repeat(4,1fr)}
+  #colophon-body{grid-template-columns:repeat(4,1fr)}
+  .av-art canvas{height:14rem}
+}
+
+/* ---- shared structure (uses only the tokens above) ---- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--s-5)}
+body{margin:0;overflow-x:hidden;overflow-wrap:break-word}
+.dayjump ol{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+@media (max-width:30rem){.dj-cw{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+img,canvas{display:block;max-width:100%}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--s-3);top:calc(-1 * var(--s-8));z-index:20}
+.skip:focus{top:var(--s-3)}
+:focus-visible{outline:var(--focus-w) solid var(--c-focus);outline-offset:var(--focus-o)}
+[hidden]{display:none!important}
+#wipe{position:fixed;inset:0;z-index:30;pointer-events:none;visibility:hidden}
+#wipe.on{visibility:visible}
+#wipe canvas{width:100%;height:100%}
+.dayjump ol,.rows,.av-list,.swatches,#albums-list,#archive-list,.col-block ul{list-style:none;margin:0;padding:0}
+.embed-frame p{margin:0}
+details.more{display:inline}
+details.more summary{display:inline;cursor:pointer}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="dir-spectrum">
+<a class="skip" href="#board">Skip to the board</a>
+<header class="masthead" id="top">
+  <a class="brand" href="#top">Cemoverse</a>
+  <span class="mast-sub">NYC live music, one issue a week</span>
+  <button type="button" id="theme-toggle" class="theme" aria-pressed="false"><span class="theme-box" aria-hidden="true"></span>Dark mode</button>
+</header>
+
+<main id="issue">
+  <section class="cover" aria-labelledby="issue-title">
+    <div class="cover-art">
+      <canvas id="cover-canvas" aria-hidden="true"></canvas>
+      <ol class="cover-axis" id="cover-axis" aria-hidden="true"></ol>
+    </div>
+    <div class="cover-meta">
+      <h1 id="issue-title" class="issue"><span class="issue-w">Week</span> <span class="issue-n" id="issue-num">52</span></h1>
+      <p class="issue-dates" id="issue-dates">December 21–27, 2026</p>
+      <p class="issue-count" id="issue-count"></p>
+      <p class="lede" id="lede"></p>
+      <p class="cal"><a class="btn" id="cal-link" href="/ics/picks.ics">Add&nbsp;<span aria-hidden="true">★</span><span class="vh">starred</span>&nbsp;picks to my calendar</a><span class="cal-note">One subscription. New ★ picks appear on their own each week.</span></p>
+    </div>
+  </section>
+
+  <nav class="dayjump" id="dayjump" aria-label="Jump to a day"></nav>
+
+  <section class="picks" id="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h" class="sec-h"><span class="star" aria-hidden="true">★</span> Cem’s picks</h2>
+    <div id="picks-body"></div>
+  </section>
+
+  <section class="board" id="board" aria-labelledby="board-h" tabindex="-1">
+    <h2 id="board-h" class="sec-h">Spider’s board</h2>
+    <p class="sec-sub" id="board-meta"></p>
+    <p class="sec-sub about-spider">Spider is Cemoverse’s AI editor. Every note below is his, word for word.</p>
+    <div id="board-days"></div>
+  </section>
+
+  <section class="albums" id="albums" aria-labelledby="albums-h">
+    <h2 id="albums-h" class="sec-h">Albums of the week</h2>
+    <p class="sec-sub">New, old and classic records, with a line on where to start. Where a record leads to a room in town, it says so.</p>
+    <ol id="albums-list"></ol>
+  </section>
+
+  <section class="archive" id="archive" aria-labelledby="archive-h">
+    <h2 id="archive-h" class="sec-h">The archive</h2>
+    <p class="sec-sub">Every week is a permanent issue. Each cover is drawn by the same shader, seeded from that week’s shows.</p>
+    <ol id="archive-list"></ol>
+  </section>
+
+  <footer class="colophon" id="colophon" aria-labelledby="colophon-h">
+    <h2 id="colophon-h" class="sec-h">Colophon · Spectrum</h2>
+    <div id="colophon-body"></div>
+  </footer>
+</main>
+
+<section id="artist-view" class="artist-view" hidden aria-labelledby="artist-name">
+  <p class="av-back"><a href="#top">← Week 52</a></p>
+  <div class="av-art"><canvas id="artist-canvas" aria-hidden="true"></canvas></div>
+  <h1 id="artist-name" class="av-name"></h1>
+  <div id="artist-body"></div>
+</section>
+
+<div id="wipe" aria-hidden="true"><canvas></canvas></div>
+<noscript><p class="noscript">This prototype builds the issue with JavaScript. The production site renders the same list as static HTML.</p></noscript>
+
+<script>
+window.CMV_DATA = {"as_of":"2026-12-25","week":{"id":"2026-w52","starts":"2026-12-21","ends":"2026-12-27","label":"December 21–27, 2026","lede":"Start with Niblock, Jamile and Disco Tehran.","days":{"2026-12-21":{"text":"Both Gallery sets overlap Roulette. Re-entry makes a split night possible, but budget time for the borough hop.","by":"spider"},"2026-12-23":{"text":"The Gallery’s 9 p.m. set and the Printups’ late set are direct alternatives.","by":"spider"},"2026-12-26":{"text":"DROM, Elsewhere and Public Records are effectively a one-room decision absent individual set times.","by":"spider"},"2026-12-24":{"text":"Kenny Barron’s quartet residency at the Vanguard runs Dec 22–27; set times for tonight aren’t confirmed.","by":null}},"owner_picks":[]},"events":[{"id":"20261221-roulette-phill-niblock","title":"Phill Niblock Winter Solstice 2026: 6 Hours of Music and Film","date":"2026-12-21","time":"18:00","doors":"17:00","time_tbd":false,"venue":{"name":"Roulette","neighborhood":"Downtown Brooklyn"},"artists":[{"name":"Phill Niblock","slug":"phill-niblock","role":"headliner"},{"name":"Katherine Liberovskaya","slug":"katherine-liberovskaya","role":"support"}],"price":"$25 advance / $30 door / $20 student-senior","ticket_url":null,"listing_url":"https://roulette.org/event/phill-niblock-winter-solstice-2026/","genres":["drone","experimental film"],"board":{"slot":"standout","rank":1,"note":"Six hours of sustained tones and projections from *The Movement of People Working*, assembled with Katherine Liberovskaya. Re-entry is allowed: take an hour or take the whole night."},"owner_pick":false},{"id":"20261221-jazz-gallery-wajdi-cherif","title":"Jazz Composers’ Showcase Vol. 23","date":"2026-12-21","time":"19:00","doors":null,"time_tbd":false,"venue":{"name":"The Jazz Gallery","neighborhood":"Chelsea"},"artists":[{"name":"Wajdi Cherif","slug":"wajdi-cherif","role":"headliner"},{"name":"Zhengtao Pan","slug":"zhengtao-pan","role":"support"},{"name":"Samyog Regmi","slug":"samyog-regmi","role":"support"}],"price":null,"ticket_url":null,"listing_url":"https://jazzgallery.org/calendar/jcs-dec-21-2026","genres":["large-ensemble jazz"],"board":{"slot":"standout","rank":2,"note":"Miho Hazama’s large-ensemble series puts three composers on the same bandstand: Wajdi Cherif, Zhengtao Pan and Samyog Regmi. A stronger story than another holiday standards set."},"owner_pick":false},{"id":"20261222-jazz-gallery-jamile","title":"Jamile Quartet feat. Steve Wilson","date":"2026-12-22","time":"19:00","doors":null,"time_tbd":false,"venue":{"name":"The Jazz Gallery","neighborhood":"Chelsea"},"artists":[{"name":"Jamile","slug":"jamile","role":"headliner"},{"name":"Steve Wilson","slug":"steve-wilson","role":"support"},{"name":"Miki Yamanaka","slug":"miki-yamanaka","role":"support"},{"name":"Simón Willson","slug":"simon-willson","role":"support"},{"name":"Jimmy Macbride","slug":"jimmy-macbride","role":"support"}],"price":null,"ticket_url":null,"listing_url":"https://jazzgallery.org/calendar/jamile-dec-22-2026","genres":["vocal jazz","brazilian jazz"],"board":{"slot":"standout","rank":3,"note":"The Brazilian vocalist’s first Gallery date as a leader puts Filó Machado and Herbie Hancock on the same set list, with premieres alongside *Pursuit of a Pulse* (Cellar Music Group, as credited by the venue). Wilson doubles on alto sax and alto flute."},"owner_pick":false},{"id":"20261222-village-vanguard-kenny-barron","title":"Kenny Barron Quartet","date":"2026-12-22","time":null,"doors":null,"time_tbd":true,"venue":{"name":"Village Vanguard","neighborhood":"West Village"},"artists":[{"name":"Kenny Barron","slug":"kenny-barron","role":"headliner"},{"name":"Riko Sasaki","slug":"riko-sasaki","role":"support"},{"name":"Dezron Douglas","slug":"dezron-douglas","role":"support"},{"name":"Johnathan Blake","slug":"johnathan-blake","role":"support"}],"price":null,"ticket_url":null,"listing_url":"https://villagevanguard.com/","genres":["small-group jazz"],"board":{"slot":"alternate","rank":4,"note":"Riko Sasaki on sax, Dezron Douglas on bass and Johnathan Blake on drums give the residency a specific lineup worth tracking. Keep Tuesday for Jamile if choosing one; try a later Barron date."},"owner_pick":false},{"id":"20261223-jazz-gallery-theo-bleckmann","title":"Theo Bleckmann & Friends Holiday Concert","date":"2026-12-23","time":"19:00","doors":null,"time_tbd":false,"venue":{"name":"The Jazz Gallery","neighborhood":"Chelsea"},"artists":[{"name":"Theo Bleckmann","slug":"theo-bleckmann","role":"headliner"},{"name":"Mim Crellin","slug":"mim-crellin","role":"support"},{"name":"Sabeth Perez","slug":"sabeth-perez","role":"support"},{"name":"Imani Rousselle","slug":"imani-rousselle","role":"support"},{"name":"Rosie Bullen","slug":"rosie-bullen","role":"support"},{"name":"Becca Stevens","slug":"becca-stevens","role":"support"},{"name":"Matthew Sheens","slug":"matthew-sheens","role":"support"},{"name":"Morten Duun","slug":"morten-duun","role":"support"},{"name":"Devon Gates","slug":"devon-gates","role":"support"},{"name":"Nathan Ellman-Bell","slug":"nathan-ellman-bell","role":"support"}],"price":null,"ticket_url":null,"listing_url":"https://jazzgallery.org/calendar/theo-bleckmann-dec23-2026","genres":["vocal jazz","ensemble"],"board":{"slot":"strong","rank":5,"note":"Five billed singers plus guest Becca Stevens make this a vocal-ensemble night, not just a leader-and-accompaniment holiday set."},"owner_pick":false},{"id":"20261223-dizzys-club-marcus-printup","title":"Marcus and Riza Printup’s Pajama Jam Jazz Party","date":"2026-12-23","time":"21:00","doors":null,"time_tbd":false,"venue":{"name":"Dizzy’s Club","neighborhood":"Columbus Circle"},"artists":[{"name":"Marcus Printup","slug":"marcus-printup","role":"headliner"},{"name":"Riza Printup","slug":"riza-printup","role":"support"}],"price":"$55 regular / $30 student incl. ticket fees; $25 food/beverage minimum","ticket_url":"https://ticketing.jazz.org/22131/22133","listing_url":"https://ticketing.jazz.org/22131/22133","genres":["jazz","trumpet and harp"],"board":{"slot":"alternate","rank":6,"note":"Trumpet and harp share the front line."},"owner_pick":false},{"id":"20261226-elsewhere-matias-aguayo","title":"Disco Tehran: End of Year Party","date":"2026-12-26","time":null,"doors":"22:30","time_tbd":true,"venue":{"name":"Elsewhere","neighborhood":"Bushwick"},"artists":[{"name":"Matias Aguayo","slug":"matias-aguayo","role":"headliner"},{"name":"MIRZA","slug":"mirza","role":"support"},{"name":"Myyuh","slug":"myyuh","role":"support"},{"name":"Arjun ShahInés","slug":"arjun-shahines","role":"support"}],"price":"$30.44 before service fees","ticket_url":null,"listing_url":"https://www.elsewhere.club/events/2003976487620","genres":["diaspora club","left-field dance"],"board":{"slot":"standout","rank":7,"note":"Aguayo’s rhythmic vocal loops give this particular year-end edition a reason to lead; MIRZA and Myyuh keep the party rooted in Disco Tehran."},"owner_pick":false},{"id":"20261226-public-records-oscar-nn","title":"Public Records: Soul Summit / DJ Scribe and multiroom bill","date":"2026-12-26","time":"23:00","doors":null,"time_tbd":false,"venue":{"name":"Public Records","neighborhood":"Gowanus"},"artists":[{"name":"Oscar Nñ","slug":"oscar-nn","role":"headliner"},{"name":"Will Automagic & S4M23","slug":"will-automagic-s4m23","role":"support"},{"name":"HONEY B & DJ Shannon","slug":"honey-b-dj-shannon","role":"support"},{"name":"Soul Summit","slug":"soul-summit","role":"support"},{"name":"DJ Scribe","slug":"dj-scribe","role":"support"}],"price":null,"ticket_url":null,"listing_url":"https://publicrecords.nyc/?c=1","genres":["house","club"],"board":{"slot":"alternate","rank":8,"note":"Soul Summit’s Brooklyn house lineage is the draw; the venue also bills Oscar Nñ, Will Automagic & S4M23, and HONEY B & DJ Shannon."},"owner_pick":false},{"id":"20261226-drom-dj-aliaz","title":"Persian After Dark","date":"2026-12-26","time":null,"doors":"22:00","time_tbd":true,"venue":{"name":"DROM","neighborhood":"East Village"},"artists":[{"name":"DJ Aliaz","slug":"dj-aliaz","role":"headliner"}],"price":"$44 standing / $55 guaranteed seating incl. fees; $20 table minimum for seating","ticket_url":null,"listing_url":"https://dromnyc.com/event/vienna-entertainment-group-presents-persian-after-dark/","genres":["persian pop","diaspora club"],"board":{"slot":"alternate","rank":9,"note":"Persian hits and remixes at a room better known here for live crossovers; the most distinct dance floor of the three."},"owner_pick":false},{"id":"20261227-public-records-eli-escobar","title":"The Atrium: Eli Escobar Open To Close","date":"2026-12-27","time":"16:00","doors":null,"time_tbd":false,"venue":{"name":"Public Records","neighborhood":"Gowanus"},"artists":[{"name":"Eli Escobar","slug":"eli-escobar","role":"headliner"}],"price":null,"ticket_url":null,"listing_url":"https://publicrecords.nyc/?c=1","genres":["house","open-to-close dj set"],"board":{"slot":"closer","rank":10,"note":"The format is the fresh angle after his appearance alongside Mike D in #069: one selector has the whole afternoon, not an opening slot."},"owner_pick":false}],"artists":{"phill-niblock":{"name":"Phill Niblock","appearances":[{"date":"2026-12-21","venue":"Roulette","title":"Phill Niblock Winter Solstice 2026: 6 Hours of Music and Film"}],"related":[{"name":"Ka Baird","slug":"ka-baird","because":["drone"],"last_seen":{"date":"2026-12-17","venue":"Roulette"}},{"name":"Marisa Anderson","slug":"marisa-anderson","because":["drone"],"last_seen":{"date":"2026-06-10","venue":"Union Pool"}},{"name":"Boris","slug":"boris","because":["drone"],"last_seen":{"date":"2026-08-15","venue":"Pier 78 (boat)"}},{"name":"Kali Malone","slug":"kali-malone","because":["drone"],"last_seen":{"date":"2026-05-01","venue":"Pioneer Works"}}]},"katherine-liberovskaya":{"name":"Katherine Liberovskaya","appearances":[{"date":"2026-12-21","venue":"Roulette","title":"Phill Niblock Winter Solstice 2026: 6 Hours of Music and Film"}],"related":[{"name":"Ka Baird","slug":"ka-baird","because":["drone"],"last_seen":{"date":"2026-12-17","venue":"Roulette"}},{"name":"Marisa Anderson","slug":"marisa-anderson","because":["drone"],"last_seen":{"date":"2026-06-10","venue":"Union Pool"}},{"name":"Boris","slug":"boris","because":["drone"],"last_seen":{"date":"2026-08-15","venue":"Pier 78 (boat)"}},{"name":"Kali Malone","slug":"kali-malone","because":["drone"],"last_seen":{"date":"2026-05-01","venue":"Pioneer Works"}}]},"wajdi-cherif":{"name":"Wajdi Cherif","appearances":[{"date":"2026-12-21","venue":"The Jazz Gallery","title":"Jazz Composers’ Showcase Vol. 23"}],"related":[]},"zhengtao-pan":{"name":"Zhengtao Pan","appearances":[{"date":"2026-12-21","venue":"The Jazz Gallery","title":"Jazz Composers’ Showcase Vol. 23"}],"related":[]},"samyog-regmi":{"name":"Samyog Regmi","appearances":[{"date":"2026-12-21","venue":"The Jazz Gallery","title":"Jazz Composers’ Showcase Vol. 23"}],"related":[]},"jamile":{"name":"Jamile","appearances":[{"date":"2026-12-22","venue":"The Jazz Gallery","title":"Jamile Quartet feat. Steve Wilson"}],"related":[{"name":"George Cables","slug":"george-cables","because":["vocal jazz"],"last_seen":{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club"}},{"name":"Mim Crellin","slug":"mim-crellin","because":["vocal jazz"],"last_seen":{"date":"2026-12-23","venue":"The Jazz Gallery"}},{"name":"Rogério Boccato","slug":"rogerio-boccato","because":["brazilian jazz"],"last_seen":{"date":"2026-08-31","venue":"Lunático"}},{"name":"Leo Sidran","slug":"leo-sidran","because":["brazilian jazz"],"last_seen":{"date":"2026-09-03","venue":"Barbès"}}]},"steve-wilson":{"name":"Steve Wilson","appearances":[{"date":"2026-12-22","venue":"The Jazz Gallery","title":"Jamile Quartet feat. Steve Wilson"}],"related":[{"name":"George Cables","slug":"george-cables","because":["vocal jazz"],"last_seen":{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club"}},{"name":"Mim Crellin","slug":"mim-crellin","because":["vocal jazz"],"last_seen":{"date":"2026-12-23","venue":"The Jazz Gallery"}},{"name":"Rogério Boccato","slug":"rogerio-boccato","because":["brazilian jazz"],"last_seen":{"date":"2026-08-31","venue":"Lunático"}},{"name":"Leo Sidran","slug":"leo-sidran","because":["brazilian jazz"],"last_seen":{"date":"2026-09-03","venue":"Barbès"}}]},"miki-yamanaka":{"name":"Miki Yamanaka","appearances":[{"date":"2026-12-22","venue":"The Jazz Gallery","title":"Jamile Quartet feat. Steve Wilson"}],"related":[{"name":"George Cables","slug":"george-cables","because":["vocal jazz"],"last_seen":{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club"}},{"name":"Mim Crellin","slug":"mim-crellin","because":["vocal jazz"],"last_seen":{"date":"2026-12-23","venue":"The Jazz Gallery"}},{"name":"Rogério Boccato","slug":"rogerio-boccato","because":["brazilian jazz"],"last_seen":{"date":"2026-08-31","venue":"Lunático"}},{"name":"Leo Sidran","slug":"leo-sidran","because":["brazilian jazz"],"last_seen":{"date":"2026-09-03","venue":"Barbès"}}]},"kenny-barron":{"name":"Kenny Barron","appearances":[{"date":"2026-12-15","venue":"Village Vanguard","title":"Kenny Barron Sextet"},{"date":"2026-12-22","venue":"Village Vanguard","title":"Kenny Barron Quartet"}],"related":[{"name":"George Cables","slug":"george-cables","because":["post-bop"],"last_seen":{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club"}},{"name":"Steve Davis","slug":"steve-davis","because":["post-bop"],"last_seen":{"date":"2026-09-05","venue":"Smoke Jazz & Supper Club"}},{"name":"Walter Smith III","slug":"walter-smith-iii","because":["post-bop"],"last_seen":{"date":"2026-09-23","venue":"Smoke Jazz & Supper Club"}},{"name":"Kenny Garrett","slug":"kenny-garrett","because":["post-bop"],"last_seen":{"date":"2026-08-06","venue":"Blue Note"}}]},"riko-sasaki":{"name":"Riko Sasaki","appearances":[{"date":"2026-12-22","venue":"Village Vanguard","title":"Kenny Barron Quartet"}],"related":[]},"dezron-douglas":{"name":"Dezron Douglas","appearances":[{"date":"2026-12-22","venue":"Village Vanguard","title":"Kenny Barron Quartet"}],"related":[]},"theo-bleckmann":{"name":"Theo Bleckmann","appearances":[{"date":"2026-07-31","venue":"Public Records","title":"Theo Bleckmann & Ben Monder, Odeya Nini"},{"date":"2026-12-23","venue":"The Jazz Gallery","title":"Theo Bleckmann & Friends Holiday Concert"}],"related":[{"name":"George Cables","slug":"george-cables","because":["vocal jazz"],"last_seen":{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club"}},{"name":"Jamile","slug":"jamile","because":["vocal jazz"],"last_seen":{"date":"2026-12-22","venue":"The Jazz Gallery"}},{"name":"Dominique Fils-Aimé","slug":"dominique-fils-aime","because":["vocal jazz"],"last_seen":{"date":"2026-09-17","venue":"Le Poisson Rouge"}},{"name":"Ravi Coltrane","slug":"ravi-coltrane","because":["vocal jazz"],"last_seen":{"date":"2026-08-30","venue":"Tompkins Square Park"}}]},"mim-crellin":{"name":"Mim Crellin","appearances":[{"date":"2026-12-23","venue":"The Jazz Gallery","title":"Theo Bleckmann & Friends Holiday Concert"}],"related":[{"name":"George Cables","slug":"george-cables","because":["vocal jazz"],"last_seen":{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club"}},{"name":"Jamile","slug":"jamile","because":["vocal jazz"],"last_seen":{"date":"2026-12-22","venue":"The Jazz Gallery"}},{"name":"Dominique Fils-Aimé","slug":"dominique-fils-aime","because":["vocal jazz"],"last_seen":{"date":"2026-09-17","venue":"Le Poisson Rouge"}},{"name":"Ravi Coltrane","slug":"ravi-coltrane","because":["vocal jazz"],"last_seen":{"date":"2026-08-30","venue":"Tompkins Square Park"}}]},"sabeth-perez":{"name":"Sabeth Perez","appearances":[{"date":"2026-12-23","venue":"The Jazz Gallery","title":"Theo Bleckmann & Friends Holiday Concert"}],"related":[{"name":"George Cables","slug":"george-cables","because":["vocal jazz"],"last_seen":{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club"}},{"name":"Jamile","slug":"jamile","because":["vocal jazz"],"last_seen":{"date":"2026-12-22","venue":"The Jazz Gallery"}},{"name":"Dominique Fils-Aimé","slug":"dominique-fils-aime","because":["vocal jazz"],"last_seen":{"date":"2026-09-17","venue":"Le Poisson Rouge"}},{"name":"Ravi Coltrane","slug":"ravi-coltrane","because":["vocal jazz"],"last_seen":{"date":"2026-08-30","venue":"Tompkins Square Park"}}]},"marcus-printup":{"name":"Marcus Printup","appearances":[{"date":"2026-12-23","venue":"Dizzy’s Club","title":"Marcus and Riza Printup’s Pajama Jam Jazz Party"}],"related":[{"name":"Paul Carlon Trio","slug":"paul-carlon-trio","because":["jazz"],"last_seen":{"date":"2026-07-16","venue":"DROM"}},{"name":"Cristina Candela","slug":"cristina-candela","because":["jazz"],"last_seen":{"date":"2026-08-16","venue":"DROM"}},{"name":"Tarus Mateen","slug":"tarus-mateen","because":["jazz"],"last_seen":{"date":"2026-11-24","venue":"Village Vanguard"}},{"name":"Jeff \"Tain\" Watts Quartet","slug":"jeff-tain-watts-quartet","because":["jazz"],"last_seen":{"date":"2026-04-22","venue":"Club Room (Soho Grand), The Django, Roxy Bar"}}]},"riza-printup":{"name":"Riza Printup","appearances":[{"date":"2026-12-23","venue":"Dizzy’s Club","title":"Marcus and Riza Printup’s Pajama Jam Jazz Party"}],"related":[{"name":"Paul Carlon Trio","slug":"paul-carlon-trio","because":["jazz"],"last_seen":{"date":"2026-07-16","venue":"DROM"}},{"name":"Cristina Candela","slug":"cristina-candela","because":["jazz"],"last_seen":{"date":"2026-08-16","venue":"DROM"}},{"name":"Tarus Mateen","slug":"tarus-mateen","because":["jazz"],"last_seen":{"date":"2026-11-24","venue":"Village Vanguard"}},{"name":"Jeff \"Tain\" Watts Quartet","slug":"jeff-tain-watts-quartet","because":["jazz"],"last_seen":{"date":"2026-04-22","venue":"Club Room (Soho Grand), The Django, Roxy Bar"}}]},"matias-aguayo":{"name":"Matias Aguayo","appearances":[{"date":"2026-05-24","venue":"Public Records","title":"Frank & Tony / Tornado Wallace b2b Courtney Bailey / Matías Aguayo / PAURRO"},{"date":"2026-12-26","venue":"Elsewhere","title":"Disco Tehran: End of Year Party"}],"related":[{"name":"Club Joon","slug":"club-joon","because":["diaspora club"],"last_seen":{"date":"2026-12-18","venue":"Elsewhere"}},{"name":"DJ Aliaz","slug":"dj-aliaz","because":["diaspora club"],"last_seen":{"date":"2026-12-26","venue":"DROM"}},{"name":"C+C Music Factory","slug":"c-c-music-factory","because":["latin club"],"last_seen":{"date":"2026-08-14","venue":"Paragon"}},{"name":"Home Abroad DJs","slug":"home-abroad-djs","because":["diaspora club"],"last_seen":{"date":"2026-09-04","venue":"The Sultan Room"}}]},"mirza":{"name":"MIRZA","appearances":[{"date":"2026-06-21","venue":"Elsewhere (Rooftop)","title":"Disco Tehran: MIRZA, Bergsonist, Disgonuts, Willy Soul (Funky Seshwa) +more"},{"date":"2026-12-26","venue":"Elsewhere","title":"Disco Tehran: End of Year Party"}],"related":[{"name":"Club Joon","slug":"club-joon","because":["diaspora club"],"last_seen":{"date":"2026-12-18","venue":"Elsewhere"}},{"name":"DJ Aliaz","slug":"dj-aliaz","because":["diaspora club"],"last_seen":{"date":"2026-12-26","venue":"DROM"}},{"name":"Home Abroad DJs","slug":"home-abroad-djs","because":["diaspora club"],"last_seen":{"date":"2026-09-04","venue":"The Sultan Room"}},{"name":"Introspekt","slug":"introspekt","because":["leftfield electronic"],"last_seen":{"date":"2026-05-21","venue":"Public Records (The Atrium)"}}]},"myyuh":{"name":"Myyuh","appearances":[{"date":"2026-12-26","venue":"Elsewhere","title":"Disco Tehran: End of Year Party"}],"related":[{"name":"Club Joon","slug":"club-joon","because":["diaspora club"],"last_seen":{"date":"2026-12-18","venue":"Elsewhere"}},{"name":"DJ Aliaz","slug":"dj-aliaz","because":["diaspora club"],"last_seen":{"date":"2026-12-26","venue":"DROM"}},{"name":"Home Abroad DJs","slug":"home-abroad-djs","because":["diaspora club"],"last_seen":{"date":"2026-09-04","venue":"The Sultan Room"}},{"name":"GINJA","slug":"ginja","because":["diaspora club"],"last_seen":{"date":"2026-06-10","venue":"The Dance Floor (Lincoln Center)"}}]},"oscar-nn":{"name":"Oscar Nñ","appearances":[{"date":"2026-12-26","venue":"Public Records","title":"Public Records: Soul Summit / DJ Scribe and multiroom bill"}],"related":[{"name":"Sofia Kourtesis","slug":"sofia-kourtesis","because":["club","house"],"last_seen":{"date":"2026-09-04","venue":"Elsewhere (Full Venue)"}},{"name":"Sparrow","slug":"sparrow","because":["club","house"],"last_seen":{"date":"2026-09-05","venue":"Elsewhere (The Rooftop)"}},{"name":"DJ LEX","slug":"dj-lex","because":["club","house"],"last_seen":{"date":"2026-09-06","venue":"99 Scott Ave"}},{"name":"CARISTA","slug":"carista","because":["club","house"],"last_seen":{"date":"2026-05-30","venue":"Public Records (Sound Room + Atrium + Upstairs)"}}]},"will-automagic-s4m23":{"name":"Will Automagic & S4M23","appearances":[{"date":"2026-12-26","venue":"Public Records","title":"Public Records: Soul Summit / DJ Scribe and multiroom bill"}],"related":[{"name":"Sofia Kourtesis","slug":"sofia-kourtesis","because":["club","house"],"last_seen":{"date":"2026-09-04","venue":"Elsewhere (Full Venue)"}},{"name":"Sparrow","slug":"sparrow","because":["club","house"],"last_seen":{"date":"2026-09-05","venue":"Elsewhere (The Rooftop)"}},{"name":"DJ LEX","slug":"dj-lex","because":["club","house"],"last_seen":{"date":"2026-09-06","venue":"99 Scott Ave"}},{"name":"CARISTA","slug":"carista","because":["club","house"],"last_seen":{"date":"2026-05-30","venue":"Public Records (Sound Room + Atrium + Upstairs)"}}]},"honey-b-dj-shannon":{"name":"HONEY B & DJ Shannon","appearances":[{"date":"2026-12-26","venue":"Public Records","title":"Public Records: Soul Summit / DJ Scribe and multiroom bill"}],"related":[{"name":"Sofia Kourtesis","slug":"sofia-kourtesis","because":["club","house"],"last_seen":{"date":"2026-09-04","venue":"Elsewhere (Full Venue)"}},{"name":"Sparrow","slug":"sparrow","because":["club","house"],"last_seen":{"date":"2026-09-05","venue":"Elsewhere (The Rooftop)"}},{"name":"DJ LEX","slug":"dj-lex","because":["club","house"],"last_seen":{"date":"2026-09-06","venue":"99 Scott Ave"}},{"name":"CARISTA","slug":"carista","because":["club","house"],"last_seen":{"date":"2026-05-30","venue":"Public Records (Sound Room + Atrium + Upstairs)"}}]},"dj-aliaz":{"name":"DJ Aliaz","appearances":[{"date":"2026-12-26","venue":"DROM","title":"Persian After Dark"}],"related":[{"name":"Club Joon","slug":"club-joon","because":["diaspora club"],"last_seen":{"date":"2026-12-18","venue":"Elsewhere"}},{"name":"Myyuh","slug":"myyuh","because":["diaspora club"],"last_seen":{"date":"2026-12-26","venue":"Elsewhere"}},{"name":"Home Abroad DJs","slug":"home-abroad-djs","because":["diaspora club"],"last_seen":{"date":"2026-09-04","venue":"The Sultan Room"}},{"name":"GINJA","slug":"ginja","because":["diaspora club"],"last_seen":{"date":"2026-06-10","venue":"The Dance Floor (Lincoln Center)"}}]},"eli-escobar":{"name":"Eli Escobar","appearances":[{"date":"2026-05-25","venue":"Public Records (The Nursery)","title":"The Nursery: Eli Escobar & Honey Bun"},{"date":"2026-09-09","venue":"Knockdown Center","title":"Mike D 5D"},{"date":"2026-12-27","venue":"Public Records","title":"The Atrium: Eli Escobar Open To Close"}],"related":[{"name":"Wakyin","slug":"wakyin","because":["nyc dance","house"],"last_seen":{"date":"2026-06-13","venue":"SummerStage in Central Park"}},{"name":"Natasha Diggs","slug":"natasha-diggs","because":["disco","funk"],"last_seen":{"date":"2026-11-25","venue":"The Chocolate Factory (70 Scott Ave)"}},{"name":"DJ CherishTheLuv","slug":"dj-cherishtheluv","because":["disco","funk"],"last_seen":{"date":"2026-06-20","venue":"The Dance Floor (Lincoln Center)"}},{"name":"Tul8te","slug":"tul8te","because":["psychedelic rock","hip-hop"],"last_seen":{"date":"2026-11-13","venue":"Terminal 5"}}]},"combo-chimbita":{"name":"Combo Chimbita","appearances":[{"date":"2026-07-18","venue":"Baby's All Right","title":"Combo Chimbita"},{"date":"2026-12-18","venue":"Elsewhere","title":"Combo Chimbita: 10th anniversary"}],"related":[{"name":"Niño Lento es Fuego","slug":"nino-lento-es-fuego","because":["tropical futurism","latin psychedelia"],"last_seen":{"date":"2026-06-17","venue":"Elsewhere (The Rooftop)"}},{"name":"Milagro Verde","slug":"milagro-verde","because":["latin psychedelia","cumbia"],"last_seen":{"date":"2026-09-14","venue":"Barbès"}},{"name":"Meridian Brothers","slug":"meridian-brothers","because":["latin psychedelia","cumbia"],"last_seen":{"date":"2026-07-30","venue":"The Dance Floor (Lincoln Center)"}},{"name":"Los Amigos Invisibles","slug":"los-amigos-invisibles","because":["latin psychedelia"],"last_seen":{"date":"2026-06-13","venue":"Sony Hall"}}]},"yasser-tejeda":{"name":"Yasser Tejeda","appearances":[{"date":"2026-06-18","venue":"Ki Smith Gallery","title":"Yasser Tejeda"},{"date":"2026-06-26","venue":"National Sawdust","title":"Young Masters: Yasser Tejeda & Marcos J. López"},{"date":"2026-08-14","venue":"Joe's Pub","title":"Yasser Tejeda — \"Mezclansa\" Live"},{"date":"2026-12-18","venue":"Elsewhere","title":"Combo Chimbita: 10th anniversary"}],"related":[{"name":"Flamenco Festival NY — Tribute to Sabicas","slug":"flamenco-festival-ny-tribute-to-sabicas","because":["guitar"],"last_seen":{"date":"2026-03-14","venue":"The Town Hall"}},{"name":"Raulin Rodriguez","slug":"raulin-rodriguez","because":["dominican"],"last_seen":{"date":"2026-09-06","venue":"El Patio at Radio Hotel"}},{"name":"Marcus Gilmore","slug":"marcus-gilmore","because":["guitar","rock"],"last_seen":{"date":"2026-10-16","venue":"BRIC House"}},{"name":"Pat Metheny","slug":"pat-metheny","because":["guitar"],"last_seen":{"date":"2026-09-26","venue":"Beacon Theatre"}}]},"dos-santos":{"name":"Dos Santos","appearances":[{"date":"2026-12-19","venue":"Public Records","title":"Dos Santos"}],"related":[{"name":"Nicolas Sanchez","slug":"nicolas-sanchez","because":["psychedelic","cumbia"],"last_seen":{"date":"2026-06-24","venue":"Public Records"}},{"name":"Deradoorian","slug":"deradoorian","because":["psychedelic","experimental"],"last_seen":{"date":"2026-09-04","venue":"Union Pool"}},{"name":"Ronobir","slug":"ronobir","because":["psychedelic"],"last_seen":{"date":"2026-04-09","venue":"Baby's All Right"}},{"name":"DeVotchKa","slug":"devotchka","because":["psychedelic"],"last_seen":{"date":"2026-09-11","venue":"Music Hall of Williamsburg"}}]},"ka-baird":{"name":"Ka Baird","appearances":[{"date":"2026-12-17","venue":"Roulette","title":"Ka Baird & Chris Ryan Williams / Leila Bordreuil & Luke Stewart"}],"related":[{"name":"Phill Niblock","slug":"phill-niblock","because":["drone"],"last_seen":{"date":"2026-12-21","venue":"Roulette"}},{"name":"Marisa Anderson","slug":"marisa-anderson","because":["drone"],"last_seen":{"date":"2026-06-10","venue":"Union Pool"}},{"name":"Boris","slug":"boris","because":["drone"],"last_seen":{"date":"2026-08-15","venue":"Pier 78 (boat)"}},{"name":"Kali Malone","slug":"kali-malone","because":["drone"],"last_seen":{"date":"2026-05-01","venue":"Pioneer Works"}}]},"marisa-anderson":{"name":"Marisa Anderson","appearances":[{"date":"2026-06-10","venue":"Union Pool","title":"Marisa Anderson & Che Chen (+ Chloe Alexandra Thompson)"}],"related":[{"name":"Lusine","slug":"lusine","because":["minimal"],"last_seen":{"date":"2026-08-22","venue":"Public Records Sound Room"}},{"name":"Garrett David","slug":"garrett-david","because":["minimal"],"last_seen":{"date":"2026-09-26","venue":"H0L0"}},{"name":"Ka Baird","slug":"ka-baird","because":["drone"],"last_seen":{"date":"2026-12-17","venue":"Roulette"}},{"name":"Phill Niblock","slug":"phill-niblock","because":["drone"],"last_seen":{"date":"2026-12-21","venue":"Roulette"}}]},"boris":{"name":"Boris","appearances":[{"date":"2026-08-15","venue":"Pier 78 (boat)","title":"Boris (boat party)"}],"related":[{"name":"Melt-Banana","slug":"melt-banana","because":["noise rock"],"last_seen":{"date":"2026-09-15","venue":"Elsewhere (The Hall)"}},{"name":"Lydia Lunch","slug":"lydia-lunch","because":["noise rock"],"last_seen":{"date":"2026-03-13","venue":"TV Eye"}},{"name":"Oneida","slug":"oneida","because":["noise rock"],"last_seen":{"date":"2026-08-07","venue":"TV Eye"}},{"name":"Protomartyr","slug":"protomartyr","because":["noise rock"],"last_seen":{"date":"2026-11-12","venue":"Webster Hall"}}]},"kali-malone":{"name":"Kali Malone","appearances":[{"date":"2026-05-01","venue":"Pioneer Works","title":"Kali Malone — *Does Spring Hide Its Joy* w/ Lucy Railton + Stephen O'Malley + visuals by Nika Milano"}],"related":[{"name":"Sarah Davachi","slug":"sarah-davachi","because":["minimalism","drone"],"last_seen":{"date":"2026-09-25","venue":"First Unitarian Congregational Society"}},{"name":"Laraaji x Michael Brook","slug":"laraaji-x-michael-brook","because":["minimalism","drone"],"last_seen":{"date":"2026-09-25","venue":"St. Bartholomew's Church / Co-Cathedral of St. Joseph"}},{"name":"Colleen","slug":"colleen","because":["minimalism","drone"],"last_seen":{"date":"2026-05-02","venue":"Public Records (Sound Room)"}},{"name":"FUJI||||||||||TA","slug":"fuji-ta","because":["drone","experimental"],"last_seen":{"date":"2026-06-18","venue":"Public Records (Sound Room)"}}]},"george-cables":{"name":"George Cables","appearances":[{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club","title":"George Cables & Sarah Elizabeth Charles w/ Jerome Jennings, Craig Handy, Essiet Okon Essiet"}],"related":[{"name":"Jamile","slug":"jamile","because":["vocal jazz"],"last_seen":{"date":"2026-12-22","venue":"The Jazz Gallery"}},{"name":"Mim Crellin","slug":"mim-crellin","because":["vocal jazz"],"last_seen":{"date":"2026-12-23","venue":"The Jazz Gallery"}},{"name":"Steve Davis","slug":"steve-davis","because":["post-bop"],"last_seen":{"date":"2026-09-05","venue":"Smoke Jazz & Supper Club"}},{"name":"Walter Smith III","slug":"walter-smith-iii","because":["post-bop"],"last_seen":{"date":"2026-09-23","venue":"Smoke Jazz & Supper Club"}}]},"rogerio-boccato":{"name":"Rogério Boccato","appearances":[{"date":"2026-08-31","venue":"Lunático","title":"Rogério Boccato Quarteto ft. Nando Michelin, Dan Blake, Jay Anderson"}],"related":[{"name":"Jamile","slug":"jamile","because":["brazilian jazz"],"last_seen":{"date":"2026-12-22","venue":"The Jazz Gallery"}},{"name":"Leo Sidran","slug":"leo-sidran","because":["brazilian jazz"],"last_seen":{"date":"2026-09-03","venue":"Barbès"}},{"name":"Eliane Elias","slug":"eliane-elias","because":["brazilian jazz"],"last_seen":{"date":"2026-09-15","venue":"Birdland Jazz Club"}},{"name":"Marcos Costa","slug":"marcos-costa","because":["percussion"],"last_seen":{"date":"2026-06-24","venue":"DROM (World Cup Music Fest)"}}]},"leo-sidran":{"name":"Leo Sidran","appearances":[{"date":"2026-09-03","venue":"Barbès","title":"Leo Sidran"}],"related":[{"name":"Jens Lekman","slug":"jens-lekman","because":["songwriter"],"last_seen":{"date":"2026-10-13","venue":"Public Records (Sound Room)"}},{"name":"Jamile","slug":"jamile","because":["brazilian jazz"],"last_seen":{"date":"2026-12-22","venue":"The Jazz Gallery"}},{"name":"Marcos Valle","slug":"marcos-valle","because":["bossa"],"last_seen":{"date":"2026-07-12","venue":"The Rockaway Hotel"}},{"name":"Rogério Boccato","slug":"rogerio-boccato","because":["brazilian jazz"],"last_seen":{"date":"2026-08-31","venue":"Lunático"}}]},"steve-davis":{"name":"Steve Davis","appearances":[{"date":"2026-09-05","venue":"Smoke Jazz & Supper Club","title":"Steve Davis w/ Renee Rosnes, Jeremy Pelt"}],"related":[{"name":"Bruce Harris","slug":"bruce-harris","because":["hard bop","post-bop"],"last_seen":{"date":"2026-06-14","venue":"David Rubenstein Atrium (Lincoln Center)"}},{"name":"George Cables","slug":"george-cables","because":["post-bop"],"last_seen":{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club"}},{"name":"Walter Smith III","slug":"walter-smith-iii","because":["post-bop"],"last_seen":{"date":"2026-09-23","venue":"Smoke Jazz & Supper Club"}},{"name":"Elena Pinderhughes and sextet","slug":"elena-pinderhughes-and-sextet","because":["post-bop"],"last_seen":{"date":"2026-12-15","venue":"Village Vanguard"}}]},"walter-smith-iii":{"name":"Walter Smith III","appearances":[{"date":"2026-09-23","venue":"Smoke Jazz & Supper Club","title":"Walter Smith III w/ Jason Moran, Matthew Stevens, Matt Brewer, Bill Stewart — five nights"}],"related":[{"name":"Jazz at Lincoln Center Orchestra","slug":"jazz-at-lincoln-center-orchestra","because":["post-bop","contemporary jazz"],"last_seen":{"date":"2026-08-28","venue":"Marcus Garvey Park"}},{"name":"George Cables","slug":"george-cables","because":["post-bop"],"last_seen":{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club"}},{"name":"Steve Davis","slug":"steve-davis","because":["post-bop"],"last_seen":{"date":"2026-09-05","venue":"Smoke Jazz & Supper Club"}},{"name":"Elena Pinderhughes and sextet","slug":"elena-pinderhughes-and-sextet","because":["post-bop"],"last_seen":{"date":"2026-12-15","venue":"Village Vanguard"}}]},"kenny-garrett":{"name":"Kenny Garrett","appearances":[{"date":"2026-08-06","venue":"Blue Note","title":"Kenny Garrett"}],"related":[{"name":"Jason Moran & The Bandwagon","slug":"jason-moran-the-bandwagon","because":["post-bop","spiritual jazz"],"last_seen":{"date":"2026-08-08","venue":"LeFrak Center at Lakeside"}},{"name":"George Cables","slug":"george-cables","because":["post-bop"],"last_seen":{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club"}},{"name":"Steve Davis","slug":"steve-davis","because":["post-bop"],"last_seen":{"date":"2026-09-05","venue":"Smoke Jazz & Supper Club"}},{"name":"Walter Smith III","slug":"walter-smith-iii","because":["post-bop"],"last_seen":{"date":"2026-09-23","venue":"Smoke Jazz & Supper Club"}}]},"dominique-fils-aime":{"name":"Dominique Fils-Aimé","appearances":[{"date":"2026-09-17","venue":"Le Poisson Rouge","title":"Dominique Fils-Aimé"}],"related":[{"name":"George Cables","slug":"george-cables","because":["vocal jazz"],"last_seen":{"date":"2026-09-03","venue":"Smoke Jazz & Supper Club"}},{"name":"Jamile","slug":"jamile","because":["vocal jazz"],"last_seen":{"date":"2026-12-22","venue":"The Jazz Gallery"}},{"name":"Mim Crellin","slug":"mim-crellin","because":["vocal jazz"],"last_seen":{"date":"2026-12-23","venue":"The Jazz Gallery"}},{"name":"Wyclef Jean","slug":"wyclef-jean","because":["haitian diaspora"],"last_seen":{"date":"2026-05-27","venue":"National Sawdust"}}]},"ravi-coltrane":{"name":"Ravi Coltrane","appearances":[{"date":"2026-08-30","venue":"Tompkins Square Park","title":"The Charlie Parker Jazz Festival: Ravi Coltrane / Kassa Overall / Vanisha Gould"}],"related":[{"name":"Jeff \"Tain\" Watts Quartet","slug":"jeff-tain-watts-quartet","because":["contemporary jazz","jazz"],"last_seen":{"date":"2026-04-22","venue":"Club Room (Soho Grand), The Django, Roxy Bar"}},{"name":"Daniel Oetz Salcines Quartett","slug":"daniel-oetz-salcines-quartett","because":["contemporary jazz","jazz"],"last_seen":{"date":"2026-05-28","venue":"Filthy Diamond"}},{"name":"Cindy Blackman Santana","slug":"cindy-blackman-santana","because":["contemporary jazz","jazz"],"last_seen":{"date":"2026-07-24","venue":"Lena Horne Bandshell (Prospect Park)"}},{"name":"Jazz at Lincoln Center Orchestra","slug":"jazz-at-lincoln-center-orchestra","because":["contemporary jazz","jazz"],"last_seen":{"date":"2026-08-28","venue":"Marcus Garvey Park"}}]},"paul-carlon-trio":{"name":"Paul Carlon Trio","appearances":[{"date":"2026-07-16","venue":"DROM","title":"Paul Carlon Trio — Between Us Three (Album Release)"}],"related":[{"name":"Grace Kelly","slug":"grace-kelly","because":["saxophone","jazz"],"last_seen":{"date":"2026-09-03","venue":"Bryant Park"}},{"name":"MacArthur fellow","slug":"macarthur-fellow","because":["saxophone","jazz"],"last_seen":{"date":"2026-12-12","venue":"National Sawdust"}},{"name":"Yuma Abe","slug":"yuma-abe","because":["saxophone"],"last_seen":{"date":"2026-09-11","venue":"Public Records"}},{"name":"Ben Lumsdaine","slug":"ben-lumsdaine","because":["saxophone"],"last_seen":{"date":"2026-12-10","venue":"Public Records"}}]},"cristina-candela":{"name":"Cristina Candela","appearances":[{"date":"2026-08-16","venue":"DROM","title":"Flamenco Jazz Jam — Cristina Candela, Ricardito Sanchez, Jeremy Smith, David Lechuga"}],"related":[{"name":"Angeles Toledano","slug":"angeles-toledano","because":["flamenco"],"last_seen":{"date":"2026-03-08","venue":"Roulette"}},{"name":"Flamenco Festival NY — Tribute to Sabicas","slug":"flamenco-festival-ny-tribute-to-sabicas","because":["flamenco"],"last_seen":{"date":"2026-03-14","venue":"The Town Hall"}},{"name":"Paul Carlon Trio","slug":"paul-carlon-trio","because":["jazz"],"last_seen":{"date":"2026-07-16","venue":"DROM"}},{"name":"Tarus Mateen","slug":"tarus-mateen","because":["jazz"],"last_seen":{"date":"2026-11-24","venue":"Village Vanguard"}}]},"tarus-mateen":{"name":"Tarus Mateen","appearances":[{"date":"2026-11-24","venue":"Village Vanguard","title":"Jason Moran & The Bandwagon"}],"related":[{"name":"Sean Mason Trio","slug":"sean-mason-trio","because":["piano trio","jazz"],"last_seen":{"date":"2026-06-21","venue":"David Rubenstein Atrium (Lincoln Center)"}},{"name":"Paul Carlon Trio","slug":"paul-carlon-trio","because":["jazz"],"last_seen":{"date":"2026-07-16","venue":"DROM"}},{"name":"Cristina Candela","slug":"cristina-candela","because":["jazz"],"last_seen":{"date":"2026-08-16","venue":"DROM"}},{"name":"Marcus Printup","slug":"marcus-printup","because":["jazz"],"last_seen":{"date":"2026-12-23","venue":"Dizzy’s Club"}}]},"jeff-tain-watts-quartet":{"name":"Jeff \"Tain\" Watts Quartet","appearances":[{"date":"2026-04-22","venue":"Club Room (Soho Grand), The Django, Roxy Bar","title":"Downtown NYC JazzFest (Inaugural)"}],"related":[{"name":"Anthony Coleman","slug":"anthony-coleman","because":["downtown","jazz"],"last_seen":{"date":"2026-11-28","venue":"Barbès"}},{"name":"Daniel Oetz Salcines Quartett","slug":"daniel-oetz-salcines-quartett","because":["contemporary jazz","jazz"],"last_seen":{"date":"2026-05-28","venue":"Filthy Diamond"}},{"name":"Cindy Blackman Santana","slug":"cindy-blackman-santana","because":["contemporary jazz","jazz"],"last_seen":{"date":"2026-07-24","venue":"Lena Horne Bandshell (Prospect Park)"}},{"name":"Jazz at Lincoln Center Orchestra","slug":"jazz-at-lincoln-center-orchestra","because":["contemporary jazz","jazz"],"last_seen":{"date":"2026-08-28","venue":"Marcus Garvey Park"}}]},"club-joon":{"name":"Club Joon","appearances":[{"date":"2026-12-18","venue":"Elsewhere","title":"Shabe Yalda with Club Joon"}],"related":[{"name":"DJ Aliaz","slug":"dj-aliaz","because":["diaspora club"],"last_seen":{"date":"2026-12-26","venue":"DROM"}},{"name":"Myyuh","slug":"myyuh","because":["diaspora club"],"last_seen":{"date":"2026-12-26","venue":"Elsewhere"}},{"name":"Home Abroad DJs","slug":"home-abroad-djs","because":["diaspora club"],"last_seen":{"date":"2026-09-04","venue":"The Sultan Room"}},{"name":"GINJA","slug":"ginja","because":["diaspora club"],"last_seen":{"date":"2026-06-10","venue":"The Dance Floor (Lincoln Center)"}}]},"c-c-music-factory":{"name":"C+C Music Factory","appearances":[{"date":"2026-08-14","venue":"Paragon","title":"C+C Music Factory (live), MORENXXX, Muerte Lenta, S4M23"}],"related":[{"name":"Pedrito Ojeda","slug":"pedrito-ojeda","because":["latin club"],"last_seen":{"date":"2026-07-30","venue":"La Milagrosa"}},{"name":"Perreo Intenso","slug":"perreo-intenso","because":["latin club"],"last_seen":{"date":"2026-05-02","venue":"Elsewhere"}},{"name":"Tornado Wallace","slug":"tornado-wallace","because":["latin club"],"last_seen":{"date":"2026-05-24","venue":"Public Records"}},{"name":"Latin Rave Culture","slug":"latin-rave-culture","because":["latin club"],"last_seen":{"date":"2026-06-13","venue":"Elsewhere"}}]},"home-abroad-djs":{"name":"Home Abroad DJs","appearances":[{"date":"2026-09-04","venue":"The Sultan Room","title":"Home Abroad"}],"related":[{"name":"Laylit","slug":"laylit","because":["global club","electronic"],"last_seen":{"date":"2026-07-25","venue":"Elsewhere (Full Venue)"}},{"name":"Club Joon","slug":"club-joon","because":["diaspora club"],"last_seen":{"date":"2026-12-18","venue":"Elsewhere"}},{"name":"DJ Aliaz","slug":"dj-aliaz","because":["diaspora club"],"last_seen":{"date":"2026-12-26","venue":"DROM"}},{"name":"Myyuh","slug":"myyuh","because":["diaspora club"],"last_seen":{"date":"2026-12-26","venue":"Elsewhere"}}]},"introspekt":{"name":"Introspekt","appearances":[{"date":"2026-05-21","venue":"Public Records (The Atrium)","title":"dh2 Label Night: Olof Dreijer \"Loud Bloom,\" Introspekt"}],"related":[{"name":"Bergsonist","slug":"bergsonist","because":["leftfield electronic"],"last_seen":{"date":"2026-06-21","venue":"Elsewhere (Rooftop)"}},{"name":"MIRZA","slug":"mirza","because":["leftfield electronic"],"last_seen":{"date":"2026-12-26","venue":"Elsewhere"}},{"name":"Zeigler","slug":"zeigler","because":["experimental club"],"last_seen":{"date":"2026-08-09","venue":"Paragon"}},{"name":"Bendik Giske","slug":"bendik-giske","because":["leftfield electronic"],"last_seen":{"date":"2026-06-21","venue":"Pioneer Works"}}]},"ginja":{"name":"GINJA","appearances":[{"date":"2026-06-10","venue":"The Dance Floor (Lincoln Center)","title":"Lincoln Center Summer for the City — GINJA ft. Ethan Tomas"}],"related":[{"name":"Kelvin Momo","slug":"kelvin-momo","because":["amapiano"],"last_seen":{"date":"2026-08-14","venue":"Terminal 5"}},{"name":"Club Joon","slug":"club-joon","because":["diaspora club"],"last_seen":{"date":"2026-12-18","venue":"Elsewhere"}},{"name":"DJ Aliaz","slug":"dj-aliaz","because":["diaspora club"],"last_seen":{"date":"2026-12-26","venue":"DROM"}},{"name":"Myyuh","slug":"myyuh","because":["diaspora club"],"last_seen":{"date":"2026-12-26","venue":"Elsewhere"}}]},"sofia-kourtesis":{"name":"Sofia Kourtesis","appearances":[{"date":"2026-09-04","venue":"Elsewhere (Full Venue)","title":"Sofia Kourtesis (DJ Set) w/ BAUM, Trainer Red, Sorley, TEE-CEE, EREZ"}],"related":[{"name":"Oscar Nñ","slug":"oscar-nn","because":["club","house"],"last_seen":{"date":"2026-12-26","venue":"Public Records"}},{"name":"Matisa","slug":"matisa","because":["latin electronic","house"],"last_seen":{"date":"2026-09-05","venue":"Public Records (Sound Room + The Atrium)"}},{"name":"Sparrow","slug":"sparrow","because":["club","house"],"last_seen":{"date":"2026-09-05","venue":"Elsewhere (The Rooftop)"}},{"name":"DJ LEX","slug":"dj-lex","because":["club","house"],"last_seen":{"date":"2026-09-06","venue":"99 Scott Ave"}}]},"sparrow":{"name":"Sparrow","appearances":[{"date":"2026-09-05","venue":"Elsewhere (The Rooftop)","title":"Sparrow (CH), CISUMMI, TURÉ"}],"related":[{"name":"HARDER","slug":"harder","because":["club","electronic"],"last_seen":{"date":"2026-12-20","venue":"Elsewhere"}},{"name":"Oscar Nñ","slug":"oscar-nn","because":["club","house"],"last_seen":{"date":"2026-12-26","venue":"Public Records"}},{"name":"BBOOVV","slug":"bboovv","because":["club","electronic"],"last_seen":{"date":"2026-07-02","venue":"Public Records"}},{"name":"Golden Poppy","slug":"golden-poppy","because":["club","electronic"],"last_seen":{"date":"2026-09-02","venue":"DROM"}}]},"dj-lex":{"name":"DJ LEX","appearances":[{"date":"2026-09-06","venue":"99 Scott Ave","title":"Elsewhere Presents: DJ LEX & Friends @ 99 Scott Outdoors"}],"related":[{"name":"Oscar Nñ","slug":"oscar-nn","because":["club","house"],"last_seen":{"date":"2026-12-26","venue":"Public Records"}},{"name":"Sofia Kourtesis","slug":"sofia-kourtesis","because":["club","house"],"last_seen":{"date":"2026-09-04","venue":"Elsewhere (Full Venue)"}},{"name":"Sparrow","slug":"sparrow","because":["club","house"],"last_seen":{"date":"2026-09-05","venue":"Elsewhere (The Rooftop)"}},{"name":"Titan Choi & Kaizan Connor","slug":"titan-choi-kaizan-connor","because":["outdoor"],"last_seen":{"date":"2026-09-26","venue":"First Street Green"}}]},"carista":{"name":"CARISTA","appearances":[{"date":"2026-05-30","venue":"Public Records (Sound Room + Atrium + Upstairs)","title":"CARISTA / Kamma & Masalo / Russell E.L. Butler"}],"related":[{"name":"Oscar Nñ","slug":"oscar-nn","because":["club","house"],"last_seen":{"date":"2026-12-26","venue":"Public Records"}},{"name":"Sofia Kourtesis","slug":"sofia-kourtesis","because":["club","house"],"last_seen":{"date":"2026-09-04","venue":"Elsewhere (Full Venue)"}},{"name":"Sparrow","slug":"sparrow","because":["club","house"],"last_seen":{"date":"2026-09-05","venue":"Elsewhere (The Rooftop)"}},{"name":"DJ LEX","slug":"dj-lex","because":["club","house"],"last_seen":{"date":"2026-09-06","venue":"99 Scott Ave"}}]},"wakyin":{"name":"Wakyin","appearances":[{"date":"2026-06-13","venue":"SummerStage in Central Park","title":"The Martinez Brothers / Wakyin / Luna Mar"}],"related":[{"name":"Honey Bun","slug":"honey-bun","because":["nyc dance","house"],"last_seen":{"date":"2026-05-25","venue":"Public Records (The Nursery)"}},{"name":"Dom Dolla","slug":"dom-dolla","because":["tech-house","house"],"last_seen":{"date":"2026-10-03","venue":"Flushing Meadows-Corona Park"}},{"name":"Ninajirachi","slug":"ninajirachi","because":["tech-house"],"last_seen":{"date":"2026-10-03","venue":"Brooklyn Steel"}},{"name":"Lauren Murada","slug":"lauren-murada","because":["house"],"last_seen":{"date":"2026-11-27","venue":"Good Room"}}]},"natasha-diggs":{"name":"Natasha Diggs","appearances":[{"date":"2026-09-06","venue":"Refuge — Scholes","title":"Natasha Diggs"},{"date":"2026-11-25","venue":"The Chocolate Factory (70 Scott Ave)","title":"Soul in the Horn: Friendsgiving Fete"}],"related":[{"name":"DJ CherishTheLuv","slug":"dj-cherishtheluv","because":["disco","funk"],"last_seen":{"date":"2026-06-20","venue":"The Dance Floor (Lincoln Center)"}},{"name":"Stretch Armstrong","slug":"stretch-armstrong","because":["disco","soul"],"last_seen":{"date":"2026-08-15","venue":"various"}},{"name":"Rich Medina","slug":"rich-medina","because":["disco","funk"],"last_seen":{"date":"2026-11-28","venue":"Xanadu Roller Arts"}},{"name":"Trombone Shorty","slug":"trombone-shorty","because":["funk","soul"],"last_seen":{"date":"2026-07-15","venue":"The Rooftop at Pier 17"}}]},"dj-cherishtheluv":{"name":"DJ CherishTheLuv","appearances":[{"date":"2026-06-20","venue":"The Dance Floor (Lincoln Center)","title":"Lincoln Center Summer for the City — DJ CherishTheLuv: People Power Disco Hour"}],"related":[{"name":"Justice","slug":"justice","because":["disco","funk"],"last_seen":{"date":"2026-09-05","venue":"Pacha New York"}},{"name":"Natasha Diggs","slug":"natasha-diggs","because":["disco","funk"],"last_seen":{"date":"2026-11-25","venue":"The Chocolate Factory (70 Scott Ave)"}},{"name":"Rich Medina","slug":"rich-medina","because":["disco","funk"],"last_seen":{"date":"2026-11-28","venue":"Xanadu Roller Arts"}},{"name":"Honey Bun","slug":"honey-bun","because":["disco"],"last_seen":{"date":"2026-05-25","venue":"Public Records (The Nursery)"}}]},"tul8te":{"name":"Tul8te","appearances":[{"date":"2026-11-13","venue":"Terminal 5","title":"Tul8te"}],"related":[{"name":"Skyler Diamond","slug":"skyler-diamond","because":["psychedelic rock","hip-hop"],"last_seen":{"date":"2026-09-09","venue":"Knockdown Center"}},{"name":"Ahmed Saad","slug":"ahmed-saad","because":["arabic pop"],"last_seen":{"date":"2026-06-12","venue":"Brooklyn Paramount"}},{"name":"Christian McBride","slug":"christian-mcbride","because":["bossa nova"],"last_seen":{"date":"2026-09-02","venue":"SummerStage in Central Park"}},{"name":"Eliane Elias","slug":"eliane-elias","because":["bossa nova"],"last_seen":{"date":"2026-09-15","venue":"Birdland Jazz Club"}}]},"nino-lento-es-fuego":{"name":"Niño Lento es Fuego","appearances":[{"date":"2026-06-17","venue":"Elsewhere (The Rooftop)","title":"Combo Chimbita"}],"related":[{"name":"Combo Chimbita","slug":"combo-chimbita","because":["tropical futurism","latin psychedelia"],"last_seen":{"date":"2026-12-18","venue":"Elsewhere"}},{"name":"Daniela Serna","slug":"daniela-serna","because":["afro-colombian","cumbia"],"last_seen":{"date":"2026-07-24","venue":"Barbès"}},{"name":"Guachinangos","slug":"guachinangos","because":["champeta","cumbia"],"last_seen":{"date":"2026-04-11","venue":"Flushing Town Hall"}},{"name":"Milagro Verde","slug":"milagro-verde","because":["latin psychedelia","cumbia"],"last_seen":{"date":"2026-09-14","venue":"Barbès"}}]},"milagro-verde":{"name":"Milagro Verde","appearances":[{"date":"2026-05-30","venue":"Baby's All Right","title":"Cumbia Vortex presents: Chicha Libre + Milagro Verde"},{"date":"2026-07-13","venue":"Barbès","title":"Tropical Vortex Presents: Milagro Verde with resident DJs & Special Guests"},{"date":"2026-09-14","venue":"Barbès","title":"TROPICAL VORTEX presents — Milagro Verde"}],"related":[{"name":"Elvira y La Trietnia","slug":"elvira-y-la-trietnia","because":["chicha","tropical"],"last_seen":{"date":"2026-12-07","venue":"Barbès"}},{"name":"Sonora Tukukuy","slug":"sonora-tukukuy","because":["tropical","cumbia"],"last_seen":{"date":"2026-07-30","venue":"TV Eye, The Ballroom"}},{"name":"La Banda Chuska","slug":"la-banda-chuska","because":["chicha","cumbia"],"last_seen":{"date":"2026-06-27","venue":"Public Records"}},{"name":"Quitapenas","slug":"quitapenas","because":["tropical","cumbia"],"last_seen":{"date":"2026-03-13","venue":"DROM"}}]},"meridian-brothers":{"name":"Meridian Brothers","appearances":[{"date":"2026-05-21","venue":"Night Club 101","title":"Meridian Brothers / Mexican Institute of Sound — DJ Set (Ruido Tovar Album Release)"},{"date":"2026-07-30","venue":"The Dance Floor (Lincoln Center)","title":"Lincoln Center Summer for the City — Mexican Institute of Sound & Meridian Brothers: Ruido Tovar"}],"related":[{"name":"Niño Lento es Fuego","slug":"nino-lento-es-fuego","because":["latin psychedelia","cumbia"],"last_seen":{"date":"2026-06-17","venue":"Elsewhere (The Rooftop)"}},{"name":"Milagro Verde","slug":"milagro-verde","because":["latin psychedelia","cumbia"],"last_seen":{"date":"2026-09-14","venue":"Barbès"}},{"name":"Combo Chimbita","slug":"combo-chimbita","because":["latin psychedelia","cumbia"],"last_seen":{"date":"2026-12-18","venue":"Elsewhere"}},{"name":"Son Rompe Pera","slug":"son-rompe-pera","because":["danzón","cumbia"],"last_seen":{"date":"2026-09-24","venue":"Robert F. Wagner, Jr. Park"}}]},"los-amigos-invisibles":{"name":"Los Amigos Invisibles","appearances":[{"date":"2026-06-13","venue":"Sony Hall","title":"Los Amigos Invisibles"}],"related":[{"name":"Cesar Orozco","slug":"cesar-orozco","because":["venezuelan"],"last_seen":{"date":"2026-09-18","venue":"DROM"}},{"name":"Oscar D'León","slug":"oscar-d-leon","because":["venezuelan"],"last_seen":{"date":"2026-09-25","venue":"United Palace"}},{"name":"Niño Lento es Fuego","slug":"nino-lento-es-fuego","because":["latin psychedelia"],"last_seen":{"date":"2026-06-17","venue":"Elsewhere (The Rooftop)"}},{"name":"Milagro Verde","slug":"milagro-verde","because":["latin psychedelia"],"last_seen":{"date":"2026-09-14","venue":"Barbès"}}]},"flamenco-festival-ny-tribute-to-sabicas":{"name":"Flamenco Festival NY — Tribute to Sabicas","appearances":[{"date":"2026-03-14","venue":"The Town Hall","title":"Flamenco Festival NY — Tribute to Sabicas"}],"related":[{"name":"Angeles Toledano","slug":"angeles-toledano","because":["flamenco"],"last_seen":{"date":"2026-03-08","venue":"Roulette"}},{"name":"Cristina Candela","slug":"cristina-candela","because":["flamenco"],"last_seen":{"date":"2026-08-16","venue":"DROM"}},{"name":"Pat Metheny","slug":"pat-metheny","because":["guitar"],"last_seen":{"date":"2026-09-26","venue":"Beacon Theatre"}},{"name":"Habib Koite","slug":"habib-koite","because":["guitar"],"last_seen":{"date":"2026-03-31","venue":"LPR (Le Poisson Rouge)"}}]},"raulin-rodriguez":{"name":"Raulin Rodriguez","appearances":[{"date":"2026-09-06","venue":"El Patio at Radio Hotel","title":"Raulin Rodriguez"}],"related":[{"name":"Los Hermanos Rosario","slug":"los-hermanos-rosario","because":["bachata","dominican"],"last_seen":{"date":"2026-10-03","venue":"United Palace"}},{"name":"Teodoro Reyes","slug":"teodoro-reyes","because":["bachata","dominican"],"last_seen":{"date":"2026-08-29","venue":"Lena Horne Bandshell (Prospect Park)"}},{"name":"Rubali Valerio","slug":"rubali-valerio","because":["dominican"],"last_seen":{"date":"2026-06-26","venue":"The Dance Floor (Lincoln Center)"}},{"name":"Marcos J. López","slug":"marcos-j-lopez","because":["dominican"],"last_seen":{"date":"2026-06-26","venue":"National Sawdust"}}]},"marcus-gilmore":{"name":"Marcus Gilmore","appearances":[{"date":"2026-05-01","venue":"Roulette","title":"Long Play Festival 2026 — Day 3: Billy Hart Quartet // BlankFor.ms with Jason Moran and Marcus Gilmore"},{"date":"2026-08-08","venue":"LeFrak Center at Lakeside","title":"BKLYN Jazz Festival (All-day)"},{"date":"2026-09-09","venue":"Public Records","title":"Brandon Seabrook: Utility Modern (w/ Bill Frisell, Marcus Gilmore, Rashaan Carter)"},{"date":"2026-09-19","venue":"Roulette","title":"Red Hook Records 5th Anniversary — Night 2: Jason Moran / BlankFor.ms / Marcus Gilmore + Caroline Davis / Qasim Naqvi / Grey Mcmurray"},{"date":"2026-10-16","venue":"BRIC House","title":"BRIC JazzFest 2026: Night 1 — Radical Joy"}],"related":[{"name":"NORY & Java Jam","slug":"nory-java-jam","because":["r&b","funk"],"last_seen":{"date":"2026-07-19","venue":"The Sultan Room"}},{"name":"Meshell Ndegeocello","slug":"meshell-ndegeocello","because":["funk","soul"],"last_seen":{"date":"2026-03-29","venue":"Pioneer Works"}},{"name":"Birdland Latin Jazz Orchestra","slug":"birdland-latin-jazz-orchestra","because":["latin jazz"],"last_seen":{"date":"2026-07-19","venue":"Birdland"}},{"name":"Grex","slug":"grex","because":["spiritual jazz","free jazz"],"last_seen":{"date":"2026-08-07","venue":"Nublu 151"}}]},"pat-metheny":{"name":"Pat Metheny","appearances":[{"date":"2026-09-26","venue":"Beacon Theatre","title":"Pat Metheny"}],"related":[{"name":"Yuma Abe","slug":"yuma-abe","because":["jazz fusion","contemporary jazz"],"last_seen":{"date":"2026-09-11","venue":"Public Records"}},{"name":"Flamenco Festival NY — Tribute to Sabicas","slug":"flamenco-festival-ny-tribute-to-sabicas","because":["guitar"],"last_seen":{"date":"2026-03-14","venue":"The Town Hall"}},{"name":"Jacob Collier","slug":"jacob-collier","because":["jazz fusion"],"last_seen":{"date":"2026-09-30","venue":"Carnegie Hall (Stern Auditorium)"}},{"name":"Bill Frisell","slug":"bill-frisell","because":["guitar","contemporary jazz"],"last_seen":{"date":"2026-12-12","venue":"Roulette"}}]},"nicolas-sanchez":{"name":"Nicolas Sanchez","appearances":[{"date":"2026-06-24","venue":"Public Records","title":"The Animeros"}],"related":[{"name":"Pedrito Jeda","slug":"pedrito-jeda","because":["latin american","cumbia"],"last_seen":{"date":"2026-07-31","venue":"Danger Danger Bar"}},{"name":"Dos Santos","slug":"dos-santos","because":["psychedelic","cumbia"],"last_seen":{"date":"2026-12-19","venue":"Public Records"}},{"name":"Ronobir","slug":"ronobir","because":["psychedelic"],"last_seen":{"date":"2026-04-09","venue":"Baby's All Right"}},{"name":"Deradoorian","slug":"deradoorian","because":["psychedelic"],"last_seen":{"date":"2026-09-04","venue":"Union Pool"}}]},"deradoorian":{"name":"Deradoorian","appearances":[{"date":"2026-09-04","venue":"Union Pool","title":"Deradoorian + The Memorials"}],"related":[{"name":"Diles que no me maten","slug":"diles-que-no-me-maten","because":["psychedelic","art rock"],"last_seen":{"date":"2026-11-12","venue":"National Sawdust"}},{"name":"Dos Santos","slug":"dos-santos","because":["psychedelic","experimental"],"last_seen":{"date":"2026-12-19","venue":"Public Records"}},{"name":"Ronobir","slug":"ronobir","because":["psychedelic"],"last_seen":{"date":"2026-04-09","venue":"Baby's All Right"}},{"name":"Florence","slug":"florence","because":["art rock"],"last_seen":{"date":"2026-04-21","venue":"Madison Square Garden"}}]},"ronobir":{"name":"Ronobir","appearances":[{"date":"2026-04-09","venue":"Baby's All Right","title":"Ronobir Live in Brooklyn"}],"related":[{"name":"Ravi Shankar Ensemble","slug":"ravi-shankar-ensemble","because":["sitar"],"last_seen":{"date":"2026-03-20","venue":"The Town Hall"}},{"name":"Deradoorian","slug":"deradoorian","because":["psychedelic"],"last_seen":{"date":"2026-09-04","venue":"Union Pool"}},{"name":"Nicolas Sanchez","slug":"nicolas-sanchez","because":["psychedelic"],"last_seen":{"date":"2026-06-24","venue":"Public Records"}},{"name":"DeVotchKa","slug":"devotchka","because":["psychedelic"],"last_seen":{"date":"2026-09-11","venue":"Music Hall of Williamsburg"}}]},"devotchka":{"name":"DeVotchKa","appearances":[{"date":"2026-09-11","venue":"Music Hall of Williamsburg","title":"DeVotchKa"}],"related":[{"name":"Jah Wobble","slug":"jah-wobble","because":["art-rock","post-punk"],"last_seen":{"date":"2026-09-28","venue":"Webster Hall"}},{"name":"BAILEN","slug":"bailen","because":["art-rock"],"last_seen":{"date":"2026-11-11","venue":"National Sawdust"}},{"name":"Ronobir","slug":"ronobir","because":["psychedelic"],"last_seen":{"date":"2026-04-09","venue":"Baby's All Right"}},{"name":"Deradoorian","slug":"deradoorian","because":["psychedelic"],"last_seen":{"date":"2026-09-04","venue":"Union Pool"}}]}},"archive":[{"id":"2026-w51","starts":"2026-12-14","ends":"2026-12-20","label":"December 14–20, 2026","tracked":62,"owner_picks":[{"title":"Combo Chimbita: 10th anniversary","date":"2026-12-18","time":"19:00","venue":"Elsewhere","genres":["colombian psych-cumbia","dominican fusion","club"]},{"title":"Dos Santos","date":"2026-12-19","time":"19:00","venue":"Public Records","genres":["latin music","cumbia","psychedelic","experimental","barrio cumbia"]}]}],"albums":[{"id":"theo-bleckmann-elegy","artist":"Theo Bleckmann","title":"Elegy","label":"ECM","year_original":2017,"reissue":null,"category":"old","blurb":"ECM recommends the vocalise of “Little Elegy” and the ambient band’s collective space on “Semblance”.","links":{"official":"https://ecmrecords.com/product/elegy-theo-bleckmann/","apple":"https://music.apple.com/us/album/elegy/1443217460"},"via":"ECM","related_artist_slugs":["theo-bleckmann"],"related_event_ids":["20261223-jazz-gallery-theo-bleckmann"]},{"id":"trio-ramberget-god-jul","artist":"Trio Ramberget","title":"God Jul","label":"Trio Ramberget","year_original":2026,"reissue":null,"category":"new","blurb":"Start with “Jul, jul, Strålande Jul”: trombone, double bass and bass clarinet keep the carol gentle, melancholic and patient.","links":{"apple":"https://music.apple.com/us/album/god-jul/6816083554","review":"https://acloserlisten.com/2026/12/25/trio-ramberget-god-jul/"},"via":"A Closer Listen","related_artist_slugs":[],"related_event_ids":[]},{"id":"shuteen-erdenebaatar-bright-folk","artist":"Shuteen Erdenebaatar","title":"Bright Folk","label":"Motéma Music","year_original":2026,"reissue":null,"category":"new","blurb":"Start with “Do You See the Stars I See?” and follow the piano against the quartet rather than waiting for a solo.","links":{"apple":"https://music.apple.com/us/album/bright-folk/6806411997","official":"https://www.shuteenerdenebaatar.com/discography"},"via":"Cornes avec les doigts","related_artist_slugs":[],"related_event_ids":[]},{"id":"joe-henderson-at-the-lighthouse","artist":"Joe Henderson Quintet","title":"At the Lighthouse: If You’re Not Part of the Solution, You’re Part of the Problem","label":"Craft Recordings (deluxe reissue)","year_original":1970,"reissue":{"label":"Craft Recordings","year":2026},"category":"old","blurb":"Listen for George Cables’s electric piano against Joe Henderson and Woody Shaw’s horns. The digital set has 23 performances, up from six on the original.","links":{"apple":"https://music.apple.com/us/album/at-the-lighthouse-if-youre-not-part-of-the/6795337286"},"via":"Jazz and Coffee","related_artist_slugs":["george-cables"],"related_event_ids":[]},{"id":"ellington-strayhorn-nutcracker-suite","artist":"Duke Ellington & Billy Strayhorn","title":"The Nutcracker Suite","label":"Columbia","year_original":1960,"reissue":null,"category":"classic","blurb":"Start with “Sugar Rum Cherry,” where the Sugar Plum Fairy trades her celesta for low reeds and a slow swing.","links":{"apple":"https://music.apple.com/us/album/the-nutcracker-suite-expanded-edition/1655984531"},"via":"Jazz Noted","related_artist_slugs":[],"related_event_ids":[]}]};
+</script>
+<script>
+/* Spectrum: the cover is the data. Seven vertical bands, one per night. Each show is a
+   frequency peak with harmonics (height = start time, strength = Spider's slot); ★ picks
+   print in vermilion. Drone share raises the noise floor, club share speeds the flicker.
+   A single oscilloscope trace along the top sums the week. Empty nights stay noise. */
+(function () {
+  function hx(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
+  var FRAG = [
+    'precision mediump float;',
+    'uniform vec2 uRes;uniform float uTime;uniform float uSeed;uniform vec4 uMix;',
+    'uniform vec4 uShows[16];uniform float uCount;uniform vec3 uA;uniform vec3 uB;uniform vec3 uBg;uniform float uDark;',
+    'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+    'float vn(vec2 p){vec2 i=floor(p);vec2 f=fract(p);vec2 u=f*f*(3.0-2.0*f);',
+    ' return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),u.x),mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),u.x),u.y);}',
+    'void main(){',
+    ' vec2 uv=gl_FragCoord.xy/uRes;float px=1.0/uRes.y;',
+    ' float bx=uv.x*7.0;float band=floor(bx);float lx=fract(bx);',
+    ' float t=uTime*(1.0+1.5*uMix.z);',
+    ' float nz=vn(vec2(gl_FragCoord.x/5.0,gl_FragCoord.y/2.5-t*3.0));float fl=0.02+0.12*nz*nz*(1.0-0.55*uv.y);',
+    ' fl*=(0.55+0.45*vn(vec2(band*3.1+uSeed*20.0,uv.y*5.0)))*(0.7+0.9*uMix.y);',
+    ' float e=fl;float st=0.0;float tr=0.0;',
+    ' for(int i=0;i<16;i++){',
+    '  if(float(i)>=uCount) break;',
+    '  vec4 s=uShows[i];',
+    '  float sb=floor(s.x*6.0+0.5);',
+    '  float cx=(sb+0.5)/7.0;float dx=(uv.x-cx)/0.022;',
+    '  tr+=s.z*exp(-dx*dx)*(0.8+0.2*sin(t*2.0+float(i)));',
+    '  if(abs(sb-band)<0.5){',
+    '   float env=smoothstep(0.0,0.12,lx)*(1.0-smoothstep(0.88,1.0,lx));',
+    '   env*=0.78+0.22*sin(t*1.1+lx*9.0+float(i)*1.7);',
+    '   float f0=0.08+0.58*s.y;float amp=0.5+0.5*s.z;float pk=0.0;',
+    '   for(int k=0;k<4;k++){float fk=f0*(1.0+float(k)*0.55);float w=0.011/(1.0+float(k));float d=(uv.y-fk)/w;pk+=exp(-d*d)/(1.0+float(k)*0.8);}',
+    '   e+=amp*env*pk;st+=s.w*env*pk;',
+    '  }',
+    ' }',
+    ' e=floor(clamp(e,0.0,1.0)*10.0+0.5)/10.0;',
+    ' vec3 col=mix(uBg,uA,e);',
+    ' col=mix(col,uB,clamp(st*1.4,0.0,1.0));',
+    ' float sep=step(lx,7.0/uRes.x)*step(0.5,band);',
+    ' col=mix(col,uBg,sep);',
+    ' float ty=0.93+0.05*min(tr,1.2);',
+    ' float line=1.0-smoothstep(0.0,1.25*px,abs(uv.y-ty));',
+    ' col=mix(col,uA,line);',
+    ' gl_FragColor=vec4(col,1.0);',
+    '}'
+  ].join('\n');
+
+  function palette(theme) {
+    if (theme === 'dark') return { bg: hx('#0A0C0E'), a: hx('#E7EBEE'), b: hx('#FF6B4F'), dark: 1 };
+    return { bg: hx('#FFFFFF'), a: hx('#0E1216'), b: hx('#D33A22'), dark: 0 };
+  }
+  function css(c, a) { return 'rgba(' + c.map(function (v) { return Math.round(v * 255); }).join(',') + ',' + (a == null ? 1 : a) + ')'; }
+  function fallback2D(ctx, w, h, u) {
+    var p = u.pal, bw = w / 7;
+    ctx.fillStyle = css(p.bg); ctx.fillRect(0, 0, w, h);
+    var r = u.seed * 1000;
+    for (var b = 0; b < 7; b++) { // noise floor as stepped cells
+      for (var y = 0; y < h; y += Math.max(3, h / 60)) {
+        r = (r * 9301 + 49297) % 233280; var v = Math.pow(r / 233280, 3) * 0.3 * (1 - 0.55 * (1 - y / h)) * (0.7 + 0.9 * u.mix[1]);
+        ctx.fillStyle = css(p.a, Math.round(v * 10) / 10); ctx.fillRect(b * bw + 1, y, bw - 1, Math.max(3, h / 60));
+      }
+    }
+    var tr = new Array(7).fill(0);
+    u.shows.forEach(function (s) {
+      var sb = Math.round(s[0] * 6); tr[sb] += s[2];
+      var f0 = 0.08 + 0.58 * s[1], amp = 0.5 + 0.5 * s[2];
+      for (var k = 0; k < 4; k++) {
+        var fk = f0 * (1 + k * 0.55); if (fk > 1) break;
+        ctx.fillStyle = s[3] ? css(p.b, 1 / (1 + k * 0.8)) : css(p.a, amp / (1 + k * 0.8));
+        var hh = Math.max(2, h * 0.016 / (1 + k));
+        ctx.fillRect(sb * bw + bw * 0.08, h - fk * h - hh / 2, bw * 0.84, hh);
+      }
+    });
+    ctx.strokeStyle = css(p.a); ctx.lineWidth = Math.max(1, h / 300); ctx.beginPath();
+    for (var x = 0; x <= w; x += 2) {
+      var v = 0; for (var i = 0; i < 7; i++) { var dx = (x / w - (i + 0.5) / 7) / 0.022; v += tr[i] * Math.exp(-dx * dx); }
+      var yy = h - (0.93 + 0.05 * Math.min(v, 1.2)) * h; if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
+  }
+  window.CMV_DIR = {
+    name: 'spectrum', frag: FRAG, palette: palette, fallback2D: fallback2D,
+    colophon: {
+      fonts: [
+        { name: 'IBM Plex Sans', css: '"IBM Plex Sans"', why: 'a precise grotesk with true tabular figures, so times, counts and prices line up like a data table.' },
+        { name: 'Alegreya', css: 'Alegreya', why: 'a humanist serif, used only for Spider\u2019s notes, so the editor\u2019s voice reads as a person beside the data.' }
+      ],
+      colors: [
+        { name: 'Ground', light: '#FFFFFF', dark: '#0A0C0E' },
+        { name: 'Data ink', light: '#0E1216', dark: '#E7EBEE' },
+        { name: 'Ink 2', light: '#4A535C', dark: '#9AA4AD' },
+        { name: 'Rule', light: '#C9D0D6', dark: '#262C32' },
+        { name: 'Vermilion (\u2605 picks)', light: '#C0341E', dark: '#FF6B4F' }
+      ],
+      shader: 'Seven bands, one per night. Each show is a peak with harmonics: height is the start time, strength is Spider\u2019s slot; \u2605 picks print in vermilion. Drone share raises the noise floor; club share speeds the flicker. Raw WebGL, pauses offscreen, DPR capped at 2.',
+      tokens: 'Type 12 / 14 / 16 / 20 / 26 / 38 px and a fluid issue number; space 4 / 8 / 12 / 16 / 24 / 32 / 48 / 72 px; rules 1 px; radius 0; motion 120 ms and 600 ms (the artist wipe).'
+    }
+  };
+})();
+
+</script>
+<script>
+/* Cemoverse v2 prototype runtime: shared by all three directions.
+   Raw WebGL (no libraries). Each direction supplies window.CMV_DIR =
+   { name, frag, palette(theme, mix) -> {bg,a,b}, fallback2D(ctx,w,h,u), colophon }. */
+(function () {
+  'use strict';
+  var D = window.CMV_DATA, DIR = window.CMV_DIR;
+  var doc = document, root = doc.documentElement;
+
+  /* ---------- small utils ---------- */
+  function $(s, r) { return (r || doc).querySelector(s); }
+  function $all(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function md(s) { return esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>'); }
+  function hash(str) { // FNV-1a -> [0,1)
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0) % 100000) / 100000;
+  }
+  function rng(seed) { var s = Math.floor(seed * 2147483646) + 1; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  var STAR = '<span aria-hidden="true">★</span><span class="vh">star</span>';
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function d8(s) { return new Date(s + 'T12:00:00Z'); }
+  function dow(s) { return DAYS[d8(s).getUTCDay()]; }
+  function mdShort(s) { var d = d8(s); return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
+  function addDays(s, n) { var d = d8(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function fmtTime(t) {
+    if (!t) return '';
+    var p = t.split(':'), h = +p[0], m = p[1];
+    var ap = h >= 12 ? 'pm' : 'am', h12 = h % 12 || 12;
+    return h12 + (m !== '00' ? ':' + m : '') + '\u00a0' + ap;
+  }
+  function firstPrice(p) { return p ? p.split(/\s\/\s|;/)[0].trim() : ''; }
+  var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+
+  /* ---------- data -> shader seed ---------- */
+  var BUCKETS = [
+    ['jazz', /jazz|bop|ensemble|trumpet|harp|vocal/],
+    ['drone', /drone|experimental|film|ambient|minimal|noise/],
+    ['club', /house|club|dance|dj|disco|techno/],
+    ['diaspora', /persian|diaspora|brazil|latin|cumbia|colombian|dominican/]
+  ];
+  function genreMix(genreLists) {
+    var c = [0, 0, 0, 0], n = 0;
+    genreLists.forEach(function (gs) {
+      (gs || []).forEach(function (g) {
+        BUCKETS.forEach(function (b, i) { if (b[1].test(g)) { c[i]++; n++; } });
+      });
+    });
+    return n ? c.map(function (v) { return v / n; }) : [0.25, 0.25, 0.25, 0.25];
+  }
+  var SLOT_W = { standout: 1, strong: 0.82, closer: 0.72, alternate: 0.6 };
+  function hourNorm(e) { // 12:00 -> 0, 04:00 next day -> 1
+    var t = e.time || e.doors; if (!t) return 0.55;
+    var h = +t.split(':')[0] + (+t.split(':')[1]) / 60; if (h < 12) h += 24;
+    return Math.min(1, Math.max(0, (h - 12) / 16));
+  }
+  function weekUniforms(week, events, label) {
+    var shows = [], nights = {}, stars = 0;
+    events.slice(0, 16).forEach(function (e) {
+      var di = (d8(e.date) - d8(week.starts)) / 864e5;
+      nights[e.date] = 1; if (e.owner_pick) stars++;
+      shows.push([di / 6, hourNorm(e), SLOT_W[(e.board || {}).slot] || 0.8, e.owner_pick ? 1 : 0]);
+    });
+    var mix = genreMix(events.map(function (e) { return e.genres; }));
+    var nN = Object.keys(nights).length;
+    var seedStr = week.id + ':' + events.length + ':' + nN + ':' + stars + ':' + mix.map(function (m) { return Math.round(m * 100); }).join('-');
+    return {
+      seed: hash(seedStr), seedStr: label || seedStr, mix: mix, shows: shows,
+      count: shows.length, nights: nN, stars: stars
+    };
+  }
+  function previewUniforms(id) { // archive tiles without data in this prototype
+    var r = rng(hash(id)), n = 5 + Math.floor(r() * 8), shows = [], nights = {};
+    for (var i = 0; i < n; i++) { var d = Math.floor(r() * 7); nights[d] = 1; shows.push([d / 6, r(), 0.6 + r() * 0.4, r() > 0.85 ? 1 : 0]); }
+    var mix = [r(), r(), r(), r()], s = mix.reduce(function (a, b) { return a + b; }, 0);
+    mix = mix.map(function (m) { return m / s; });
+    return { seed: hash(id + ':p'), seedStr: id + ':preview', mix: mix, shows: shows, count: n, nights: Object.keys(nights).length, stars: shows.filter(function (x) { return x[3]; }).length };
+  }
+  function artistUniforms(slug) {
+    var a = D.artists[slug] || { appearances: [], related: [] };
+    var shows = a.appearances.slice(-16).map(function (ap) {
+      var d = d8(ap.date), doy = (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5;
+      var inWeek = ap.date >= D.week.starts && ap.date <= D.week.ends;
+      return [doy / 365, hash(ap.venue), inWeek ? 1 : 0.7, inWeek ? 1 : 0];
+    });
+    var gl = [];
+    D.events.forEach(function (e) { if (e.artists.some(function (x) { return x.slug === slug; })) gl.push(e.genres); });
+    a.related.forEach(function (r) { gl.push(r.because); });
+    var mix = genreMix(gl);
+    return { seed: hash(slug), seedStr: 'artist:' + slug, mix: mix, shows: shows, count: shows.length, nights: shows.length, stars: shows.filter(function (s) { return s[3]; }).length };
+  }
+
+  /* ---------- theme ---------- */
+  var THEME_KEY = 'cmv-theme-' + DIR.name;
+  function storedTheme() { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
+  function currentTheme() { return root.getAttribute('data-theme') || 'light'; }
+  function setTheme(t, persist) {
+    root.setAttribute('data-theme', t);
+    var b = $('#theme-toggle');
+    if (b) b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    if (persist) { try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* private mode */ } }
+    if (DIR.cssVars) { var cv = DIR.cssVars(t, weekU); Object.keys(cv).forEach(function (k) { root.style.setProperty(k, cv[k]); }); }
+    Stage.refreshAll();
+    renderArchive();
+  }
+
+  /* ---------- WebGL ---------- */
+  var VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+  function compile(gl, type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn('[cmv] shader:', gl.getShaderInfoLog(s)); return null; }
+    return s;
+  }
+  function makeRenderer(canvas, preserve) {
+    var gl = null;
+    try { gl = canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: !!preserve, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+    if (!gl) return null;
+    var vs = compile(gl, gl.VERTEX_SHADER, VERT), fs = compile(gl, gl.FRAGMENT_SHADER, DIR.frag);
+    if (!vs || !fs) return null;
+    var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('[cmv] link:', gl.getProgramInfoLog(pr)); return null; }
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var L = {};
+    ['uRes', 'uTime', 'uSeed', 'uMix', 'uShows', 'uCount', 'uNights', 'uStars', 'uA', 'uB', 'uBg', 'uDark'].forEach(function (n) {
+      L[n] = gl.getUniformLocation(pr, n) || gl.getUniformLocation(pr, n + '[0]');
+    });
+    var showBuf = new Float32Array(64);
+    return {
+      gl: gl,
+      draw: function (u, t) {
+        var w = canvas.width, h = canvas.height;
+        gl.viewport(0, 0, w, h);
+        showBuf.fill(0);
+        u.shows.forEach(function (s, i) { if (i < 16) showBuf.set(s, i * 4); });
+        var pal = u.pal;
+        if (L.uRes) gl.uniform2f(L.uRes, w, h);
+        if (L.uTime) gl.uniform1f(L.uTime, t);
+        if (L.uSeed) gl.uniform1f(L.uSeed, u.seed);
+        if (L.uMix) gl.uniform4f(L.uMix, u.mix[0], u.mix[1], u.mix[2], u.mix[3]);
+        if (L.uShows) gl.uniform4fv(L.uShows, showBuf);
+        if (L.uCount) gl.uniform1f(L.uCount, Math.min(16, u.count));
+        if (L.uNights) gl.uniform1f(L.uNights, u.nights);
+        if (L.uStars) gl.uniform1f(L.uStars, u.stars);
+        if (L.uA) gl.uniform3fv(L.uA, pal.a);
+        if (L.uB) gl.uniform3fv(L.uB, pal.b);
+        if (L.uBg) gl.uniform3fv(L.uBg, pal.bg);
+        if (L.uDark) gl.uniform1f(L.uDark, pal.dark);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    };
+  }
+  function withPalette(u) { u.pal = DIR.palette(currentTheme(), u.mix, u.seed); return u; }
+
+  /* A Stage = one canvas that animates while visible, renders a still frame when
+     motion is reduced, and falls back to a 2D still when WebGL is unavailable. */
+  var Stage = (function () {
+    var all = [];
+    function Stage(canvas, getU) {
+      this.canvas = canvas; this.getU = getU; this.visible = true; this.raf = 0; this.t0 = 0;
+      this.r = window.CMV_FORCE_NO_GL ? null : makeRenderer(canvas, false);
+      if (!this.r && canvas.parentNode) { // a canvas that already handed out a WebGL context can't give a 2D one
+        var fresh = canvas.cloneNode(false); canvas.parentNode.replaceChild(fresh, canvas); this.canvas = canvas = fresh;
+      }
+      this.mode = this.r ? 'webgl' : 'fallback';
+      canvas.setAttribute('data-render', this.mode);
+      var self = this;
+      if ('IntersectionObserver' in window) {
+        this.io = new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; self.sync(); }, { threshold: 0 });
+        this.io.observe(canvas);
+      }
+      if ('ResizeObserver' in window) { this.ro = new ResizeObserver(function () { self.resize(); }); this.ro.observe(canvas); }
+      all.push(this); this.resize();
+    }
+    Stage.prototype.resize = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.max(1, Math.round((this.canvas.clientWidth || 300) * dpr));
+      var h = Math.max(1, Math.round((this.canvas.clientHeight || 150) * dpr));
+      if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
+      this.still();
+      this.sync();
+    };
+    Stage.prototype.still = function () {
+      var u = withPalette(this.getU());
+      if (this.r) this.r.draw(u, 40 + u.seed * 100); // deterministic frame per seed
+      else { var ctx = this.canvas.getContext('2d'); if (ctx) DIR.fallback2D(ctx, this.canvas.width, this.canvas.height, u); }
+    };
+    Stage.prototype.sync = function () {
+      var should = this.r && this.visible && !mqReduce.matches && !doc.hidden && !this.paused;
+      var self = this;
+      if (should && !this.raf) {
+        var base = 40 + this.getU().seed * 100, start = performance.now();
+        var loop = function (now) { self.raf = requestAnimationFrame(loop); self.u = self.u || withPalette(self.getU()); self.r.draw(self.u, base + (now - start) / 1000); };
+        this.raf = requestAnimationFrame(loop);
+      } else if (!should && this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; this.still(); }
+    };
+    Stage.prototype.refresh = function () { this.u = null; this.still(); };
+    Stage.refreshAll = function () { all.forEach(function (s) { s.refresh(); }); };
+    Stage.syncAll = function () { all.forEach(function (s) { s.sync(); }); };
+    if (mqReduce.addEventListener) mqReduce.addEventListener('change', function () { Stage.syncAll(); });
+    doc.addEventListener('visibilitychange', function () { Stage.syncAll(); });
+    return Stage;
+  })();
+
+  /* One offscreen renderer paints the archive covers as stills. */
+  var thumbR, thumbCanvas;
+  function paintStill(target, u) {
+    var w = target.width, h = target.height, ctx = target.getContext('2d');
+    if (!ctx) return 'none';
+    if (!window.CMV_FORCE_NO_GL && thumbR !== null) {
+      if (!thumbR) { thumbCanvas = doc.createElement('canvas'); thumbR = makeRenderer(thumbCanvas, true) || null; }
+      if (thumbR) {
+        thumbCanvas.width = w; thumbCanvas.height = h;
+        thumbR.draw(withPalette(u), 40 + u.seed * 100);
+        ctx.drawImage(thumbCanvas, 0, 0);
+        return 'webgl';
+      }
+    }
+    DIR.fallback2D(ctx, w, h, withPalette(u));
+    return 'fallback';
+  }
+
+  /* ---------- rendering ---------- */
+  var W = D.week, EV = D.events, weekNo = +W.id.split('-w')[1];
+  var weekU = weekUniforms(W, EV);
+  var eventsByDay = {};
+  EV.forEach(function (e) { (eventsByDay[e.date] = eventsByDay[e.date] || []).push(e); });
+  var dayList = []; for (var i = 0; i < 7; i++) dayList.push(addDays(W.starts, i));
+
+  function timeCell(e) {
+    if (e.time && !e.time_tbd) return '<time datetime="' + e.date + 'T' + e.time + '">' + fmtTime(e.time) + '</time>' + (e.doors ? '<span class="r-doors">doors ' + fmtTime(e.doors) + '</span>' : '');
+    if (e.doors) return '<span class="r-tba">Doors</span><time datetime="' + e.date + 'T' + e.doors + '">' + fmtTime(e.doors) + '</time>';
+    return '<span class="r-tba">Time TBA</span>';
+  }
+  function artistBtn(a, cls) {
+    return '<a class="artist ' + (cls || '') + '" href="#/artist/' + esc(a.slug) + '">' + esc(a.name) + '</a>';
+  }
+  function provenance(e) {
+    return e.owner_pick ? '<span class="prov prov-cem"><span class="star" aria-hidden="true">★</span>\u00a0Cem</span>'
+      : '<span class="prov prov-spider">Spider</span>';
+  }
+  function row(e) {
+    var head = e.artists.filter(function (a) { return a.role === 'headliner'; });
+    var sup = e.artists.filter(function (a) { return a.role !== 'headliner'; });
+    var supHtml = '';
+    if (sup.length) {
+      var shown = sup.slice(0, 3).map(function (a) { return artistBtn(a, 'sup'); }).join(', ');
+      var rest = sup.slice(3);
+      supHtml = '<div class="r-support">with ' + shown + (rest.length
+        ? ' <details class="more"><summary>+' + rest.length + ' more</summary>' + rest.map(function (a) { return artistBtn(a, 'sup'); }).join(', ') + '</details>' : '') + '</div>';
+    }
+    var price = firstPrice(e.price);
+    var link = e.ticket_url || e.listing_url;
+    var names = e.artists.map(function (a) { return a.name; });
+    return '<li class="row" id="e-' + esc(e.id) + '">' +
+      '<div class="r-time">' + timeCell(e) + '</div>' +
+      '<div class="r-main">' +
+      '<div class="r-artists">' + head.map(function (a) { return artistBtn(a, 'head'); }).join(' ') + supHtml + '</div>' +
+      '<p class="r-where"><span class="r-venue">' + esc(e.venue.name) + '</span> · ' + esc(e.venue.neighborhood) + '</p>' +
+      '<p class="r-price">' + (price ? esc(price) : '<span class="r-na">Price not listed</span>') + '</p>' +
+      '<p class="r-why">' + provenance(e) + ' ' + md(e.board.note) + '</p>' +
+      '<div class="r-actions">' +
+      '<button type="button" class="listen" aria-expanded="false" aria-controls="embed-' + esc(e.id) + '"><span class="tri" aria-hidden="true"></span>Hear the bill</button>' +
+      (link ? '<a class="out" href="' + esc(link) + '" rel="noopener" target="_blank">Tickets &amp; info<span class="vh"> for ' + esc(e.title) + ' (opens venue site)</span></a>' : '') +
+      '</div>' +
+      '<div class="embed" id="embed-' + esc(e.id) + '" hidden>' +
+      '<div class="embed-frame" role="region" aria-label="Player for ' + esc(names[0]) + '">' +
+      '<p class="embed-k">Player placeholder</p>' +
+      '<p>The official Bandcamp, Spotify or YouTube player for <b>' + esc(names[0]) + '</b> loads here, only after this tap. No third-party request was made.</p>' +
+      '<p class="embed-q">Queue: ' + names.map(esc).join(' → ') + '</p>' +
+      '</div></div>' +
+      '</div></li>';
+  }
+
+  function renderIssue() {
+    var asOf = D.as_of, todayIdx = dayList.indexOf(asOf);
+    var nextDay = dayList.filter(function (d) { return d >= asOf && eventsByDay[d]; })[0];
+    // cover
+    $('#issue-num').textContent = weekNo; $('#issue-num').setAttribute('data-n', weekNo);
+    $('#issue-dates').innerHTML = '<time datetime="' + W.starts + '">' + esc(W.label.split('–')[0]) + '</time>–<time datetime="' + W.ends + '">' + esc(W.label.split('–')[1]) + '</time>';
+    $('#issue-count').innerHTML = EV.length + ' shows · ' + weekU.nights + ' nights · ' + (W.owner_picks.length || 'no') + ' ' + STAR + ' picks';
+    $('#lede').innerHTML = '<span class="prov prov-spider">Spider</span> ' + md(W.lede);
+    var axis = $('#cover-axis');
+    if (axis) axis.innerHTML = dayList.map(function (d) { var n = (eventsByDay[d] || []).length; return '<li><span>' + dow(d) + '</span><span class="ax-n">' + (n || '–') + '</span></li>'; }).join('');
+    // calendar
+    var cal = $('#cal-link');
+    cal.href = (location.protocol.indexOf('http') === 0 ? 'webcal://' + location.host : '') + '/ics/picks.ics';
+    // day jump
+    $('#dayjump').innerHTML = '<ol>' + dayList.map(function (d, i) {
+      var n = (eventsByDay[d] || []).length;
+      var cls = (i === todayIdx ? ' is-today' : '') + (n ? '' : ' is-empty') + (d < asOf ? ' is-past' : '');
+      var lab = '<span class="dj-d">' + dow(d) + '</span><span class="dj-n">' + d8(d).getUTCDate() + '</span><span class="dj-c">' + (n ? n + '<span class="dj-cw">' + (n > 1 ? ' shows' : ' show') + '</span>' : '–<span class="vh">no shows</span>') + '</span>';
+      return '<li class="dj' + cls + '">' + (n ? '<a href="#d-' + d + '"' + (i === todayIdx ? ' aria-current="date"' : '') + '>' + lab + '</a>' : '<span>' + lab + '</span>') + '</li>';
+    }).join('') + '</ol>' +
+      '<p class="dj-next">' + (todayIdx >= 0 && !eventsByDay[asOf] ? 'Nothing on the board today. ' : '') +
+      (nextDay ? 'Next: <a href="#d-' + nextDay + '">' + dow(nextDay) + ' ' + mdShort(nextDay) + ', ' + eventsByDay[nextDay].length + ' shows</a>' : 'That’s the week.') + '</p>';
+    // picks
+    var picks = EV.filter(function (e) { return e.owner_pick; });
+    var last = D.archive[0];
+    $('#picks-body').innerHTML = picks.length ? '<ol class="rows">' + picks.map(row).join('') + '</ol>' :
+      '<p class="empty">No ' + STAR + ' picks from Cem this week. Spider’s board below is the whole issue.</p>' +
+      (last && last.owner_picks.length ? '<p class="empty-sub">Last week’s ' + STAR + ' picks (Week ' + (+last.id.split('-w')[1]) + '): ' +
+        last.owner_picks.map(function (p) { return '<span class="lp">' + esc(p.title) + ', ' + esc(p.venue) + ', ' + dow(p.date) + ' ' + mdShort(p.date) + '</span>'; }).join('; ') + '.</p>' : '');
+    // board
+    $('#board-meta').textContent = EV.length + ' shows across ' + weekU.nights + ' nights, ranked by Spider within each day.';
+    $('#board-days').innerHTML = dayList.map(function (d) {
+      var es = eventsByDay[d] || [];
+      var note = W.days[d];
+      return '<section class="day' + (es.length ? '' : ' day-empty') + (d < asOf ? ' day-past' : '') + '" id="d-' + d + '" aria-labelledby="h-' + d + '">' +
+        '<h3 class="day-h" id="h-' + d + '"><span class="day-dow">' + dow(d) + '</span> <span class="day-date">' + mdShort(d) + '</span>' + (d === asOf ? ' <span class="day-today">today</span>' : '') + '</h3>' +
+        (note ? '<p class="day-note">' + (note.by === 'spider' ? '<span class="prov prov-spider">Spider</span> ' : '') + md(note.text) + '</p>' : '') +
+        (es.length ? '<ol class="rows">' + es.map(row).join('') + '</ol>' : '<p class="day-none">Nothing on the board.</p>') +
+        '</section>';
+    }).join('');
+    // albums
+    $('#albums-list').innerHTML = D.albums.map(function (a) {
+      var rooms = '';
+      (a.related_event_ids || []).forEach(function (id) {
+        var e = EV.filter(function (x) { return x.id === id; })[0];
+        if (e) rooms += '<p class="al-rooms"><span class="al-rooms-k">On stage this week</span> <a href="#e-' + esc(e.id) + '">' + dow(e.date) + ' ' + mdShort(e.date) + ' · ' + esc(e.venue.name) + (e.time ? ' · ' + fmtTime(e.time) : '') + '</a> · <a href="#/artist/' + esc(a.related_artist_slugs[0]) + '">artist page</a></p>';
+      });
+      if (!rooms) (a.related_artist_slugs || []).forEach(function (s) {
+        if (D.artists[s]) rooms += '<p class="al-rooms"><span class="al-rooms-k">Lineage</span> <a href="#/artist/' + esc(s) + '">' + esc(D.artists[s].name) + '</a>, last in town ' + esc(D.artists[s].appearances.slice(-1)[0].venue) + ', ' + mdShort(D.artists[s].appearances.slice(-1)[0].date) + '</p>';
+      });
+      var year = a.year_original + (a.reissue ? ' (reissued ' + a.reissue.year + ')' : '');
+      var listen = a.links.apple || a.links.official;
+      return '<li class="al al-' + a.category + '">' +
+        '<p class="al-tag">' + esc(a.category) + '</p>' +
+        '<div class="al-body">' +
+        '<h3 class="al-h"><span class="al-artist">' + esc(a.artist) + '</span> <span class="al-title">' + esc(a.title) + '</span></h3>' +
+        '<p class="al-meta">' + esc(a.label) + ' · ' + esc(year) + '</p>' +
+        '<p class="al-cue">' + esc(a.blurb) + '</p>' +
+        rooms +
+        '<p class="al-links"><a href="' + esc(listen) + '" rel="noopener" target="_blank">Listen<span class="vh"> to ' + esc(a.title) + '</span></a> <span class="al-via">via ' + esc(a.via) + '</span></p>' +
+        '</div></li>';
+    }).join('');
+    // colophon
+    var c = DIR.colophon;
+    $('#colophon-body').innerHTML =
+      '<div class="col-block"><h3>Type</h3><ul>' + c.fonts.map(function (f) { return '<li><span class="col-k" style="font-family:' + esc(f.css) + '">' + esc(f.name) + '</span> ' + esc(f.why) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="col-block"><h3>Color</h3><ul class="swatches">' + c.colors.map(function (s) {
+        return '<li><span class="sw" style="background:' + s.light + '"></span><span class="sw" style="background:' + s.dark + '"></span><span class="col-k">' + esc(s.name) + '</span> <code>' + s.light + ' / ' + s.dark + '</code></li>';
+      }).join('') + '</ul></div>' +
+      '<div class="col-block"><h3>Shader seed, this issue</h3><p><code>' + esc(weekU.seedStr) + '</code> → <code>' + weekU.seed.toFixed(5) + '</code></p>' +
+      '<p>Genre mix: jazz ' + pct(weekU.mix[0]) + ', drone ' + pct(weekU.mix[1]) + ', club ' + pct(weekU.mix[2]) + ', diaspora ' + pct(weekU.mix[3]) + '. ' + esc(c.shader) + '</p>' +
+      '<p id="render-mode">Cover renderer: <code>' + esc(coverStage ? coverStage.mode : 'pending') + '</code>' + (mqReduce.matches ? ', reduced motion: still frame' : '') + '.</p></div>' +
+      '<div class="col-block"><h3>Tokens</h3><p>' + esc(c.tokens) + '</p></div>';
+  }
+  function pct(x) { return Math.round(x * 100) + '%'; }
+
+  /* archive covers */
+  function renderArchive() {
+    var host = $('#archive-list'); if (!host) return;
+    if (!host.firstChild) {
+      var tiles = [{ id: W.id, label: 'Week ' + weekNo, dates: W.label.replace(', 2026', ''), sub: 'This issue', u: weekU, href: '#top' }];
+      D.archive.forEach(function (a) {
+        var ev = a.owner_picks.map(function (p) { return { date: p.date, time: p.time, genres: p.genres, owner_pick: true, board: { slot: 'standout' } }; });
+        var u = weekUniforms(a, ev, a.id + ':' + a.tracked + ' tracked:' + ev.length + '★');
+        tiles.push({ id: a.id, label: 'Week ' + (+a.id.split('-w')[1]), dates: a.label.replace(', 2026', ''), sub: a.owner_picks.length + ' ★ picks · ' + a.tracked + ' shows tracked', subHtml: a.owner_picks.length + ' ' + STAR + ' picks · ' + a.tracked + ' shows tracked', u: u });
+      });
+      var prevStart = D.archive.length ? D.archive[D.archive.length - 1].starts : W.starts;
+      for (var k = 1; tiles.length < 4; k++) {
+        var s = addDays(prevStart, -7 * k), e = addDays(s, 6), n = weekNo - tiles.length;
+        var id = '2026-w' + n;
+        tiles.push({ id: id, label: 'Week ' + n, dates: mdShort(s) + '–' + mdShort(e), sub: 'Seed preview, issue not in this prototype', u: previewUniforms(id) });
+      }
+      host.innerHTML = tiles.map(function (t, i) {
+        var inner = '<canvas width="320" height="200" aria-hidden="true" data-tile="' + i + '"></canvas><figcaption><span class="ar-l">' + esc(t.label) + '</span> <span class="ar-d">' + esc(t.dates) + '</span><span class="ar-s">' + (t.subHtml || esc(t.sub)) + '</span></figcaption>';
+        return '<li class="ar' + (i === 0 ? ' ar-current' : '') + '"><figure>' + (t.href ? '<a href="' + t.href + '" aria-label="' + esc(t.label + ', ' + t.dates + ', this issue') + '">' + inner + '</a>' : inner) + '</figure></li>';
+      }).join('');
+      host._tiles = tiles;
+    }
+    $all('canvas[data-tile]', host).forEach(function (cv) {
+      var t = host._tiles[+cv.getAttribute('data-tile')];
+      cv.setAttribute('data-render', paintStill(cv, t.u));
+    });
+  }
+
+  /* ---------- artist view + router ---------- */
+  var artistStage = null, coverStage = null, lastTrigger = null, currentSlug = null;
+  function renderArtist(slug) {
+    var a = D.artists[slug];
+    var v = $('#artist-view');
+    if (!a) { $('#artist-name').textContent = 'Artist not found'; $('#artist-body').innerHTML = '<p><a href="#top">Back to the issue</a></p>'; return; }
+    $('#artist-name').textContent = a.name;
+    var here = EV.filter(function (e) { return e.artists.some(function (x) { return x.slug === slug; }); });
+    var html = '';
+    if (here.length) html += '<section class="av-sec"><h2>This week</h2><ul class="av-list">' + here.map(function (e) {
+      return '<li><a href="#e-' + esc(e.id) + '">' + dow(e.date) + ' ' + mdShort(e.date) + ' · ' + esc(e.venue.name) + (e.time ? ' · ' + fmtTime(e.time) : '') + '</a><p class="r-why">' + provenance(e) + ' ' + md(e.board.note) + '</p></li>';
+    }).join('') + '</ul></section>';
+    html += '<section class="av-sec"><h2>Appearances on the Cemoverse board</h2><ol class="av-list av-apps">' + a.appearances.slice().reverse().map(function (ap) {
+      return '<li><span class="av-date"><time datetime="' + ap.date + '">' + mdShort(ap.date) + '</time></span><span class="av-what">' + md(ap.title) + '<span class="av-venue">' + esc(ap.venue) + '</span></span></li>';
+    }).join('') + '</ol></section>';
+    html += '<section class="av-sec"><h2>Related</h2>' + (a.related.length ? '<ul class="av-list av-rel">' + a.related.map(function (r) {
+      var nm = D.artists[r.slug] ? '<a href="#/artist/' + esc(r.slug) + '">' + esc(r.name) + '</a>' : '<span>' + esc(r.name) + '</span>';
+      return '<li>' + nm + '<span class="av-because">shares ' + esc(r.because.join(', ')) + '</span>' + (r.last_seen ? '<span class="av-venue">last on the board ' + esc(r.last_seen.venue) + ', ' + mdShort(r.last_seen.date) + '</span>' : '') + '</li>';
+    }).join('') + '</ul>' : '<p class="empty">No related artists on the board yet. This list grows with the archive.</p>') + '</section>';
+    $('#artist-body').innerHTML = html;
+    var cv = $('#artist-canvas');
+    if (!artistStage) artistStage = new Stage(cv, function () { return artistUniforms(currentSlug); });
+    else artistStage.refresh();
+    artistStage.paused = false; artistStage.resize();
+    v.setAttribute('data-seed', artistUniforms(slug).seedStr);
+  }
+  function show(viewArtist) {
+    $('#issue').hidden = viewArtist; $('#artist-view').hidden = !viewArtist;
+    if (artistStage) { artistStage.paused = !viewArtist; artistStage.sync(); }
+    if (coverStage) { coverStage.paused = viewArtist; coverStage.sync(); }
+  }
+  function route() {
+    var h = location.hash, m = h.match(/^#\/artist\/([a-z0-9-]+)/);
+    if (m) {
+      currentSlug = m[1];
+      wipe(function () {
+        renderArtist(currentSlug); show(true); window.scrollTo(0, 0);
+        var n = $('#artist-name'); n.setAttribute('tabindex', '-1'); n.focus({ preventScroll: true });
+      });
+    } else {
+      var wasArtist = !$('#artist-view').hidden;
+      show(false);
+      if (wasArtist) {
+        if (lastTrigger && doc.body.contains(lastTrigger) && (h === '' || h === '#' || h === '#top')) { lastTrigger.focus(); }
+      }
+      if (h.length > 1 && h !== '#top') { var t = doc.getElementById(h.slice(1)); if (t) { t.scrollIntoView(); if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }
+    }
+  }
+  /* the one shader transition: a short wipe when entering the artist view */
+  var wipeStage = null;
+  function wipe(swap) {
+    var host = $('#wipe');
+    if (mqReduce.matches || !host || window.CMV_FORCE_NO_GL) { swap(); return; }
+    var cv = $('canvas', host);
+    if (!wipeStage) {
+      var r = makeRenderer(cv, false);
+      if (!r) { swap(); return; }
+      wipeStage = { r: r };
+    }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2) * 0.5; // half-res is plenty for 600 ms
+    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+    var u = withPalette(artistUniforms(currentSlug)), start = performance.now(), swapped = false, dur = 620;
+    host.classList.add('on');
+    (function step(now) {
+      var k = Math.min(1, (now - start) / dur);
+      wipeStage.r.draw(u, 40 + u.seed * 100 + k * 6);
+      var cover = k < 0.5 ? k * 2 : (1 - k) * 2; // 0 -> 1 -> 0
+      host.style.clipPath = 'inset(' + ((1 - cover) * 100).toFixed(2) + '% 0 0 0)';
+      if (k >= 0.5 && !swapped) { swapped = true; swap(); }
+      if (k < 1) requestAnimationFrame(step); else { host.classList.remove('on'); host.style.clipPath = ''; }
+    })(start);
+  }
+
+  /* ---------- events ---------- */
+  doc.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('button.listen');
+    if (b) {
+      var p = doc.getElementById(b.getAttribute('aria-controls'));
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      p.hidden = !open;
+      return;
+    }
+    var a = ev.target.closest && ev.target.closest('a[href^="#/artist/"]');
+    if (a) lastTrigger = a;
+  });
+
+  /* ---------- boot ---------- */
+  function boot() {
+    var st = storedTheme();
+    root.setAttribute('data-theme', st || (mqDark.matches ? 'dark' : 'light'));
+    $('#theme-toggle').addEventListener('click', function () { setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); });
+    if (mqDark.addEventListener) mqDark.addEventListener('change', function (e) { if (!storedTheme()) setTheme(e.matches ? 'dark' : 'light', false); });
+    coverStage = new Stage($('#cover-canvas'), function () { return weekU; });
+    root.setAttribute('data-cover-render', coverStage.mode);
+    renderIssue();
+    setTheme(currentTheme(), false);
+    window.addEventListener('hashchange', route);
+    if (location.hash) route();
+  }
+  window.CMV = { weekU: weekU, weekUniforms: weekUniforms, artistUniforms: artistUniforms, genreMix: genreMix, Stage: Stage, route: route };
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>
