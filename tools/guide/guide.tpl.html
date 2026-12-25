@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cemoverse · Guide</title>
+<meta name="description" content="A Cemoverse guide: a short, hand-picked list of NYC shows around one moment.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Mono:wght@400&display=swap">
+<style>
+/* Shared with grain-v3.html (copied so this page stands alone): tokens, base, masthead, cover, sections, rows. */
+/*@@CSS_BASE@@*/
+
+/* ===== guide ===== */
+.g-kick{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-2);margin:0 0 var(--s-2);font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.g-kick a{color:var(--c-ink);display:inline-flex;align-items:center;min-height:var(--tap)}
+.g-tag{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink);border:1px solid var(--c-ink);padding:var(--s-1) var(--s-2)}
+.g-title{margin:0;font:600 var(--t-display)/1.05 var(--f-text);letter-spacing:-.02em}
+.g-intro{max-width:var(--measure);margin:var(--s-4) 0 0;line-height:var(--lh-prose)}
+.r-date{display:flex;flex-direction:column;font:400 var(--t--1)/1.3 var(--f-mono);color:var(--c-ink-2);margin-bottom:var(--s-1)}
+.r-artists .a-plain{font-weight:600}
+.g-back{margin-top:var(--s-2)}
+.g-back a{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:600}
+
+/*@@CSS_TAIL@@*/
+
+/* ===== phones: a little riso looseness ===== */
+@media (max-width:39.99rem){
+  .print canvas{transform:rotate(-.6deg)}
+  .reg .reg-b{transform:translate(2px,-1.5px)}
+  .stamp{transform:rotate(-9deg)}
+}
+/* ===== 640px and up ===== */
+@media (min-width:40rem){
+  .brk{display:none}
+  .cover{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-8);padding-top:var(--s-8);padding-bottom:var(--s-8);align-items:start}
+  .print canvas{aspect-ratio:4/3}
+  .sec{padding-top:var(--s-9)}
+  .row{grid-template-columns:5.5rem minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"t m w" ". a w";column-gap:var(--s-6)}
+  .r-why{margin-top:0}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#picks">Skip to the picks</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5l2.9 7.1 7.6.6-5.8 4.9 1.8 7.5L12 17.6l-6.5 4 1.8-7.5-5.8-4.9 7.6-.6z"/></symbol>
+</svg>
+<header class="mast wrap" id="top">
+  <a class="brand" id="brand" href="grain-v3.html">Cemoverse</a>
+  <p class="mast-sub">NYC live music, one issue a week</p>
+  <a class="ig" id="ig-mast" href="https://www.instagram.com/cemoverse.xyz/" rel="noopener" target="_blank">Instagram</a>
+  <button type="button" id="theme-toggle" class="theme" aria-pressed="false"><span class="theme-box" aria-hidden="true"></span>Dark mode</button>
+</header>
+
+<main id="guide">
+  <section class="cover wrap" aria-labelledby="g-title">
+    <div class="print">
+      <canvas id="cover-canvas" aria-hidden="true"></canvas>
+      <div class="print-reg" aria-hidden="true">
+        <span class="reg">
+          <svg viewBox="0 0 16 16" class="reg-a"><circle class="sa" cx="8" cy="8" r="4.5"/><path class="sa" d="M8 0v16M0 8h16"/></svg>
+          <svg viewBox="0 0 16 16" class="reg-b"><circle class="sb" cx="8" cy="8" r="4.5"/><path class="sb" d="M8 0v16M0 8h16"/></svg>
+        </span>
+      </div>
+    </div>
+    <div class="cover-meta">
+      <p class="g-kick" id="g-kick"></p>
+      <h1 class="g-title" id="g-title"></h1>
+      <p class="issue-dates" id="g-dates"></p>
+      <p class="issue-count" id="g-count"></p>
+      <div class="lede"><p class="lede-t" id="g-dek"></p><p class="byline">Cemoverse</p></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p class="g-intro" id="g-intro"></p>
+    <div id="picks" tabindex="-1"></div>
+
+    <footer class="colophon" id="colophon" aria-labelledby="colophon-h">
+      <h2 id="colophon-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> Colophon</h2>
+      <div id="colophon-body"></div>
+    </footer>
+  </div>
+</main>
+
+<p class="vh" id="cal-live" aria-live="polite"></p>
+<noscript><p class="noscript">This guide needs JavaScript to load.</p></noscript>
+
+<script>
+/* Guide data. The export writes this block; sections take event_ids (resolved against pool) or inline events. */
+window.CMV_GUIDE = /*@@DATA@@*/;
+</script>
+<script>
+/*@@DIR@@*/
+</script>
+<script>
+/* Cemoverse guide runtime: the issue's renderer and row component, trimmed. Raw WebGL, no libraries. */
+(function () {
+  'use strict';
+  var G = window.CMV_GUIDE, DIR = window.CMV_DIR;
+  var doc = document, root = doc.documentElement;
+  if (!G || !G.sections) return;
+
+  /* ---------- utils (as in the issue) ---------- */
+  function $(s, r) { return (r || doc).querySelector(s); }
+  function $all(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function md(s) { return esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>'); }
+  function hash(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0) % 100000) / 100000;
+  }
+  function rng(seed) { var s = Math.floor(seed * 2147483646) + 1; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+  var STAR_SVG = '<svg class="stamp" aria-hidden="true"><use href="#i-star"/></svg>';
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function d8(s) { return new Date(s + 'T12:00:00Z'); }
+  function dow(s) { return DAYS[d8(s).getUTCDay()]; }
+  function mdShort(s) { var d = d8(s); return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
+  function fmtTime(t) {
+    if (!t) return '';
+    var p = t.split(':'), h = +p[0], m = p[1];
+    return (h % 12 || 12) + (m !== '00' ? ':' + m : '') + '\u00a0' + (h >= 12 ? 'pm' : 'am');
+  }
+  function splitWhy(s) {
+    var m = String(s).match(/^(.+?[.!?])\s+(?=[A-Z\u201C"])/);
+    if (!m || (m[1].split('*').length - 1) % 2) return [s, ''];
+    return [m[1], s.slice(m[0].length)];
+  }
+  function mq(q) { return window.matchMedia ? window.matchMedia(q) : { matches: false }; }
+  var mqReduce = mq('(prefers-reduced-motion: reduce)');
+  var mqDark = mq('(prefers-color-scheme: dark)');
+  var mqPhone = mq('(max-width: 39.99rem)');
+  function onChange(m, fn) { if (m.addEventListener) m.addEventListener('change', fn); }
+  function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
+  var SLOT_W = { standout: 1, strong: 0.82, closer: 0.72, alternate: 0.6 };
+  function hourNorm(e) {
+    var t = e.time || e.doors; if (!t) return 0.55;
+    var h = +t.split(':')[0] + (+t.split(':')[1]) / 60; if (h < 12) h += 24;
+    return Math.min(1, Math.max(0, (h - 12) / 16));
+  }
+
+  /* ---------- data: resolve sections ---------- */
+  var POOL = {};
+  (G.pool || []).forEach(function (e) { POOL[e.id] = e; });
+  var SECTIONS = G.sections.map(function (s) {
+    var es = (s.events || []).concat((s.event_ids || []).map(function (id) { return POOL[id]; })).filter(Boolean);
+    es.sort(function (a, b) { return (a.date + (a.time || a.doors || '')).localeCompare(b.date + (b.time || b.doors || '')); });
+    return { title: s.title, note: s.note, events: es };
+  }).filter(function (s) { return s.events.length; });
+  var ALL = SECTIONS.reduce(function (a, s) { return a.concat(s.events); }, []);
+  var START = (G.dates && G.dates.start) || (ALL[0] && ALL[0].date), END = (G.dates && G.dates.end) || START;
+
+  /* ---------- inks: guide.inks names a combo; otherwise the combo of the start date's ISO week ---------- */
+  function isoWeek(s) {
+    var d = d8(s), day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day);
+    var y0 = Date.UTC(d.getUTCFullYear(), 0, 1); return Math.ceil(((d - y0) / 864e5 + 1) / 7);
+  }
+  function comboFor() {
+    var pv = /[?&]combo=(\d+)/.exec(location.search);
+    if (pv) return (+pv[1] - 1) % 20;
+    if (G.inks && G.inks.length === 2) {
+      for (var i = 0; i < DIR.combos.length; i++) if (DIR.combos[i][0] === G.inks[0] && DIR.combos[i][1] === G.inks[1]) return i;
+    }
+    return DIR.comboIndex(isoWeek(START), true);
+  }
+  // DIR.pick reads a combo from mix.week; this maps the combo back to a week number that is never the current issue's
+  var COMBO = comboFor(), INK_WEEK = ((COMBO - 8) % 20 + 20) % 20 + 20;
+
+  function guideUniforms() {
+    var span = Math.max(1, (d8(END) - d8(START)) / 864e5), nights = {}, stars = 0;
+    var shows = ALL.slice(0, 16).map(function (e) {
+      nights[e.date] = 1; if (e.owner_pick) stars++;
+      return [clamp((d8(e.date) - d8(START)) / 864e5 / span, 0, 1), hourNorm(e), SLOT_W[e.weight] || 0.82, e.owner_pick ? 1 : 0];
+    });
+    var mix = [0.25, 0.25, 0.25, 0.25]; mix.week = INK_WEEK;
+    return { seed: hash(String(G.id)), seedStr: 'guide:' + G.id, mix: mix, shows: shows, count: shows.length, nights: Object.keys(nights).length, stars: stars };
+  }
+  var guideU = guideUniforms();
+
+/*@@ENGINE@@*/
+
+  /* ---------- theme ---------- */
+  var THEME_KEY = 'cmv-theme';
+  function storedTheme() { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
+  function setTheme(t, persist) {
+    root.setAttribute('data-theme', t);
+    var b = $('#theme-toggle');
+    if (b) b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    if (persist) { try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* private mode */ } }
+    var cv = DIR.cssVars(t, guideU);
+    Object.keys(cv).forEach(function (k) { root.style.setProperty(k, cv[k]); });
+    var inkB = DIR.pick(guideU.mix)[1].hex, paper = t === 'dark' ? DIR.paper.dark : DIR.paper.light;
+    root.classList.toggle('ink-b-key', DIR.contrast(inkB, paper) < 1.8);
+    Stage.refreshAll();
+  }
+
+  function halftoneBreak(seed) {
+    var r = rng(seed), out = '';
+    [['ia', 0, 4], ['ib', 4, 10]].forEach(function (L) {
+      for (var row = 0; row < 3; row++) for (var col = 0; col < 50; col++) {
+        var k = 1 - col / 50, rad = Math.max(0, 3.1 * Math.sqrt(k) * (0.75 + 0.25 * r()));
+        if (rad < 0.35) continue;
+        out += '<circle class="' + L[0] + '" cx="' + (col * 8 + L[1] + (row % 2) * 4).toFixed(1) + '" cy="' + (L[2] + row * 5).toFixed(1) + '" r="' + rad.toFixed(2) + '"/>';
+      }
+    });
+    return '<svg viewBox="0 0 400 24" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">' + out + '</svg>';
+  }
+  var MARK = '<svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg>';
+
+  /* ---------- the row: date and time, artists, venue, why, then + Calendar and Tickets & info ---------- */
+  function timeCell(e) {
+    var dd = '<span class="r-date"><span>' + dow(e.date) + '</span><span>' + mdShort(e.date) + '</span></span>';
+    if (e.time && !e.time_tbd) return dd + '<time datetime="' + e.date + 'T' + e.time + '">' + fmtTime(e.time) + '</time>' + (e.doors ? '<span class="r-doors">doors ' + fmtTime(e.doors) + '</span>' : '');
+    if (e.doors) return dd + '<span class="r-tba">Doors</span><time datetime="' + e.date + 'T' + e.doors + '">' + fmtTime(e.doors) + '</time>';
+    return dd + '<span class="r-tba">Time TBA</span>';
+  }
+  function row(e) {
+    var arts = e.artists || [];
+    var head = arts.filter(function (a) { return a.role !== 'support'; }), sup = arts.filter(function (a) { return a.role === 'support'; });
+    var names = arts.map(function (a) { return a.name; });
+    var reason = splitWhy(e.why || (e.board && e.board.note) || '');
+    var link = e.ticket_url || e.listing_url, start = e.time && !e.time_tbd ? e.time : (e.doors || '');
+    var title = names.join(', ') || e.venue.name;
+    return '<li class="row" id="e-' + esc(e.id) + '">' +
+      '<div class="r-time">' + timeCell(e) + '</div>' +
+      '<div class="r-main">' +
+      '<p class="r-artists">' + head.map(function (a) { return '<span class="a-plain">' + esc(a.name) + '</span>'; }).join(', ') +
+      (sup.length ? '<span class="r-support">with ' + sup.map(function (a) { return esc(a.name); }).join(', ') + '</span>' : '') + '</p>' +
+      '<p class="r-where"><span class="r-venue">' + esc(e.venue.name) + '</span>' + (e.venue.neighborhood ? ' · ' + esc(e.venue.neighborhood) : '') + '</p>' +
+      '</div>' +
+      '<p class="r-why">' + (e.owner_pick ? '<span class="pick">' + STAR_SVG + 'Cem’s pick</span>' : '') + md(reason[0]) + (reason[1] ? ' <span class="rest">' + md(reason[1]) + '</span>' : '') + '</p>' +
+      '<div class="r-actions">' +
+      '<button type="button" class="cal-add" data-title="' + esc(title) + '" data-date="' + esc(e.date) + '" data-time="' + esc(start) + '" data-loc="' + esc(e.venue.name + (e.venue.neighborhood ? ', ' + e.venue.neighborhood : '')) + '" data-url="' + esc(link || '') + '" data-id="' + esc(e.id) + '"><span aria-hidden="true">+</span> Calendar<span class="vh"> for ' + esc(title) + '</span></button>' +
+      (link ? '<a class="out" href="' + esc(link) + '" rel="noopener" target="_blank">Tickets &amp; info<span class="vh"> for ' + esc(title) + ' (opens venue site)</span></a>' : '') +
+      '</div></li>';
+  }
+
+  function dateRange(a, b) {
+    var x = d8(a), y = d8(b);
+    if (a === b) return MONTHS_L[x.getUTCMonth()] + ' ' + x.getUTCDate() + ', ' + x.getUTCFullYear();
+    if (x.getUTCMonth() === y.getUTCMonth()) return MONTHS_L[x.getUTCMonth()] + ' ' + x.getUTCDate() + '–' + y.getUTCDate() + ', ' + y.getUTCFullYear();
+    return MONTHS_L[x.getUTCMonth()] + ' ' + x.getUTCDate() + '–' + MONTHS_L[y.getUTCMonth()] + ' ' + y.getUTCDate() + ', ' + y.getUTCFullYear();
+  }
+  var ISSUE = G.issue_href || 'grain-v3.html';
+  var SITE = { instagram: 'https://www.instagram.com/cemoverse.xyz/' };
+
+  function render() {
+    doc.title = 'Cemoverse · ' + G.title;
+    $('#brand').href = ISSUE;
+    $('#g-kick').innerHTML = '<a href="' + esc(ISSUE) + '">This week’s issue</a><span aria-hidden="true">/</span><span>Guide</span>' + (G.sample ? '<span class="g-tag">Sample</span>' : '');
+    $('#g-title').textContent = G.title;
+    $('#g-dates').textContent = dateRange(START, END);
+    $('#g-count').textContent = ALL.length + (ALL.length === 1 ? ' pick' : ' picks') + ' · ' + SECTIONS.length + (SECTIONS.length === 1 ? ' part' : ' parts');
+    $('#g-dek').innerHTML = md(G.dek || '');
+    var intro = $('#g-intro'); intro.innerHTML = md(G.intro || ''); intro.hidden = !G.intro;
+    var brk = '<div class="brk" aria-hidden="true">' + halftoneBreak(guideU.seed) + '</div>';
+    $('#picks').innerHTML = SECTIONS.map(function (s, i) {
+      return brk + '<section class="sec" id="s-' + (i + 1) + '" aria-labelledby="s-' + (i + 1) + '-h">' +
+        '<h2 class="sec-h" id="s-' + (i + 1) + '-h">' + MARK + ' ' + esc(s.title) + '</h2>' +
+        (s.note ? '<p class="sec-sub">' + md(s.note) + '</p>' : '') +
+        '<ol class="rows">' + s.events.map(row).join('') + '</ol></section>';
+    }).join('') + brk;
+    var k = DIR.pick(guideU.mix);
+    $('#colophon-body').innerHTML = '<div class="col-block"><h3>Made in New York</h3>' +
+      '<p>Picked by hand, printed in two riso inks: ' + esc(k[0].name) + ' and ' + esc(k[1].name) + '.</p>' +
+      '<p class="g-back"><a href="' + esc(ISSUE) + '">Back to this week’s issue</a></p>' +
+      '<p><a class="ig" href="' + esc(SITE.instagram) + '" rel="noopener" target="_blank">Follow on Instagram</a></p></div>';
+  }
+
+  var coverStage = null;
+  function boot() {
+    root.setAttribute('data-theme', storedTheme() || (mqDark.matches ? 'dark' : 'light'));
+    $('#theme-toggle').addEventListener('click', function () { setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); });
+    onChange(mqDark, function (e) { if (!storedTheme()) setTheme(e.matches ? 'dark' : 'light', false); });
+    onChange(mqPhone, function () { Stage.refreshAll(); });
+    coverStage = new Stage($('#cover-canvas'), function () { return guideU; });
+    root.setAttribute('data-cover-render', coverStage.mode);
+    render();
+    setTheme(currentTheme(), false);
+    setupTilt();
+  }
+  window.CMV = { guideU: guideU, sections: SECTIONS, combo: COMBO, Stage: Stage };
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script>
+/*@@ICS@@*/
+</script>
+</body>
+</html>
