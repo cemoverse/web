@@ -14,39 +14,55 @@ The system rests on three ideas:
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `--c-bg` (paper) | `#EEF0F1` | `#0D0D0E` | Page. Cool grey, never cream; dark is the same inks on black stock. |
-| `--c-surface` | `#E2E5E7` | `#19191B` | Today cell, records-to-rooms box, "If you like" cards, canvas placeholder. |
+| `--c-surface` | `#E2E5E7` | `#19191B` | Today cell, records-to-rooms box, canvas and album-art placeholder. |
 | `--c-ink` | `#141517` | `#ECEDEE` | Body text, rules, buttons, focus ring. |
-| `--c-ink-2` | `#4A4E53` | `#A6A9AD` | Secondary text: support acts, prices, notes after the first sentence, captions. |
+| `--c-ink-2` | `#4A4E53` | `#A6A9AD` | Secondary text: support acts, notes after the first sentence, "Coming soon", hints. |
 | `--c-rule` | `#BAC0C5` | `#2E2F32` | 1px row dividers. Never used for text. |
 | `--c-scrim` | `rgba(20,21,23,.5)` | `rgba(0,0,0,.6)` | Backdrop behind the credits sheet. Flat, no blur. |
 | `--c-blend` | `multiply` | `screen` | How ink marks overprint each other. |
 
 ### Riso inks and the weekly rotation
 
-20 two-ink combos rotate one per week: combo = (ISO week + 8) mod 20, so 2026-w52 is combo 1. The page sets `--c-ink-a`, `--c-ink-b`, `--c-ink-a-text` and `--c-ink-b-text` at runtime. Type tints are computed so each ink's text version passes 4.6:1 on paper and surface in both themes; hex values live in the page's `INKS` table.
+20 two-ink combos rotate one per week: combo = (ISO week + 8) mod 20, so 2026-w52 is combo 1. `?combo=N` previews combo N on the current issue. The page sets `--c-ink-a`, `--c-ink-b`, `--c-ink-a-text` and `--c-ink-b-text` at runtime. Hex values and type tints live in the page's `INKS` table.
 
-| # | Ink A | Ink B |
-|---|---|---|
-| 1 | Blue | Fluorescent Pink |
-| 2 | Teal | Orange |
-| 3 | Federal Blue | Sunflower |
-| 4 | Burgundy | Mint |
-| 5 | Green | Bright Red |
-| 6 | Purple | Yellow |
-| 7 | Medium Blue | Fluorescent Orange |
-| 8 | Hunter Green | Scarlet |
-| 9 | Aqua | Burgundy |
-| 10 | Violet | Kelly Green |
-| 11 | Marine Red | Cornflower |
-| 12 | Moss | Fluorescent Pink |
-| 13 | Brown | Aqua |
-| 14 | Federal Blue | Orange |
-| 15 | Blue | Sunflower |
-| 16 | Green | Purple |
-| 17 | Burgundy | Sunflower |
-| 18 | Cornflower | Brown |
-| 19 | Kelly Green | Federal Blue |
-| 20 | Orange | Violet |
+**The combo rule:** ink A is the dark ink, at least 3:1 on light paper. Ink B is at least 1.5:1 against ink A. No ink appears in more than two combos.
+
+**Keyline:** when ink B is under 1.8:1 on the current paper, ink-B marks (`.ib`) get a 1px `--c-ink-a` keyline, and today's underline in the day jump switches to ink A. This only happens on light paper (combos 3, 4, 6, 9, 13, 14, 15 and 17).
+
+Contrast ratios (WCAG relative luminance). Light paper is `#EEF0F1`, dark paper `#0D0D0E`.
+
+| # | Ink A | Ink B | A / light | B / light | A / B | A / dark | B / dark | Keyline |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Blue | Fluorescent Pink | 4.14 | 2.70 | 1.53 | 4.11 | 6.30 |  |
+| 2 | Teal | Orange | 3.98 | 2.47 | 1.61 | 4.27 | 6.88 |  |
+| 3 | Federal Blue | Sunflower | 6.44 | 1.55 | 4.16 | 2.64 | 10.98 | yes |
+| 4 | Burgundy | Mint | 5.19 | 1.44 | 3.60 | 3.27 | 11.78 | yes |
+| 5 | Hunter Green | Bright Red | 4.96 | 3.03 | 1.63 | 3.43 | 5.60 |  |
+| 6 | Purple | Yellow | 4.80 | 1.09 | 4.39 | 3.54 | 15.54 | yes |
+| 7 | Medium Blue | Fluorescent Orange | 6.18 | 2.29 | 2.70 | 2.75 | 7.42 |  |
+| 8 | Lake | Bubble Gum | 5.86 | 2.00 | 2.93 | 2.90 | 8.49 |  |
+| 9 | Burgundy | Aqua | 5.19 | 1.69 | 3.07 | 3.27 | 10.05 | yes |
+| 10 | Plum | Kelly Green | 4.81 | 2.26 | 2.12 | 3.53 | 7.51 |  |
+| 11 | Marine Red | Cornflower | 3.62 | 2.23 | 1.62 | 4.70 | 7.63 |  |
+| 12 | Moss | Fluorescent Pink | 4.48 | 2.70 | 1.66 | 3.80 | 6.30 |  |
+| 13 | Brown | Aqua | 4.61 | 1.69 | 2.73 | 3.68 | 10.05 | yes |
+| 14 | Grape | Melon | 5.23 | 1.62 | 3.23 | 3.25 | 10.52 | yes |
+| 15 | Blue | Sunflower | 4.14 | 1.55 | 2.67 | 4.11 | 10.98 | yes |
+| 16 | Purple | Green | 4.80 | 2.69 | 1.79 | 3.54 | 6.32 |  |
+| 17 | Crimson | Mint | 3.07 | 1.44 | 2.13 | 5.53 | 11.78 | yes |
+| 18 | Brown | Cornflower | 4.61 | 2.23 | 2.07 | 3.68 | 7.63 |  |
+| 19 | Federal Blue | Kelly Green | 6.44 | 2.26 | 2.84 | 2.64 | 7.51 |  |
+| 20 | Indigo | Turquoise | 7.02 | 2.56 | 2.74 | 2.42 | 6.63 |  |
+
+**Changes on 2026-12-25:**
+- Combo 5 was Green + Bright Red (1.13:1 apart). It is now Hunter Green + Bright Red.
+- Combo 8 was Hunter Green + Scarlet, a near-copy of the old combo 5. It is now Lake + Bubble Gum.
+- Combo 10 was Violet + Kelly Green (no ink at 3:1; 1.32:1 apart). It is now Plum + Kelly Green.
+- Combo 14 was Federal Blue + Orange. It is now Grape + Melon.
+- Combo 17 was Burgundy + Sunflower. It is now Crimson + Mint.
+- Combo 20 was Orange + Violet (1.21:1 apart). It is now Indigo + Turquoise.
+- Combos 9, 16, 18 and 19 were reordered so the dark ink is ink A.
+- Scarlet and Violet left the table. Lake, Bubble Gum, Plum, Grape, Melon, Crimson, Indigo and Turquoise joined it.
 
 ### Where ink may go
 
@@ -58,12 +74,12 @@ The system rests on three ideas:
 - registration marks;
 - halftone breaks;
 - the records-to-rooms arrow;
-- link underlines and the current archive cover's border.
+- the album-art duotone.
 
-**Type tints go on small type only:**
+**Type tints** (`--c-ink-a-text`, `--c-ink-b-text`) go on:
 - the issue number;
-- "Cem's pick";
-- "Shared thread" lines.
+- "★ Cem's pick";
+- link, Listen and breadcrumb underlines, with ink B's tint on hover.
 
 **Body text** is always `--c-ink` or `--c-ink-2`. Text is never set in ink on ink.
 
@@ -73,31 +89,31 @@ The system rests on three ideas:
 |---|---|---|
 | Ink on paper / surface | 15.98 / 14.44 | 16.57 / 14.98 |
 | Ink 2 on paper / surface | 7.33 / 6.62 | 8.23 / 7.44 |
-| Weakest type tint on paper / surface | Green, 5.43 / 4.90 | Pink, 8.26 / 7.47 |
-| Paper on ink (button, "today" tag) | 15.98 | 16.57 |
+| Weakest type tint on paper / surface | Purple, 5.09 / 4.60 | Teal, 5.10 / 4.61 |
+| Paper on ink ("today" tag) | 15.98 | 16.57 |
 
-Full inks on light paper measure 2.5 to 4.1:1. That is why they are decorative only and always sit beside text that carries the meaning.
+Each type tint is at least 4.6:1 on paper and on surface in its theme. On light paper the full inks run from 1.09:1 (Yellow) to 7.02:1 (Indigo), which is why they never carry text.
 
 ## Type
 
 **Families:**
-- **Bricolage Grotesque**, weights 400 to 700, optical size 12 to 96. It sets everything you read.
-- **DM Mono** 400/500. It sets times, prices, dates and labels.
+- **Bricolage Grotesque** at 400 and 600, optical size 12 to 96. 700 is reserved for the issue number. It sets everything you read.
+- **DM Mono** at 400. It sets times, dates, counts and small labels.
 - Both load from Google Fonts. Production should self-host them.
 
 **Rules:**
-- No weights under 400.
+- Weights are 400 and 600 only. The single exception is `.issue` at 700.
 - No uppercase labels and no positive tracking. The only tracking is −0.01em to −0.02em on headings.
 
 **Base size `--b`:** 15px under 640px, 16px from 640px. The scale ratio is 1.2.
 
 | Token | Phone | ≥640px | Use |
 |---|---|---|---|
-| `--t--1` | 12.5px | 13.3px | Mono labels, prices, captions, colophon |
+| `--t--1` | 12.5px | 13.3px | Mono labels, captions, colophon, Listen, + Calendar |
 | `--t-0` | 15px | 16px | Body, notes, venue line |
 | `--t-1` | 18px | 19.2px | Artist names, lede, brand |
-| `--t-2` | 21.6px | 23px | Day headings, issue dates, album titles |
-| `--t-3` | 25.9px | 27.6px | Section headings, artist name in the credits sheet |
+| `--t-2` | 21.6px | 23px | Section headings, day headings, issue dates, album titles |
+| `--t-3` | 25.9px | 27.6px | Artist name in the credits sheet |
 | `--t-display` | 37.3px | 38.4px (min of `--b`×2.488 and 2.4rem) | The issue number, once per page |
 
 **Line heights:** tight 1.15, text 1.5, prose 1.55.
@@ -120,49 +136,83 @@ Full inks on light paper measure 2.5 to 4.1:1. That is why they are decorative o
 | `--s-8` | 48px |
 | `--s-9` | 64px |
 
+**Fixed sizes:**
+
+| Token | Size | Use |
+|---|---|---|
+| `--tap` | 2.75rem (44px) | Minimum hit area for every control |
+| `--mk-s` | .75rem | Small marks: theme box, registration mark, arrow height |
+| `--mk-m` | 1.25rem | Medium marks: ★ stamp, section mark, day mark, arrow width |
+| `--rule-heavy` | 3px | Phone sheet top border, today's underline |
+| `--focus-w` / `--focus-o` | 3px / 2px | Focus outline and offset |
+
 **Page:** `--page` is 70rem. `--gutter` is 16px on phones and 40px from 640px.
 
 **Breakpoint:** 640px (40rem). There is only one.
 
 **Phones (under 640px):**
-- **Board row:** a time column (3.75rem) next to the artist, venue and price. The why and the actions sit beneath, in the second column.
-- **Credits sheet:** a bottom sheet, up to 90dvh tall.
+- **Show row:** a time column (3.75rem) next to the artist and venue. The why and the actions sit beneath, in the second column.
+- **Credits sheet:** a bottom sheet, up to 90dvh tall, with a second Close button at the bottom.
 
 **640px and up:**
 - **Cover:** a 7:5 grid, image then text.
-- **Board row:** three columns.
+- **Show row:** three columns.
   - time, 5.5rem;
-  - artist, venue and price;
-  - the picker and the why, as prose.
-- **Albums:** an 11rem side column for the tag, label and year.
-- **Archive:** 4 columns.
-- **Colophon:** 2 columns.
+  - artist and venue;
+  - the pick label and the why, as prose.
+- **Albums:** an 11rem side column for the cover, label and year.
+- **Previous transmissions:** 4 columns.
 - **Credits sheet:** a right-hand panel, min(34rem, 100vw) wide.
 
-**Order inside a board row** is fixed: day, time, artist, venue · neighborhood, price, picker, one-line why.
-- The picker shows only for owner picks: the ★ stamp plus "Cem's pick". Everything else is simply Cemoverse's selection and carries no label.
+**Order inside a show row** is fixed: time, artist, venue · neighborhood, pick label, why, then the actions (+ Calendar, Listen, Tickets & info). There is no price line: the page is curatorial, not a listings database.
+- The pick label shows only for owner picks: the ★ stamp plus "Cem's pick".
 - The why is the note's first sentence in ink. The rest follows in ink 2.
+
+**Supporting artists** are each their own link: inline-block, with vertical padding and matching negative margins so the hit area reaches 44px while the line still reads as text. The "+N more" summary uses the same trick.
+
+**The week:**
+- "Today" is the reader's date in America/New_York, computed on the device.
+- During the issue's week, past nights fold into a closed `<details>` labelled "Earlier this week".
+- A fresh visit with no hash scrolls to tonight, or to the next night with shows. The scroll is smooth unless motion is reduced.
+- `scroll-padding-top` is the measured height of the sticky day jump (`--jump-h`, about 90px) plus 8px.
+
+**Hidden until built:** the ★-picks calendar subscription shows only with at least one pick and `D.published` true. Previous transmissions render as plain tiles with "Coming soon" until `D.published`. "If you like" cards stay hidden until `D.related_curated`.
 
 **Radius:** `--r` is 0 everywhere. Round shapes exist only as SVG dots.
 
 **Borders:**
-- 2px ink for structure: the masthead, section tops, row-group tops, buttons and canvases.
+- 2px ink for structure: the masthead, the day jump's bottom edge, section tops, the theme and Close buttons, and canvases.
+- 1px ink on top of each group of rows (`.rows`, the album list, sheet subheads).
 - 1px rule between rows.
-- 3px ink on top of the phone sheet.
+- `--rule-heavy` ink on top of the phone sheet.
+
+**Text buttons:**
+- **Listen** has no box. It has a 2px underline in `--c-ink-a-text` and a min-height of `--tap`.
+- **+ Calendar** is quieter: `--c-ink-2` with no underline until hover or focus.
 
 **Never used:** shadows, glows, blur or CSS gradients.
 
-**Focus:** a 3px outline in `--c-ink` with a 2px offset. Touch targets are at least 44px tall.
+**Focus:** a 3px outline in `--c-ink` with a 2px offset.
+
+## Album art
+
+- **Duotone:** an inline SVG filter. `feColorMatrix` saturate 0, then an `feComponentTransfer` table.
+  - Light paper: darker ink → lighter ink → paper.
+  - Dark paper: paper → darker ink → lighter ink. Highlights stay bright on black stock.
+- **Rebuilt** whenever the theme or the combo changes. Filter ids are versioned so browsers repaint.
+- **Ink-B pass:** a second, ink-B-only gradient map of the same cover sits on top at 30% opacity, blended with `--c-blend`.
+- **Full colour:** tapping a cover drops both filters (`aria-pressed`). The first cover carries a small "Tap a cover for colour" hint in `--c-ink-2`.
 
 ## Motion
 
 | Token | Value | Use |
 |---|---|---|
-| `--m-fast` | 120ms | Hover and press colour swaps on buttons and cards |
+| `--m-fast` | 120ms | Hover and press colour swaps |
 | `--m-sheet` | 240ms, ease-out | Credits sheet entrance: 1.5rem rise on phones, 1.5rem slide-in on desktop |
-| Shader breath | `0.07 × sin(t × 0.5 + …)` | Dot size slowly breathes on the cover and the sheet header |
+| `--m-breath` | 10s, ease-in-out, alternating | Album duotone breath |
+| Shader breath | `0.035 × sin(t × 0.5 + …)` | Dot size slowly breathes on the cover and the sheet header |
 
-With `prefers-reduced-motion`, all transitions and animations are off and every shader shows one deterministic still frame (t = 40 + seed × 100).
+With `prefers-reduced-motion`, all transitions and animations are off, every shader shows one deterministic still frame (t = 40 + seed × 100), and tilt is ignored.
 
 ## Phone looseness (under 640px only)
 
@@ -191,6 +241,9 @@ From 640px up, all of these are aligned or hidden, and shader misregistration dr
 | `uBg` | Paper |
 | `uDark` | 0 on light paper, 1 on black stock |
 | `uMis` | Misregistration amplitude |
+| `uPtr` | Pointer position and strength |
+| `uScr` | Scroll drift and scroll speed |
+| `uTilt` | Smoothed device tilt, −1 to 1 per axis (phones only) |
 
 `hourNorm` maps 12:00 to 0 and 04:00 the next day to 1. The slot weights are standout 1, strong 0.82, closer 0.72, alternate 0.6.
 
@@ -198,15 +251,23 @@ From 640px up, all of these are aligned or hidden, and shader misregistration dr
 - **Halftone cell:** `max(5px, min(w, h) / 34)`.
 - **Screen A:** 15° (0.2618 rad), offset by `(0.22, −0.13) × cell × (0.5 + seed) × uMis`.
 - **Screen B:** 75° (1.309 rad), with the cell scaled by 1.06.
-- **Dot size:** radius `sqrt(density) × 0.66` of the cell, with a 1.2px antialias.
+- **Dot size:** radius `sqrt(min(density, 0.72)) × 0.66` of the cell, with a 1.2px antialias. The 0.72 clamp keeps dense areas from closing up into solid ink.
 - **Base density:** fbm, 4 octaves.
   - ink A: `fbm(p × 2.2) × 0.55 − 0.12`;
   - ink B: `fbm(p × 1.7) × 0.5 − 0.15`.
 - **Each show** adds a Gaussian at x = 0.1 + 0.8 × night and y = 0.15 + 0.7 × (1 − hour).
   - **Radius:** `0.10 + 0.12 × slot + 0.06 × pick`.
+  - **Contribution:** `b × 0.8` to its own ink plus `b × 0.04` to both.
   - **Early vs late:** early sets go to ink A and late sets to ink B, crossing over through `smoothstep(0.35, 0.65, hour)`.
 - **Grain:** ±0.03 hash noise.
-- **Overprint:** dots are drawn at 0.92 opacity. Light paper uses multiply. Black stock uses additive mixing, minus 0.6 × A × B overlap.
+- **Overprint:**
+  - Light paper multiplies, with dots at 0.92 opacity.
+  - Black stock uses a screen blend: `bg + (1 − bg) × (1 − (1 − A·a·0.85) × (1 − B·b·0.85))`.
+  - The Canvas 2D fallback mirrors the clamp, the contributions and the 0.85 dark opacity.
+
+Checked with the CPU port, 2026-12-25:
+- Light combos 2, 5, 8, 14, 16 and 19 have no pixels under 0.12 luminance (minimum 0.16).
+- Dark combos 4, 9, 11, 13 and 18 have no pixels over 0.85 luminance (maximum 0.82).
 
 **`uMis` by viewport:**
 
@@ -216,15 +277,35 @@ From 640px up, all of these are aligned or hidden, and shader misregistration dr
 | 640px and up | 0.45 |
 
 **Runtime and fallbacks:**
-- **Pixel ratio:** capped at 2.
-- **When the loop runs:** only while the canvas is visible and the tab is shown, and never when motion is reduced.
+- **Pixel ratio:** capped at 1.5.
+- **Frame rate:**
+  - The loop runs only while the canvas is visible and the tab is shown, and never when motion is reduced.
+  - When idle, the cover keeps a slow breath rendered at about 12fps.
+  - Pointer, scroll or tilt activity switches to the full frame rate. The loop eases back to 12fps 1.5s after the last activity, once the pointer, scroll and tilt effects have settled.
 - **Without WebGL:** the same two screens are drawn as Canvas 2D arcs, as a still.
 - **Back-issue covers:** painted once by an offscreen renderer.
-- **Text:** the shader never sits behind text. The canvases are `aria-hidden`, and the figure caption describes the cover.
+- **Text:** the shader never sits behind text. The canvases are `aria-hidden` and carry no caption.
 
 **Albums carry no category tags** (owner, 2026-12-25): no new/old/classic labels.
 
-### Interaction (cover shader)
-- **Pointer / finger:** within ~0.14 of the cursor, both screens' dots swell (ink A +0.42, ink B +0.28) and push outward, and the two screens separate a little more, like ink squeezed under a roller. Eases in and out at 8% per frame.
-- **Scroll:** ink A drifts down and ink B up (parallax, 5 and 3 cells per 0.0018·scrollY), and misregistration widens with scroll speed, settling back when you stop.
-- Off under `prefers-reduced-motion` and in still frames (archive covers, no-WebGL fallback).
+### Interaction
+
+**Pointer or finger on the cover:** within ~0.14 of the cursor, both screens' dots swell (ink A +0.42, ink B +0.28) and push outward. The two screens separate a little more, like ink squeezed under a roller. The effect eases in and out at 8% per frame.
+
+**Scroll:** ink A drifts down and ink B up (parallax: 5 and 3 cells per 0.0018·scrollY). Misregistration widens with scroll speed and settles back when you stop.
+
+**Tilt (phones only):**
+- Input is `deviceorientation` (gamma for x, beta for y), relative to the first reading, so any resting angle reads as neutral.
+- ±20° gives full travel. The two screens move ±1.5 cells in opposite directions, and misregistration shifts by 0.3 cell. Each renderer low-pass filters the tilt at 0.1 per frame, clamped to ±1.
+- Android and other browsers attach without a prompt. On iOS, `DeviceOrientationEvent.requestPermission()` is called only on the first tap on the cover itself. A denial is silent.
+- Tilt is off on desktop (640px and up), under reduced motion, and whenever the cover is off-screen or the tab is hidden (the loop is paused then).
+- The album covers' ink-B pass gets a shared ±0.5px nudge from the same tilt, eased by a 0.4s transition.
+
+**Album duotone breath:**
+- The ink-B pass drifts under 1px of misregistration on a 10s ease-in-out loop that alternates direction.
+- Each cover's phase is offset, so they never pulse in sync.
+- A cover animates only while it is in view (IntersectionObserver).
+- The breath is off under reduced motion and when the cover is tapped to full colour.
+- It is meant to be felt, not seen, and matches the cover's idle breath.
+
+**Off** under `prefers-reduced-motion`, and in still frames (archive covers, no-WebGL fallback).
