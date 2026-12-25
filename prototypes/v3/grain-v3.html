@@ -261,6 +261,11 @@ dialog.sheet[open]{animation:sheet-up var(--m-sheet) ease-out}
   .close-foot{display:none}
 }
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ===== instagram link (mast + colophon) ===== */
+.ig{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink-2);text-decoration:underline;text-decoration-color:var(--c-ink-a-text);text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:2.75rem}
+.ig:hover,.ig:focus-visible{color:var(--c-ink)}
+.mast .ig{margin-left:auto;margin-right:var(--s-4)}
 </style>
 </head>
 <body>
@@ -272,6 +277,7 @@ dialog.sheet[open]{animation:sheet-up var(--m-sheet) ease-out}
 <header class="mast wrap" id="top">
   <a class="brand" href="#top">Cemoverse</a>
   <p class="mast-sub">NYC live music, one issue a week</p>
+  <a class="ig" id="ig-mast" href="#" rel="noopener" target="_blank">Instagram</a>
   <button type="button" id="theme-toggle" class="theme" aria-pressed="false"><span class="theme-box" aria-hidden="true"></span>Dark mode</button>
 </header>
 
@@ -883,8 +889,9 @@ window.CMV_DATA = {"as_of":"2026-12-25","published":false,"week":{"id":"2026-w52
       '<p class="dj-next">' + (IN_WEEK && !eventsByDay[TODAY] ? 'Nothing tonight. ' : '') +
       (NEXT ? 'Next: <a href="#d-' + NEXT + '">' + dow(NEXT) + ' ' + mdShort(NEXT) + ', ' + plural(eventsByDay[NEXT].length, 'show', 'shows') + '</a>' : 'That’s the week.') + '</p>';
     // picks
-    $('#picks-body').innerHTML = picks.length ? '<ol class="rows">' + picks.map(row).join('') + '</ol>' :
-      '<p class="empty">No ' + STAR + ' this week. Every show below earns its spot.</p>';
+    var pk = $('#picks'), pkBrk = pk.nextElementSibling;
+    pk.hidden = !picks.length; if (pkBrk && pkBrk.classList.contains('brk')) pkBrk.hidden = !picks.length;
+    $('#picks-body').innerHTML = picks.length ? '<ol class="rows">' + picks.map(row).join('') + '</ol>' : '';
     // the week: past nights fold away
     $('#week-meta').textContent = plural(EV.length, 'show', 'shows') + ', ' + plural(weekU.nights, 'night', 'nights') + '. Tap a name to follow the thread.';
     var html = '';
@@ -936,11 +943,15 @@ window.CMV_DATA = {"as_of":"2026-12-25","published":false,"week":{"id":"2026-w52
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle('is-live', x.isIntersecting); }); });
     arts.forEach(function (b) { io.observe(b); });
   }
+  /* the one social link; set the handle here */
+  var SITE = { instagram: '' };
+  (function () { var a = document.getElementById('ig-mast'); if (a) { if (SITE.instagram) a.href = SITE.instagram; else a.setAttribute('aria-disabled', 'true'); } })();
   function renderColophon() {
     var k = DIR.pick(weekU.mix);
     $('#colophon-body').innerHTML = '<div class="col-block"><h3>Made in New York</h3>' +
       '<p>Printed in two riso inks, a new pair each week. This week: ' + esc(k[0].name) + ' and ' + esc(k[1].name) + '.</p>' +
-      '<p>Album artwork from Apple Music.</p></div>';
+      '<p>Album artwork from Apple Music.</p>' +
+      '<p><a class="ig" href="' + esc(SITE.instagram || '#') + '" rel="noopener" target="_blank">Follow on Instagram</a></p></div>';
   }
 
   /* archive covers */
