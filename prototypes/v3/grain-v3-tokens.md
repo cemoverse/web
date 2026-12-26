@@ -16,7 +16,7 @@ The system rests on three ideas:
 | `--c-bg` (paper) | `#EEF0F1` | `#0D0D0E` | Page. Cool grey, never cream; dark is the same inks on black stock. |
 | `--c-surface` | `#E2E5E7` | `#19191B` | Today cell, records-to-rooms box, canvas and album-art placeholder. |
 | `--c-ink` | `#141517` | `#ECEDEE` | Body text, rules, buttons, focus ring. |
-| `--c-ink-2` | `#4A4E53` | `#A6A9AD` | Secondary text: support acts, notes after the first sentence, "Coming soon", hints. |
+| `--c-ink-2` | `#4A4E53` | `#A6A9AD` | Secondary text: support acts, notes after the first sentence, series lines, album "via" lines, hints. |
 | `--c-rule` | `#BAC0C5` | `#2E2F32` | 1px row dividers. Never used for text. |
 | `--c-scrim` | `rgba(20,21,23,.5)` | `rgba(0,0,0,.6)` | Backdrop behind the credits sheet. Flat, no blur. |
 | `--c-blend` | `multiply` | `screen` | How ink marks overprint each other. |
@@ -151,6 +151,8 @@ Each type tint is at least 4.6:1 on paper and on surface in its theme. On light 
 **Breakpoint:** 640px (40rem). There is only one.
 
 **Phones (under 640px):**
+- **Cover:** the print crops to 2:1 (4:3 from 640px up).
+- **Issue order:** cover print, then the week number, dates and count, then the tonight line and day jump, then the lede, then the meetup note, then everything else.
 - **Show row:** a time column (3.75rem) next to the artist and venue. The why and the actions sit beneath, in the second column.
 - **Credits sheet:** a bottom sheet, up to 90dvh tall, with a second Close button at the bottom.
 
@@ -164,7 +166,10 @@ Each type tint is at least 4.6:1 on paper and on surface in its theme. On light 
 - **Previous transmissions:** 4 columns.
 - **Credits sheet:** a right-hand panel, min(34rem, 100vw) wide.
 
-**Order inside a show row** is fixed: time, artist, venue · neighborhood, pick label, why, then the actions (+ Calendar, Listen, Tickets & info). There is no price line: the page is curatorial, not a listings database.
+**Order inside a show row** is fixed: time, series line, artist, venue · neighborhood, pick label, why, then the actions (+ Calendar, Listen, Tickets & info). There is no price line.
+- The series line is mono `--t--1` in `--c-ink-2`, above the artist. It shows only for named nights (Disco Tehran, a Composers' Showcase, the Solstice), from the event's `series` field, which repeats words already in the event title.
+- The row's note is the event's `note` field. The cover count reads "10 shows · 5 nights" and adds "· N ★ picks" only when there are picks.
+- In Cem's picks, the copied row has no ids. Its day and date link to the show's row in the week.
 - The pick label shows only for owner picks: the ★ stamp plus "Cem's pick".
 - The why is the note's first sentence in ink. The rest follows in ink 2.
 
@@ -176,7 +181,13 @@ Each type tint is at least 4.6:1 on paper and on surface in its theme. On light 
 - A fresh visit with no hash scrolls to tonight, or to the next night with shows. The scroll is smooth unless motion is reduced.
 - `scroll-padding-top` is the measured height of the sticky day jump (`--jump-h`, about 90px) plus 8px.
 
-**Hidden until built:** the ★-picks calendar subscription shows only with at least one pick and `D.published` true. Previous transmissions render as plain tiles with "Coming soon" until `D.published`. "If you like" cards stay hidden until `D.related_curated`.
+**Section order:** cover, meetup note, day jump, Cem's picks, This week, Albums of the week, Guides, Previous transmissions, Colophon.
+
+**Hidden until built:** the ★-picks calendar subscription shows only with at least one pick and `D.published` true. Previous transmissions show only weeks that are live (tiles render when `D.published` is true); with none, the section and its break stay hidden. "If you like" cards stay hidden until `D.show_related`.
+
+**Colophon:** the About line ("Cemoverse is Cem's weekly short list of NYC shows."), this week's inks, the album artwork credit and the Instagram link.
+
+**Credits sheet:** the appearances list is headed "On Cemoverse once" or "On Cemoverse N times". The week line under the section heading reads "Tap an artist for their history here."
 
 **Radius:** `--r` is 0 everywhere. Round shapes exist only as SVG dots.
 
@@ -201,13 +212,14 @@ Each type tint is at least 4.6:1 on paper and on surface in its theme. On light 
   - Dark paper: paper → darker ink → lighter ink. Highlights stay bright on black stock.
 - **Rebuilt** whenever the theme or the combo changes. Filter ids are versioned so browsers repaint.
 - **Ink-B pass:** a second, ink-B-only gradient map of the same cover sits on top at 30% opacity, blended with `--c-blend`.
-- **Full colour:** tapping a cover drops both filters (`aria-pressed`). The first cover carries a small "Tap a cover for colour" hint in `--c-ink-2`.
+- **Full color:** tapping a cover drops both filters (`aria-pressed`). The first cover carries a small "Tap a cover for color" hint in `--c-ink-2`.
+- **Via:** when an album has a `via` field, a mono `--t--1` "via {source}" line sits under its blurb.
 
 ## Motion
 
 | Token | Value | Use |
 |---|---|---|
-| `--m-fast` | 120ms | Hover and press colour swaps |
+| `--m-fast` | 120ms | Hover and press color swaps |
 | `--m-sheet` | 240ms, ease-out | Credits sheet entrance: 1.5rem rise on phones, 1.5rem slide-in on desktop |
 | `--m-breath` | 10s, ease-in-out, alternating | Album duotone breath |
 | Shader breath | `0.035 × sin(t × 0.5 + …)` | Dot size slowly breathes on the cover and the sheet header |
@@ -305,14 +317,14 @@ Checked with the CPU port, 2026-12-25:
 - The ink-B pass drifts under 1px of misregistration on a 10s ease-in-out loop that alternates direction.
 - Each cover's phase is offset, so they never pulse in sync.
 - A cover animates only while it is in view (IntersectionObserver).
-- The breath is off under reduced motion and when the cover is tapped to full colour.
+- The breath is off under reduced motion and when the cover is tapped to full color.
 - It is meant to be felt, not seen, and matches the cover's idle breath.
 
 **Off** under `prefers-reduced-motion`, and in still frames (archive covers, no-WebGL fallback).
 
 ## Modules
 
-Modules are optional parts of the system. Each issue switches them on through its data. **When a module's data is absent, it renders nothing: no heading, no empty state, no placeholder.** Modules use only the tokens above: no new fonts, colours, radii or shadows.
+Modules are optional parts of the system. Each issue switches them on through its data. **When a module's data is absent, it renders nothing: no heading, no empty state, no placeholder.** Modules use only the tokens above: no new fonts, colors, radii or shadows.
 
 ### Find me at this show
 
@@ -329,7 +341,7 @@ One show a month where Cem meets readers before the set.
 | `rsvp_url` | no | An external link (the site is static). Without it there is no RSVP link. |
 
 **When it renders:**
-- **Note block:** after the cover and before the day jump. It comes down once the show's night has passed in New York.
+- **Note block:** after the cover and before the day jump (on phones, after the lede). It comes down once the show's night has passed in New York.
 - **Row marker:** on that show's row, under the venue line: two small ink dots and "Find me here from {time}". It stays all week.
 - `?meetup=0` previews the issue without the module.
 
@@ -339,7 +351,7 @@ One show a month where Cem meets readers before the set.
   - a mono `--t--1` label, "Find me at this show", in `--c-ink-2`;
   - the show (day, date and venue) at `--t-1` 600, linking to its row;
   - the note at `--t-0`;
-  - "Say you're coming" (the `.out` link style), then "Cem" in mono `--c-ink-2`.
+  - "DM me on Instagram" (the `.out` link style, to `rsvp_url`), then "Cem" in mono `--c-ink-2`.
 - The row marker is mono `--t--1` in `--c-ink-2`, with `--mk-s` dots.
 
 **Copy rules:**
@@ -368,7 +380,7 @@ A one-line remark when an act Cemoverse covered in a small room now plays a bigg
 
 ### Guides
 
-A page type for a hand-picked set of shows around a moment, e.g. "January: the showcase rush". It is a sibling of the issue: `guide-v3.html`.
+A page type for a short set of shows around a moment, e.g. "January: the showcase rush". It is a sibling of the issue: `guide-v3.html`.
 
 **Data:**
 
@@ -383,30 +395,30 @@ guide = {
 }
 ```
 
-- Events use the issue's event shape: `id`, `date`, `time`, `doors`, `time_tbd`, `venue: {name, neighborhood}`, `artists: [{name, role}]`, `ticket_url` and `listing_url`.
+- Events use the issue's event shape: `id`, `date`, `time`, `doors`, `time_tbd`, `venue: {name, neighborhood}`, `artists: [{name, role}]`, `ticket_url` and `info_url`.
   - `why` is the one- or two-sentence reason.
   - `weight` is optional (`standout`, `strong`, `closer` or `alternate`) and only shapes the cover.
   - `owner_pick` adds "★ Cem's pick".
 - **Inks:** if `guide.inks` is missing, the guide uses the combo of the ISO week of `dates.start`. `?combo=N` previews a combo.
-- **The issue lists guides in `issue.guides = [{id, title, dates, href}]`.** It shows a small "Guides" list under Previous transmissions only when that array has entries.
+- **The issue lists guides in `issue.guides = [{id, title, dates, href}]`.** It shows a "Guides" section between Albums of the week and Previous transmissions only when that array has entries.
 
 **When it renders:**
 - **Cover:** the issue's riso shader, seeded from `hash(guide.id)`. Each pick places a dot cluster: x is its date across the guide's range, y its hour, as in the issue.
   - The kicker reads "This week's issue / Guide" and links back to the issue.
-  - Then come the title (`--t-display` at 600; 700 stays reserved for the issue number), the date range at `--t-2`, a mono count ("6 picks · 3 parts"), the dek and the "Cemoverse" byline.
+  - Then come the title (`--t-display` at 600; 700 stays reserved for the issue number), the date range at `--t-2`, a mono count ("6 picks in 3 sections"), the dek and the "Cemoverse" byline.
 - **Intro:** prose, capped at `--measure`.
 - **Sections:** the issue's section heading (two-square mark), the note as `.sec-sub`, then rows. Picks inside a section sort by date, then time. A section with no resolvable picks is dropped.
 - **Row:** the issue's row component.
   - The time column stacks day, date and time.
   - Then come the artists, venue · neighborhood and the why (first sentence in ink, the rest in ink 2).
   - The actions are "+ Calendar" and "Tickets & info". There is no Listen button and no price line.
-- **Colophon:** the inks, "Back to this week's issue", and the Instagram link. The masthead carries Instagram and the theme toggle, as in the issue.
+- **Colophon:** the About line, the inks ("Printed in two riso inks: X and Y."), "Back to this week's issue", and the Instagram link. The masthead carries Instagram and the theme toggle, as in the issue.
 - Phone looseness, halftone breaks, reduced motion, no-WebGL fallback and tilt all behave as in the issue.
 
-**Sample data:** `sample: true` shows one small "Sample" tag in the kicker. Any other caveat lives in the data (`_sample_note`), never in visible copy.
+**Sample data:** `sample: true` shows one small "Sample" tag in the kicker. No other caveat appears on the page.
 
 **Copy rules:**
-- Curatorial, not a directory: six to twelve picks, each with a reason.
+- A short list, not a directory: six to twelve picks, each with a reason.
 - Name the moment in the title. Section titles are short and plain ("The marathon nights", "Off the festival", "Late").
 - No prices, no age limits, and no "best of" or ranking language.
 - The public voice is "Cemoverse". Owner picks are "★ Cem's pick".

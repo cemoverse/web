@@ -1,9 +1,8 @@
 {
   "id": "2027-01-showcase-rush",
   "sample": true,
-  "_sample_note": "Illustrative placeholder picks for the prototype only. Real January data replaces this block; nothing here is a confirmed booking.",
   "title": "January: the showcase rush",
-  "dek": "Ten days when every room runs double. A short list for getting through it.",
+  "dek": "Eleven days when every room runs double. A short list for getting through it.",
   "dates": { "start": "2027-01-08", "end": "2027-01-18" },
   "intro": "Every January the showcases stack up: marathon wristbands, label nights, sets in rooms that usually host something else. You can’t see it all, and you shouldn’t try. These are the nights worth planning around, a few away from the crowd, and some for after the official sets end.",
   "issue_href": "grain-v3.html",
@@ -11,13 +10,13 @@
     { "id": "sample-20270112-barbes", "date": "2027-01-12", "time": "20:00", "doors": null, "time_tbd": false,
       "venue": { "name": "Barbès", "neighborhood": "Park Slope" },
       "artists": [ { "name": "Artist to be announced", "role": "headliner" } ],
-      "ticket_url": null, "listing_url": "https://www.barbesbrooklyn.com/",
+      "ticket_url": null, "info_url": "https://www.barbesbrooklyn.com/",
       "why": "A weekly residency that carries on as if nothing else were happening. Twenty minutes from the crowds and a different city entirely." },
     { "id": "sample-20270114-roulette", "date": "2027-01-14", "time": "20:00", "doors": "19:30", "time_tbd": false,
       "venue": { "name": "Roulette", "neighborhood": "Downtown Brooklyn" },
       "artists": [ { "name": "Artist to be announced", "role": "headliner" } ],
-      "ticket_url": null, "listing_url": "https://roulette.org/",
-      "why": "Seated, quiet and about an hour long. The reset you’ll want by Thursday." }
+      "ticket_url": null, "info_url": "https://roulette.org/",
+      "why": "Seated, quiet, and about an hour long. The reset you’ll want by Thursday." }
   ],
   "sections": [
     { "title": "The marathon nights", "note": "One wristband, many rooms. Pick a home base and wander out from it.",
@@ -25,12 +24,12 @@
         { "id": "sample-20270109-lpr", "date": "2027-01-09", "time": "18:00", "doors": null, "time_tbd": false,
           "venue": { "name": "Le Poisson Rouge", "neighborhood": "Greenwich Village" },
           "artists": [ { "name": "Lineup to come", "role": "headliner" } ],
-          "ticket_url": null, "listing_url": "https://lpr.com/", "weight": "standout",
+          "ticket_url": null, "info_url": "https://lpr.com/", "weight": "standout",
           "why": "Six rooms on one wristband. Start early, stay near the doors, and leave the last set to chance." },
         { "id": "sample-20270110-nublu", "date": "2027-01-10", "time": "19:00", "doors": null, "time_tbd": false,
           "venue": { "name": "Nublu", "neighborhood": "East Village" },
           "artists": [ { "name": "Lineup to come", "role": "headliner" } ],
-          "ticket_url": null, "listing_url": "https://nublu.net/", "weight": "strong", "owner_pick": true,
+          "ticket_url": null, "info_url": "https://nublu.net/", "weight": "strong", "owner_pick": true,
           "why": "Night two is looser than night one. The small room is where the surprises tend to land." }
       ] },
     { "title": "Off the festival", "note": "Same week, no lanyards.",
@@ -40,12 +39,12 @@
         { "id": "sample-20270115-public-records", "date": "2027-01-15", "time": "23:00", "doors": null, "time_tbd": false,
           "venue": { "name": "Public Records", "neighborhood": "Gowanus" },
           "artists": [ { "name": "Selector to be announced", "role": "headliner" } ],
-          "ticket_url": null, "listing_url": "https://publicrecords.nyc/", "weight": "strong",
+          "ticket_url": null, "info_url": "https://publicrecords.nyc/", "weight": "strong",
           "why": "The showcases wind down around midnight. This is where the players go after." },
         { "id": "sample-20270116-elsewhere", "date": "2027-01-16", "time": null, "doors": "23:00", "time_tbd": false,
           "venue": { "name": "Elsewhere", "neighborhood": "Bushwick" },
           "artists": [ { "name": "Lineup to come", "role": "headliner" } ],
-          "ticket_url": null, "listing_url": "https://www.elsewherebrooklyn.com/", "weight": "closer",
+          "ticket_url": null, "info_url": "https://www.elsewherebrooklyn.com/", "weight": "closer",
           "why": "One long closing set on the last Saturday. Pace yourself all week for this one." }
       ] }
   ]

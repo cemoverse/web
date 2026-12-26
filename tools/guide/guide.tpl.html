@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cemoverse · Guide</title>
-<meta name="description" content="A Cemoverse guide: a short, hand-picked list of NYC shows around one moment.">
+<meta name="description" content="A Cemoverse guide: a short list of NYC shows around one moment.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -230,8 +230,8 @@ window.CMV_GUIDE = /*@@DATA@@*/;
     var arts = e.artists || [];
     var head = arts.filter(function (a) { return a.role !== 'support'; }), sup = arts.filter(function (a) { return a.role === 'support'; });
     var names = arts.map(function (a) { return a.name; });
-    var reason = splitWhy(e.why || (e.board && e.board.note) || '');
-    var link = e.ticket_url || e.listing_url, start = e.time && !e.time_tbd ? e.time : (e.doors || '');
+    var reason = splitWhy(e.why || e.note || '');
+    var link = e.ticket_url || e.info_url, start = e.time && !e.time_tbd ? e.time : (e.doors || '');
     var title = names.join(', ') || e.venue.name;
     return '<li class="row" id="e-' + esc(e.id) + '">' +
       '<div class="r-time">' + timeCell(e) + '</div>' +
@@ -262,7 +262,7 @@ window.CMV_GUIDE = /*@@DATA@@*/;
     $('#g-kick').innerHTML = '<a href="' + esc(ISSUE) + '">This week’s issue</a><span aria-hidden="true">/</span><span>Guide</span>' + (G.sample ? '<span class="g-tag">Sample</span>' : '');
     $('#g-title').textContent = G.title;
     $('#g-dates').textContent = dateRange(START, END);
-    $('#g-count').textContent = ALL.length + (ALL.length === 1 ? ' pick' : ' picks') + ' · ' + SECTIONS.length + (SECTIONS.length === 1 ? ' part' : ' parts');
+    $('#g-count').textContent = ALL.length + (ALL.length === 1 ? ' pick' : ' picks') + ' in ' + SECTIONS.length + (SECTIONS.length === 1 ? ' section' : ' sections');
     $('#g-dek').innerHTML = md(G.dek || '');
     var intro = $('#g-intro'); intro.innerHTML = md(G.intro || ''); intro.hidden = !G.intro;
     var brk = '<div class="brk" aria-hidden="true">' + halftoneBreak(guideU.seed) + '</div>';
@@ -274,7 +274,8 @@ window.CMV_GUIDE = /*@@DATA@@*/;
     }).join('') + brk;
     var k = DIR.pick(guideU.mix);
     $('#colophon-body').innerHTML = '<div class="col-block"><h3>Made in New York</h3>' +
-      '<p>Picked by hand, printed in two riso inks: ' + esc(k[0].name) + ' and ' + esc(k[1].name) + '.</p>' +
+      '<p>Cemoverse is Cem’s weekly short list of NYC shows.</p>' +
+      '<p>Printed in two riso inks: ' + esc(k[0].name) + ' and ' + esc(k[1].name) + '.</p>' +
       '<p class="g-back"><a href="' + esc(ISSUE) + '">Back to this week’s issue</a></p>' +
       '<p><a class="ig" href="' + esc(SITE.instagram) + '" rel="noopener" target="_blank">Follow on Instagram</a></p></div>';
   }
