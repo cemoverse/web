@@ -963,7 +963,7 @@ window.CMV_DATA = /*@@DATA@@*/;
       '<div class="r-time">' + (inPicks ? '<a class="r-day" href="#e-' + esc(e.id) + '">' + dow(e.date) + ' ' + mdShort(e.date) + '</a>' : '') + timeCell(e) + '</div>' +
       '<div class="r-main">' +
       (e.series ? '<p class="r-series">' + esc(e.series) + '</p>' : '') +
-      '<div class="r-artists">' + head.map(function (a) { return artistLink(a, 'head'); }).join(' ') + supHtml + '</div>' +
+      '<div class="r-artists">' + head.map(function (a) { return artistLink(a, 'head'); }).join(', ') + supHtml + '</div>' +
       '<p class="r-where"><span class="r-venue">' + esc(e.venue.name) + '</span>' + (e.venue.neighborhood ? ' · ' + esc(e.venue.neighborhood) : '') + '</p>' +
       movedLine(e) + meetMarker(e) +
       '</div>' +
@@ -1209,6 +1209,8 @@ window.CMV_DATA = /*@@DATA@@*/;
   // on a fresh visit during the week, open on tonight (or the next night with shows)
   function openOnTonight() {
     if (location.hash || !IN_WEEK || !NEXT || (window.scrollY || 0) > 10) return;
+    // the week's first night is right under the cover: nothing to skip, so stay on the cover
+    if (NEXT === dayList.filter(function (d) { return eventsByDay[d]; })[0]) return;
     var el = doc.getElementById('d-' + NEXT);
     if (el && el.scrollIntoView) { measureJump(); el.scrollIntoView({ behavior: mqReduce.matches ? 'auto' : 'smooth', block: 'start' }); }
   }
