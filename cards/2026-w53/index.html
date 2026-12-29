@@ -87,13 +87,26 @@ h1,h2,p,ol{margin:0;padding:0}
 .tight .rows li{padding:14px 0 16px}
 .tight .who{font-size:40px;-webkit-line-clamp:1}
 .tight .at{margin-top:4px;font-size:26px}
+/* the whole week on one picture */
+.wk .ink{min-height:0}
+.wk .label{font-size:72px;margin-top:14px}
+.wk .week{margin-top:32px}
+.all{flex:none;margin-top:30px;border-top:2px solid var(--c-ink);font-size:var(--fs,40px)}
+.all section{display:grid;grid-template-columns:4.1em 1fr;border-bottom:2px solid var(--c-rule);padding:.3em 0 .34em}
+.all h3{margin:0;font:400 .62em/1.9 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--c-ink-a-text);white-space:nowrap}
+.all ul{list-style:none;margin:0;padding:0;min-width:0}
+.all li{display:flex;align-items:baseline;gap:.6em;line-height:1.32}
+.all .who{flex:0 1 auto;min-width:0;font:700 1em/1.32 var(--f-text);letter-spacing:-.02em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.all .at{flex:1 0 auto;margin:0;text-align:right;font:400 .62em/1 var(--f-mono);color:var(--c-ink-2)}
+.wk .more{margin:18px 0 22px}
+.all section:last-child{border-bottom:0}
 </style>
 </head>
 <body>
 <main class="deck" id="deck"></main>
 <a class="back" href="../../">Cemoverse</a>
 <script>
-window.CMV_CARDS = {"cards":[{"kind":"cover"},{"date":"2026-12-28","kind":"day","shows":[{"at":0.562,"lead":"A.B.E.L.A","pick":false,"time":"9 pm","venue":"Barbès"}]},{"date":"2026-12-29","kind":"day","note":"Balkan brass in Park Slope or a nine-piece at Smalls. Same start, two boroughs.","shows":[{"at":0.562,"lead":"Slavic Soul Party!","pick":false,"time":"9 pm","venue":"Barbès"},{"at":0.562,"lead":"Lucas Pino","pick":false,"time":"9 pm","venue":"Smalls Jazz Club"}]},{"date":"2026-12-30","kind":"day","note":"Forró at Bar LunÀtico, then Juliana Huxtable's SHOCK VALUE at H0L0 until morning.","shows":[{"at":0.562,"lead":"Earbones","pick":false,"time":"9 pm","venue":"Bar LunÀtico"},{"at":0.625,"lead":"SHOCK VALUE, Nick León","pick":false,"time":"10 pm","venue":"H0L0"}]},{"date":"2026-12-31","kind":"day","more":2,"note":"Cumbia at Barbès, Gnawa at Bar LunÀtico, punk at TV Eye, Chris Potter at the Vanguard, or a club weekend that starts tonight.","shows":[{"at":0.5,"lead":"Los Cumpleaños","pick":false,"time":"8 pm","venue":"Barbès"},{"at":0.5,"lead":"WOLFMANHATTAN PROJECT","pick":false,"time":"8 pm","venue":"TV Eye"},{"at":0.531,"lead":"Saha Gnawa","pick":false,"time":"8:30 pm","venue":"Bar LunÀtico"},{"at":0.625,"lead":"New Years Nonstop","pick":false,"time":"10 pm","venue":"Nowadays"},{"at":0.625,"extra":4,"lead":"Roman Flügel, Shonky","pick":false,"time":"10 pm","venue":"Signal"}]},{"date":"2027-01-02","kind":"day","shows":[{"at":0.5,"lead":"Kush Abadey","pick":false,"time":"8 pm","venue":"Close Up"}]},{"date":"2027-01-03","kind":"day","note":"Kush Abadey's quintet in a small room or Birdland's Latin big band.","shows":[{"at":0.469,"lead":"Kush Abadey","pick":false,"time":"7:30 pm","venue":"Close Up"},{"at":0.531,"lead":"The Birdland Latin Jazz Orchestra","pick":false,"time":"8:30 pm","venue":"Birdland"}]},{"kind":"close"}],"field":[[0.5,0.5,0],[0.5,0.531,0],[0.5,0.5,0],[0.0,0.562,0],[0.5,0.625,0],[0.5,0.625,0],[0.333,0.562,0],[0.167,0.562,0],[0.333,0.625,0],[0.833,0.5,0],[1.0,0.469,0],[0.5,0.625,0],[0.167,0.562,0],[1.0,0.531,0],[0.5,0.562,0]],"inks":[{"hex":"#00838A","name":"Teal","tl":"#006F75"},{"hex":"#FF6C2F","name":"Orange","tl":"#B83600"}],"week":{"id":"2026-w53","label":"December 28, 2026–January 3, 2027","lede":"A short week that leans into New Year's Eve: Saha Gnawa at Bar LunÀtico, Los Cumpleaños at Barbès, Kid Congo Powers and Mick Collins at TV Eye, and Nowadays running nonstop into Sunday.","no":53}};
+window.CMV_CARDS = {"cards":[{"kind":"cover"},{"date":"2026-12-28","kind":"day","shows":[{"at":0.562,"lead":"A.B.E.L.A","pick":false,"time":"9 pm","venue":"Barbès"}]},{"date":"2026-12-29","kind":"day","note":"Balkan brass in Park Slope or a nine-piece at Smalls. Same start, two boroughs.","shows":[{"at":0.562,"lead":"Slavic Soul Party!","pick":false,"time":"9 pm","venue":"Barbès"},{"at":0.562,"lead":"Lucas Pino","pick":false,"time":"9 pm","venue":"Smalls Jazz Club"}]},{"date":"2026-12-30","kind":"day","note":"Forró at Bar LunÀtico, then Juliana Huxtable's SHOCK VALUE at H0L0 until morning.","shows":[{"at":0.562,"lead":"Earbones","pick":false,"time":"9 pm","venue":"Bar LunÀtico"},{"at":0.625,"lead":"SHOCK VALUE, Nick León","pick":false,"time":"10 pm","venue":"H0L0"}]},{"date":"2026-12-31","kind":"day","more":2,"note":"Cumbia at Barbès, Gnawa at Bar LunÀtico, punk at TV Eye, Chris Potter at the Vanguard, or a club weekend that starts tonight.","shows":[{"at":0.5,"lead":"Los Cumpleaños","pick":false,"time":"8 pm","venue":"Barbès"},{"at":0.5,"lead":"WOLFMANHATTAN PROJECT","pick":false,"time":"8 pm","venue":"TV Eye"},{"at":0.531,"lead":"Saha Gnawa","pick":false,"time":"8:30 pm","venue":"Bar LunÀtico"},{"at":0.625,"lead":"New Years Nonstop","pick":false,"time":"10 pm","venue":"Nowadays"},{"at":0.625,"extra":4,"lead":"Roman Flügel, Shonky","pick":false,"time":"10 pm","venue":"Signal"}]},{"date":"2027-01-02","kind":"day","shows":[{"at":0.5,"lead":"Kush Abadey","pick":false,"time":"8 pm","venue":"Close Up"}]},{"date":"2027-01-03","kind":"day","note":"Kush Abadey's quintet in a small room or Birdland's Latin big band.","shows":[{"at":0.469,"lead":"Kush Abadey","pick":false,"time":"7:30 pm","venue":"Close Up"},{"at":0.531,"lead":"The Birdland Latin Jazz Orchestra","pick":false,"time":"8:30 pm","venue":"Birdland"}]},{"kind":"close"}],"field":[[0.5,0.5,0],[0.5,0.531,0],[0.5,0.5,0],[0.0,0.562,0],[0.5,0.625,0],[0.5,0.625,0],[0.333,0.562,0],[0.167,0.562,0],[0.333,0.625,0],[0.833,0.5,0],[1.0,0.469,0],[0.5,0.625,0],[0.167,0.562,0],[1.0,0.531,0],[0.5,0.562,0]],"inks":[{"hex":"#00838A","name":"Teal","tl":"#006F75"},{"hex":"#FF6C2F","name":"Orange","tl":"#B83600"}],"one":{"days":[{"date":"2026-12-28","shows":[{"lead":"A.B.E.L.A","pick":false,"venue":"Barbès"}]},{"date":"2026-12-29","shows":[{"lead":"Slavic Soul Party!","pick":false,"venue":"Barbès"},{"lead":"Lucas Pino","pick":false,"venue":"Smalls Jazz Club"}]},{"date":"2026-12-30","shows":[{"lead":"Earbones","pick":false,"venue":"Bar LunÀtico"},{"lead":"SHOCK VALUE, Nick León","pick":false,"venue":"H0L0"}]},{"date":"2026-12-31","shows":[{"lead":"Los Cumpleaños","pick":false,"venue":"Barbès"},{"lead":"WOLFMANHATTAN PROJECT","pick":false,"venue":"TV Eye"},{"lead":"Saha Gnawa","pick":false,"venue":"Bar LunÀtico"},{"lead":"Chris Potter","pick":false,"venue":"Village Vanguard"},{"lead":"New Years Nonstop","pick":false,"venue":"Nowadays"},{"extra":4,"lead":"Roman Flügel, Shonky","pick":false,"venue":"Signal"},{"lead":"Vegyn","pick":false,"venue":"Baby’s All Right"}]},{"date":"2027-01-02","shows":[{"lead":"Kush Abadey","pick":false,"venue":"Close Up"}]},{"date":"2027-01-03","shows":[{"lead":"Kush Abadey","pick":false,"venue":"Close Up"},{"lead":"The Birdland Latin Jazz Orchestra","pick":false,"venue":"Birdland"}]}],"more":0,"picks":false},"week":{"id":"2026-w53","label":"December 28, 2026–January 3, 2027","lede":"A short week that leans into New Year's Eve: Saha Gnawa at Bar LunÀtico, Los Cumpleaños at Barbès, Kid Congo Powers and Mick Collins at TV Eye, and Nowadays running nonstop into Sunday.","no":53}};
 </script>
 <script>
 (function () {
@@ -136,9 +149,22 @@ window.CMV_CARDS = {"cards":[{"kind":"cover"},{"date":"2026-12-28","kind":"day",
       }).join('') + '</ol>' +
       (c.more ? '<p class="more">+' + c.more + ' more on the site</p>' : '') + ink('day', i) + foot();
   }
+  function week() {
+    var O = D.one;
+    return '<div class="top"><b>Cemoverse</b><span>' + (O.picks ? '★ Cem’s picks' : 'This week') + '</span></div>' + ink('week', 0) +
+      '<p class="week">Week ' + W.no + '</p><h1 class="label">' + esc(W.label) + '</h1><div class="all">' + O.days.map(function (g) {
+        var d = d8(g.date);
+        return '<section><h3>' + DAYS[d.getUTCDay()].slice(0, 3) + ' ' + d.getUTCDate() + '</h3><ul>' + g.shows.map(function (s) {
+          return '<li><span class="who">' + esc(s.lead) + (s.extra ? ' <span class="x">+' + s.extra + '</span>' : '') +
+            '</span><span class="at">' + esc(s.venue) + '</span></li>';
+        }).join('') + '</ul></section>';
+      }).join('') + '</div>' + (O.more > 0 ? '<p class="more">+' + O.more + ' more on the site</p>' : '') + foot();
+  }
+  var WEEK = q('card') === 'week';
   var only = parseInt(q('card'), 10), deck = document.getElementById('deck');
   if (only >= 1 && only <= n) document.body.className = 'one';
-  deck.innerHTML = D.cards.map(function (c, i) {
+  if (WEEK) document.body.className = 'one';
+  deck.innerHTML = WEEK ? '<section class="card wk" data-i="0">' + week() + '</section>' : D.cards.map(function (c, i) {
     return only >= 1 && only <= n && i !== only - 1 ? '' : '<section class="card" data-i="' + i + '">' + card(c, i) + '</section>';
   }).join('');
 
@@ -163,7 +189,7 @@ window.CMV_CARDS = {"cards":[{"kind":"cover"},{"date":"2026-12-28","kind":"day",
     }
     function dens(x, y, late) {
       var wash = 0.07 + 0.09 * Math.sin((x * 3 + seed * 9) * 1.7) * Math.cos((y * 2 + seed * 5) * 1.3);
-      return Math.min(0.6, Math.max(0, wash + spot(x, y, late) - 0.55 * Math.min(0.8, spot(x, y, !late))));
+      return Math.min(0.6, Math.max(0, wash + spot(x, y, late) - (asp > 3 ? 1.3 : 0.55) * Math.min(0.8, spot(x, y, !late))));
     }
     [[A.hex, 0.2618, 0], [B.hex, 1.309, 1]].forEach(function (L) {
       var c = Math.cos(L[1]), s = Math.sin(L[1]), cs = L[2] ? cell * 1.06 : cell, R = Math.ceil(Math.hypot(w, h) / cs) + 2;
@@ -176,7 +202,13 @@ window.CMV_CARDS = {"cards":[{"kind":"cover"},{"date":"2026-12-28","kind":"day",
       }
     });
   }
+  // the single picture: the list as large as it goes while the drawing keeps a band of at least 150px
+  function fit() {
+    var el = document.querySelector('.wk'); if (!el) return;
+    for (var fs = 46; fs >= 22; fs--) { el.style.setProperty('--fs', fs + 'px'); if (el.querySelector('.ink').clientHeight >= 150) break; }
+  }
   function draw() {
+    fit();
     Array.prototype.forEach.call(document.querySelectorAll('.card'), function (el) {
       var body = el.querySelector('.rows');
       if (body && !el.classList.contains('tight') && el.querySelector('.ink').clientHeight < 90) el.classList.add('tight');
