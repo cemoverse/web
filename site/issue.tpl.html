@@ -220,6 +220,10 @@ details.more summary{display:inline-block;cursor:pointer;padding-block:calc((var
 /* moved up: one quiet line, never a badge */
 .cr-moved{margin:var(--s-2) 0 0;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
 /* guides: a short list between the albums and Previous transmissions */
+.insta-row{display:flex;gap:var(--s-4);margin-top:var(--s-5);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s-3);-webkit-overflow-scrolling:touch}
+.insta-row > *{flex:0 0 min(20.5rem,86vw);scroll-snap-align:start;min-width:0}
+.insta-row .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:100%!important;border:2px solid var(--c-ink)!important;border-radius:0!important;box-shadow:none!important}
+.insta-row a.insta-link{display:flex;align-items:center;min-height:var(--tap)}
 .guides ul{list-style:none;margin:var(--s-5) 0 0;padding:0;max-width:var(--measure);border-top:1px solid var(--c-ink)}
 .guides li{border-bottom:1px solid var(--c-rule)}
 .guides a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--s-3);min-height:var(--tap);padding:var(--s-2) 0;text-decoration:none}
@@ -393,6 +397,12 @@ dialog.sheet[open]{animation:sheet-up var(--m-sheet) ease-out}
       <p class="sec-sub"><a href="@@ROOT@@archive/">All issues</a></p>
     </section>
 <!--@@}archive@@-->
+
+    <section class="sec insta" id="insta" aria-labelledby="insta-h" data-src="@@ROOT@@instagram.json" hidden>
+      <h2 id="insta-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> On Instagram</h2>
+      <div class="insta-row" id="insta-row"></div>
+      <p class="sec-sub"><a id="insta-all" rel="noopener">More on Instagram</a></p>
+    </section>
 
     <footer class="colophon" id="colophon" aria-labelledby="colophon-h">
       <h2 id="colophon-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> Colophon</h2>
@@ -1063,6 +1073,21 @@ window.CMV_DATA = /*@@DATA@@*/;
   }
   /* the one social link; set the handle here */
   var SITE = { instagram: 'https://www.instagram.com/cemoverse.xyz/' };
+  /* Latest posts: instagram.json at the site root lists up to four post links. No links, a bad file or no network:
+     the section stays hidden and Instagram's script is never loaded. */
+  (function () {
+    var sec = document.getElementById('insta'); if (!sec || !window.fetch) return;
+    fetch(sec.getAttribute('data-src'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var posts = ((d && d.posts) || []).filter(function (u) { return typeof u === 'string' && /^https:\/\/www\.instagram\.com\/(p|reel)\/[\w-]+\/?$/.test(u); }).slice(0, 4);
+      if (!posts.length) return;
+      document.getElementById('insta-row').innerHTML = posts.map(function (u) {
+        return '<blockquote class="instagram-media" data-instgrm-permalink="' + u + '" data-instgrm-version="14"><a class="insta-link" href="' + u + '" rel="noopener">See this post on Instagram</a></blockquote>';
+      }).join('');
+      document.getElementById('insta-all').href = SITE.instagram;
+      sec.hidden = false;
+      var js = document.createElement('script'); js.async = true; js.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(js);
+    }).catch(function () {});
+  })();
   (function () { var a = document.getElementById('ig-mast'); if (a) { if (SITE.instagram) a.href = SITE.instagram; else a.setAttribute('aria-disabled', 'true'); } })();
   function renderColophon() {
     var k = DIR.pick(weekU.mix);

@@ -372,6 +372,8 @@ class Links(SiteCase):
 
     def test_relative_links_resolve_to_files(self):
         self.add_earlier_week()
+        with open(os.path.join(self.root, "instagram.json"), "w") as f:  # the owner's own file at the site root
+            f.write('{"posts": []}')
         run(self.root)
         seen = 0
         for path, page in self.pages().items():
@@ -384,6 +386,14 @@ class Links(SiteCase):
                 self.assertTrue(os.path.isfile(target), "%s: %s has no file" % (path, link))
                 seen += 1
         self.assertGreater(seen, 20)
+
+    def test_instagram_section_ships_hidden_and_loads_nothing_by_itself(self):
+        run(self.root)
+        page = [t for p, t in self.pages().items() if p.startswith("w/")][0]
+        self.assertRegex(page, r'<section class="sec insta" id="insta"[^>]*data-src="\.\./\.\./instagram\.json" hidden>')
+        self.assertNotIn('<script async src="https://www.instagram.com', page)
+        with open(os.path.join(os.path.dirname(HERE), "..", "instagram.json")) as f:
+            self.assertEqual(sorted(json.load(f)), ["posts"])
 
     def test_no_root_absolute_paths_in_script(self):
         run(self.root)
