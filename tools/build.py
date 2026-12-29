@@ -105,6 +105,10 @@ def page_data(doc, older, root, issues):
                          "appearances": [take(p, ("date", "venue", "title")) for p in a.get("appearances") or []]}
         if (a.get("moved_up") or {}).get("venue"):
             artists[slug]["moved_up"] = take(a["moved_up"], ("venue", "year"))
+    for e in doc.get("events") or []:  # the export sets moved_up on the show's own artist entry
+        for a in e.get("artists") or []:
+            if (a.get("moved_up") or {}).get("venue") and a.get("slug") in artists:
+                artists[a["slug"]].setdefault("moved_up", take(a["moved_up"], ("venue", "year")))
     data = {"published": True, "week": week, "events": events, "artists": artists, "archive": [], "albums": []}
     for al in doc.get("albums") or []:
         data["albums"].append(take(al, ("id", "artist", "title", "label", "year_original", "reissue", "blurb", "artwork",

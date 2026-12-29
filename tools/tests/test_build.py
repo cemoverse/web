@@ -161,6 +161,20 @@ class Rules(SiteCase):
         self.assertEqual(code, 0, out)
         self.assertIn("Spider Model with DJ Agent", self.pages()["index.html"])
 
+    def test_moved_up_on_a_show_artist_reaches_the_page(self):
+        path = os.path.join(self.root, "data", "weeks", "2026-w53.json")
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        ev = next(e for e in doc["events"] if e.get("artists") and e["artists"][0].get("slug") in doc["artists"])
+        ev["artists"][0]["moved_up"] = {"venue": "Close Up", "year": 2026, "tier": 2}
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(doc, f)
+        code, out = run(self.root)
+        self.assertEqual(code, 0, out)
+        page = self.pages()["index.html"]
+        self.assertIn('"moved_up":{"venue":"Close Up","year":2026}', page.replace(": ", ":").replace(", ", ","))
+        self.assertNotIn('"tier"', page)
+
     def test_only_listed_fields_reach_the_page(self):
         """The only prose about shows is the lede, the day notes and each event's note; no price or age field."""
         path = os.path.join(self.root, "data", "weeks", "2026-w53.json")
