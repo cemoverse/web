@@ -298,6 +298,17 @@ class Cards(SiteCase):
         self.assertEqual([s["lead"] for s in shows if s["pick"]], ["Saha Gnawa"])
         self.assertEqual(len(shows), 5)  # the cancelled show has no line, and its day no card
         self.assertEqual([c["date"] for c in data["cards"] if c["kind"] == "day"], ["2026-12-29", "2026-12-31", "2027-01-03"])
+        self.assertEqual(data["one"]["picks"], True)  # the one picture of the week: the picks when there are any
+        self.assertEqual([(g["date"], [x["lead"] for x in g["shows"]]) for g in data["one"]["days"]], [("2026-12-31", ["Saha Gnawa"])])
+        self.assertEqual(data["one"]["more"], 4)
+
+    def test_one_picture_holds_every_show_by_day_when_nothing_is_picked(self):
+        self.week(lambda doc: None)
+        run(self.root)
+        one = cards_data(read(self.root, CARDS))["one"]
+        self.assertEqual((one["picks"], one["more"]), (False, 0))
+        self.assertEqual([g["date"] for g in one["days"]], sorted(g["date"] for g in one["days"]))
+        self.assertEqual(set(k for g in one["days"] for x in g["shows"] for k in x) - {"extra"}, {"lead", "venue", "pick"})
 
     def busy(self, days):
         """A week whose first day has eight shows, on `days` days in all."""
@@ -346,7 +357,7 @@ class Cards(SiteCase):
         for e in doc["events"]:
             self.assertNotIn(e["note"], page)  # cards carry the lede and the day notes; show notes stay on the site
             self.assertNotIn(e.get("ticket_url") or "no-link", page)
-        self.assertEqual(set(cards_data(page)), {"week", "cards", "field", "inks"})
+        self.assertEqual(set(cards_data(page)), {"week", "cards", "one", "field", "inks"})
 
 
 class Links(SiteCase):
