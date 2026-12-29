@@ -221,8 +221,9 @@ details.more summary{display:inline-block;cursor:pointer;padding-block:calc((var
 .cr-moved{margin:var(--s-2) 0 0;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
 /* guides: a short list between the albums and Previous transmissions */
 .insta-row{display:flex;gap:var(--s-4);margin-top:var(--s-5);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s-3);-webkit-overflow-scrolling:touch}
-.insta-row > *{flex:0 0 min(20.5rem,86vw);scroll-snap-align:start;min-width:0}
-.insta-row .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:100%!important;border:2px solid var(--c-ink)!important;border-radius:0!important;box-shadow:none!important}
+.insta-item{position:relative;flex:0 0 min(20.5rem,86vw);scroll-snap-align:start;min-width:0}
+.insta-item blockquote{margin:0}
+.insta-item .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:100%!important;border-radius:0!important;box-shadow:none!important}
 .insta-row a.insta-link{display:flex;align-items:center;min-height:var(--tap)}
 .guides ul{list-style:none;margin:var(--s-5) 0 0;padding:0;max-width:var(--measure);border-top:1px solid var(--c-ink)}
 .guides li{border-bottom:1px solid var(--c-rule)}
@@ -1081,7 +1082,7 @@ window.CMV_DATA = /*@@DATA@@*/;
       var posts = ((d && d.posts) || []).filter(function (u) { return typeof u === 'string' && /^https:\/\/www\.instagram\.com\/(p|reel)\/[\w-]+\/?$/.test(u); }).slice(0, 4);
       if (!posts.length) return;
       document.getElementById('insta-row').innerHTML = posts.map(function (u) {
-        return '<blockquote class="instagram-media" data-instgrm-permalink="' + u + '" data-instgrm-version="14"><a class="insta-link" href="' + u + '" rel="noopener">See this post on Instagram</a></blockquote>';
+        return '<div class="insta-item"><blockquote class="instagram-media" data-instgrm-permalink="' + u + '" data-instgrm-version="14"><a class="insta-link" href="' + u + '" rel="noopener">See this post on Instagram</a></blockquote></div>';
       }).join('');
       document.getElementById('insta-all').href = SITE.instagram;
       sec.hidden = false;
