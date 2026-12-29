@@ -1,0 +1,20 @@
+{
+ "appearances": [
+  {
+   "date": "2026-12-22",
+   "event_id": "20261222-jazz-gallery-jamile",
+   "title": "Jamile Quartet feat. Steve Wilson",
+   "venue": "The Jazz Gallery"
+  },
+  {
+   "date": "2026-12-29",
+   "event_id": "20261229-smalls-jazz-club-lucas-pino",
+   "title": "Lucas Pino Nonet",
+   "venue": "Smalls Jazz Club"
+  }
+ ],
+ "name": "Jimmy Macbride",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "jimmy-macbride"
+}

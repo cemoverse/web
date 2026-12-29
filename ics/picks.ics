@@ -1,0 +1,215 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cemoverse//Weekly picks//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cemoverse picks
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:20261228-barbes-b-e-l@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261228T210000
+DTEND;TZID=America/New_York:20261228T230000
+SUMMARY:Tropical Vortex presents: A.B.E.L.A.
+LOCATION:Barbès
+DESCRIPTION:A collective of Latinx percussionists who treat technology as a
+ nother ancestor\, not a replacement for rhythm.\nhttps://viewcy.com/event/
+ tropical_vortex_prese_250
+STATUS:CONFIRMED
+URL:https://viewcy.com/event/tropical_vortex_prese_250
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229-barbes-slavic-soul-party@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261229T210000
+DTEND;TZID=America/New_York:20261229T230000
+SUMMARY:Slavic Soul Party!
+LOCATION:Barbès\, 376 9th St\, Brooklyn
+DESCRIPTION:Brooklyn brass band\, Balkan brass run through funk and jazz.\n
+ https://viewcy.com/event/slavic_soul_party_287
+STATUS:CONFIRMED
+URL:https://viewcy.com/event/slavic_soul_party_287
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229-smalls-jazz-club-lucas-pino@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261229T210000
+DTEND;TZID=America/New_York:20261229T230000
+SUMMARY:Lucas Pino Nonet
+LOCATION:Smalls Jazz Club
+DESCRIPTION:Nine on the bandstand: Alex LoRe\, Nick Finzer\, Alex Wintz\, G
+ lenn Zaleski and Jimmy Macbride among them.\nhttps://smallslive.com/events
+ /34635-lucas-pino-nonet
+STATUS:CONFIRMED
+URL:https://smallslive.com/events/34635-lucas-pino-nonet
+END:VEVENT
+BEGIN:VEVENT
+UID:20261230-bar-lunatico-earbones@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261230T210000
+DTEND;TZID=America/New_York:20261230T230000
+SUMMARY:Earbones
+LOCATION:Bar LunÀtico
+DESCRIPTION:Forró with Mauro Refosco\, Felipe Hostins and Davi Vieira. A d
+ ance session\, not a seated set.\nhttps://barlunatico.com/music
+STATUS:CONFIRMED
+URL:https://barlunatico.com/music
+END:VEVENT
+BEGIN:VEVENT
+UID:20261230-h0l0-shock-value@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261230T220000
+DTEND;TZID=America/New_York:20261231T060000
+SUMMARY:Juliana Huxtable presents: SHOCK VALUE (feat. Nick León)
+LOCATION:H0L0\, 1090 Wyckoff Ave\, Ridgewood\, NY 11385
+DESCRIPTION:Juliana Huxtable's high-concept club night\, with Nick León on
+  the bill.\nhttps://ra.co/events/2592867
+STATUS:CONFIRMED
+URL:https://ra.co/events/2592867
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-barbes-los-cumpleanos@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261231T200000
+DTEND;TZID=America/New_York:20261231T220000
+SUMMARY:New Year's Eve with Los Cumpleaños
+LOCATION:Barbès
+DESCRIPTION:Cumbia with no seating: a standing-room party\, not a dinner-an
+ d-a-show New Year's. Dancing shoes.\nhttps://viewcy.com/event/new_years_ev
+ e_with_l
+STATUS:CONFIRMED
+URL:https://viewcy.com/event/new_years_eve_with_l
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-tv-eye-wolfmanhattan-project@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261231T200000
+DTEND;TZID=America/New_York:20261231T220000
+SUMMARY:NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!
+LOCATION:TV Eye
+DESCRIPTION:Wolfmanhattan Project's first full show in years\, with Kid Con
+ go Powers\, Mick Collins and Bob Bert on the bill and three rooms of punk\
+ , noise and DJs.\nhttps://www.tveyenyc.com/
+STATUS:CONFIRMED
+URL:https://www.tveyenyc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-bar-lunatico-saha-gnawa@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261231T203000
+DTEND;TZID=America/New_York:20261231T223000
+SUMMARY:New Year's Eve with Saha Gnawa — early show
+LOCATION:Bar LunÀtico
+DESCRIPTION:Maâlem Hassan Ben Jaafer with Daniel Freedman\, Jason Lindner 
+ and Guilherme Monteiro\, in a jazz room.\nhttps://events.ticketleap.com/ti
+ ckets/bar-lunatico/new-year-s-eve-lunatico-w-saha-gnawa-early-show
+STATUS:CONFIRMED
+URL:https://events.ticketleap.com/tickets/bar-lunatico/new-year-s-eve-lunat
+ ico-w-saha-gnawa-early-show
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-village-vanguard-chris-potter@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261231T210000
+DTEND;TZID=America/New_York:20261231T230000
+SUMMARY:NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM
+LOCATION:Village Vanguard
+DESCRIPTION:Craig Taborn\, Scott Colley and Marcus Gilmore: Potter's workin
+ g quartet\, two sets at the Vanguard.\nhttps://vv.squadup.com/artists/nye-
+ 2027-chris-potter-quartet
+STATUS:CONFIRMED
+URL:https://vv.squadup.com/artists/nye-2027-chris-potter-quartet
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-babys-all-right-silk-node-whop-nye@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261231T220000
+DTEND;TZID=America/New_York:20270101T000000
+SUMMARY:Silk Node × Whop NYE: Vegyn
+LOCATION:Baby’s All Right\, 146 Broadway\, Brooklyn\, NY
+DESCRIPTION:https://wl.eventim.us/event/silk-x-whop-nye/713217
+STATUS:CONFIRMED
+URL:https://wl.eventim.us/event/silk-x-whop-nye/713217
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-nowadays-nowadays@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261231T220000
+DTEND;TZID=America/New_York:20270104T000000
+SUMMARY:Nowadays: New Years Nonstop
+LOCATION:Nowadays\, 56-06 Cooper Ave\, Ridgewood
+DESCRIPTION:Ron Trent Friday afternoon\, Objekt and Ben UFO on Saturday\, E
+ ris Drew and Octo Octa closing Sunday. Nonstop means it.\nhttps://ra.co/ev
+ ents/2576544
+STATUS:CONFIRMED
+URL:https://ra.co/events/2576544
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-signal-signal-nye-weekender@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261231T220000
+DTEND;TZID=America/New_York:20270102T140000
+SUMMARY:Signal NYE Weekender: Roman Flügel\, Shonky\, Binh\, Or:la\, Stell
+ a Zekri\, Clarisa Kimskii
+LOCATION:Signal\, 175 Morgan Ave\, Brooklyn\, NY 11237
+DESCRIPTION:Two rooms\, Thursday night through Saturday: Primo and Janeret 
+ open\, Dust plays live at sunrise\, Laurel Halo and Or:la go overnight\, S
+ honky stretches out Saturday.\nhttps://ra.co/clubs/256148
+STATUS:CONFIRMED
+URL:https://ra.co/clubs/256148
+END:VEVENT
+BEGIN:VEVENT
+UID:20270102-close-up-kush-abadey@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20270102T200000
+DTEND;TZID=America/New_York:20270102T220000
+SUMMARY:Kush Abadey — Emilio Modeste — Mark Shim — Rashaan Carter
+LOCATION:Close Up
+DESCRIPTION:Kush Abadey and Rashaan Carter with Emilio Modeste and Mark Shi
+ m: a quartet in a small room.\nhttps://viewcy.com/event/kush_abadey_1
+STATUS:CONFIRMED
+URL:https://viewcy.com/event/kush_abadey_1
+END:VEVENT
+BEGIN:VEVENT
+UID:20270103-close-up-kush-abadey@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20270103T193000
+DTEND;TZID=America/New_York:20270103T213000
+SUMMARY:Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Ra
+ shaan Carter
+LOCATION:Close Up
+DESCRIPTION:Eden Ladin and Tim Watson join Kush Abadey\, Emilio Modeste and
+  Rashaan Carter for a quintet.\nhttps://viewcy.com/event/kush_abadey_2
+STATUS:CONFIRMED
+URL:https://viewcy.com/event/kush_abadey_2
+END:VEVENT
+BEGIN:VEVENT
+UID:20270103-birdland-birdland-latin-jazz-orchestra@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20270103T203000
+DTEND;TZID=America/New_York:20270103T223000
+SUMMARY:The Birdland Latin Jazz Orchestra
+LOCATION:Birdland
+DESCRIPTION:Birdland's own Latin big band\, with David DeJesus.\nhttps://bi
+ rdlandjazz.com/tm-event/the-birdland-latin-jazz-orchestra-20
+STATUS:CONFIRMED
+URL:https://birdlandjazz.com/tm-event/the-birdland-latin-jazz-orchestra-20
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,14 @@
+{
+ "appearances": [
+  {
+   "date": "2026-12-30",
+   "event_id": "20261230-bar-lunatico-earbones",
+   "title": "Earbones",
+   "venue": "Bar LunÀtico"
+  }
+ ],
+ "name": "Earbones",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "earbones"
+}

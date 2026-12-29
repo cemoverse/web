@@ -1,0 +1,15 @@
+{
+ "latest": "2026-w53",
+ "schema": "cemoverse-public/1",
+ "weeks": [
+  {
+   "ends": "2027-01-03",
+   "ics": "ics/2026-w53.ics",
+   "id": "2026-w53",
+   "label": "December 28, 2026–January 3, 2027",
+   "path": "data/weeks/2026-w53.json",
+   "starts": "2026-12-28",
+   "url": "/w/2026-w53/"
+  }
+ ]
+}

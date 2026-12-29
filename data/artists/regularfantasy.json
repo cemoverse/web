@@ -1,0 +1,20 @@
+{
+ "appearances": [
+  {
+   "date": "2026-05-09",
+   "event_id": "20260509-elsewhere-ross-from-friends",
+   "title": "Ross From Friends (DJ Set), Regularfantasy, Perna",
+   "venue": "Elsewhere (The Rooftop)"
+  },
+  {
+   "date": "2026-12-31",
+   "event_id": "20261231-signal-signal-nye-weekender",
+   "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+   "venue": "Signal"
+  }
+ ],
+ "name": "Regularfantasy",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "regularfantasy"
+}

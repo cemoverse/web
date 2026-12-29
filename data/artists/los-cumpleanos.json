@@ -1,0 +1,26 @@
+{
+ "appearances": [
+  {
+   "date": "2026-07-31",
+   "event_id": "20260731-barbes-los-cumpleanos",
+   "title": "Los Cumpleaños",
+   "venue": "Barbès"
+  },
+  {
+   "date": "2026-09-11",
+   "event_id": "20260911-barbes-los-cumpleanos",
+   "title": "Los Cumpleaños",
+   "venue": "Barbès"
+  },
+  {
+   "date": "2026-12-31",
+   "event_id": "20261231-barbes-los-cumpleanos",
+   "title": "New Year's Eve with Los Cumpleaños",
+   "venue": "Barbès"
+  }
+ ],
+ "name": "Los Cumpleaños",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "los-cumpleanos"
+}

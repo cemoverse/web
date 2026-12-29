@@ -1,0 +1,26 @@
+{
+ "appearances": [
+  {
+   "date": "2026-06-25",
+   "event_id": "20260625-abrons-arts-center-craig-taborn",
+   "title": "Vision Festival 30 — Night Three: Craig Taborn / Tomeka Reid + James Brandon Lewis / Alexis Marcelo",
+   "venue": "Abrons Arts Center"
+  },
+  {
+   "date": "2026-07-22",
+   "event_id": "20260722-stone-larry-ochs",
+   "title": "Ochs Residency (4 nights): Larry Ochs w/ rotating ensembles",
+   "venue": "The Stone"
+  },
+  {
+   "date": "2026-12-31",
+   "event_id": "20261231-village-vanguard-chris-potter",
+   "title": "NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM",
+   "venue": "Village Vanguard"
+  }
+ ],
+ "name": "Craig Taborn",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "craig-taborn"
+}

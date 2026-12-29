@@ -1,0 +1,26 @@
+{
+ "appearances": [
+  {
+   "date": "2026-04-11",
+   "event_id": "20260411-drom-saha-gnawa",
+   "title": "WMI Presents: Saha Gnawa x El Khat",
+   "venue": "DROM"
+  },
+  {
+   "date": "2026-08-01",
+   "event_id": "20260801-dance-floor-elida-almeida",
+   "title": "Lincoln Center Summer for the City — globalFEST",
+   "venue": "The Dance Floor (Lincoln Center)"
+  },
+  {
+   "date": "2026-12-31",
+   "event_id": "20261231-bar-lunatico-saha-gnawa",
+   "title": "New Year's Eve with Saha Gnawa — early show",
+   "venue": "Bar LunÀtico"
+  }
+ ],
+ "name": "Saha Gnawa",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "saha-gnawa"
+}

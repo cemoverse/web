@@ -1,0 +1,32 @@
+{
+ "appearances": [
+  {
+   "date": "2026-04-14",
+   "event_id": "20260414-roulette-maria-grand",
+   "title": "Maria Grand Quartet // Nite Bjuti",
+   "venue": "Roulette"
+  },
+  {
+   "date": "2026-09-09",
+   "event_id": "20260909-public-records-brandon-seabrook",
+   "title": "Brandon Seabrook: Utility Modern (w/ Bill Frisell, Marcus Gilmore, Rashaan Carter)",
+   "venue": "Public Records"
+  },
+  {
+   "date": "2027-01-02",
+   "event_id": "20270102-close-up-kush-abadey",
+   "title": "Kush Abadey — Emilio Modeste — Mark Shim — Rashaan Carter",
+   "venue": "Close Up"
+  },
+  {
+   "date": "2027-01-03",
+   "event_id": "20270103-close-up-kush-abadey",
+   "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+   "venue": "Close Up"
+  }
+ ],
+ "name": "Rashaan Carter",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "rashaan-carter"
+}
