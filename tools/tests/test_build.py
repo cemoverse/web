@@ -391,7 +391,7 @@ class Links(SiteCase):
         run(self.root)
         page = [t for p, t in self.pages().items() if p.startswith("w/")][0]
         self.assertRegex(page, r'<section class="sec insta" id="insta"[^>]*data-src="\.\./\.\./instagram\.json" hidden>')
-        self.assertNotIn('<script async src="https://www.instagram.com', page)
+        self.assertNotIn("embed.js", page)  # Instagram's script is never used; the posts are plain frames
         with open(os.path.join(os.path.dirname(HERE), "..", "instagram.json")) as f:
             self.assertEqual(sorted(json.load(f)), ["posts"])
 
