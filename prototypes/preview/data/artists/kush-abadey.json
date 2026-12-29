@@ -1,0 +1,20 @@
+{
+ "appearances": [
+  {
+   "date": "2027-01-02",
+   "event_id": "20270102-close-up-kush-abadey",
+   "title": "Kush Abadey — Emilio Modeste — Mark Shim — Rashaan Carter",
+   "venue": "Close Up"
+  },
+  {
+   "date": "2027-01-03",
+   "event_id": "20270103-close-up-kush-abadey",
+   "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+   "venue": "Close Up"
+  }
+ ],
+ "name": "Kush Abadey",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "kush-abadey"
+}

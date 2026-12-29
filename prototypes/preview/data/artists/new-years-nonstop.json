@@ -1,0 +1,14 @@
+{
+ "appearances": [
+  {
+   "date": "2026-12-31",
+   "event_id": "20261231-nowadays-nowadays",
+   "title": "Nowadays: New Years Nonstop",
+   "venue": "Nowadays"
+  }
+ ],
+ "name": "New Years Nonstop",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "new-years-nonstop"
+}

@@ -1,0 +1,20 @@
+{
+ "appearances": [
+  {
+   "date": "2026-07-19",
+   "event_id": "20260719-birdland-birdland-latin-jazz-orchestra",
+   "title": "Birdland Latin Jazz Orchestra",
+   "venue": "Birdland"
+  },
+  {
+   "date": "2027-01-03",
+   "event_id": "20270103-birdland-birdland-latin-jazz-orchestra",
+   "title": "The Birdland Latin Jazz Orchestra",
+   "venue": "Birdland"
+  }
+ ],
+ "name": "Birdland Latin Jazz Orchestra",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "birdland-latin-jazz-orchestra"
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cemoverse · All issues</title>
+<meta name="description" content="Every weekly issue of Cemoverse, newest first.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cemoverse">
+<meta property="og:title" content="Cemoverse · All issues">
+<meta property="og:description" content="Every weekly issue of Cemoverse, newest first.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Mono:wght@400&display=swap">
+<style>
+/* ===== tokens (mirrors grain-v3-tokens.md) ===== */
+:root{
+  --f-text:"Bricolage Grotesque",Arial,sans-serif;
+  --f-mono:"DM Mono","Courier New",monospace;
+  --b:.9375rem;
+  --t--1:calc(var(--b) / 1.2);
+  --t-0:var(--b);
+  --t-1:calc(var(--b) * 1.2);
+  --t-2:calc(var(--b) * 1.44);
+  --t-3:calc(var(--b) * 1.728);
+  --t-display:min(calc(var(--b) * 2.488), 2.4rem);
+  --lh-tight:1.15; --lh-text:1.5; --lh-prose:1.55;
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.25rem; --s-6:1.5rem; --s-7:2rem; --s-8:3rem; --s-9:4rem;
+  --r:0;
+  --m-fast:120ms; --m-sheet:240ms; --m-breath:10s;
+  --focus-w:3px; --focus-o:2px;
+  --rule-heavy:3px;
+  --tap:2.75rem;
+  --mk-s:.75rem; --mk-m:1.25rem;
+  --measure:68ch; --page:70rem; --gutter:1rem;
+  /* set per issue from the data; these are only defaults */
+  --c-ink-a:#0078BF; --c-ink-b:#FF48B0; --c-ink-a-text:#0068A6; --c-ink-b-text:#C40070;
+}
+[data-theme="light"]{
+  --c-bg:#EEF0F1; --c-surface:#E2E5E7; --c-ink:#141517; --c-ink-2:#4A4E53; --c-rule:#BAC0C5;
+  --c-focus:#141517; --c-blend:multiply; --c-scrim:rgba(20,21,23,.5);
+}
+[data-theme="dark"]{
+  --c-bg:#0D0D0E; --c-surface:#19191B; --c-ink:#ECEDEE; --c-ink-2:#A6A9AD; --c-rule:#2E2F32;
+  --c-focus:#ECEDEE; --c-blend:screen; --c-scrim:rgba(0,0,0,.6);
+  --c-ink-a-text:#0088D9; --c-ink-b-text:#FF4AB1;
+}
+@media (min-width:40rem){:root{--b:1rem; --gutter:2.5rem}}
+
+/* ===== base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--jump-h, 5.75rem) + var(--s-2))}
+body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 var(--t-0)/var(--lh-text) var(--f-text);font-optical-sizing:auto;overflow-x:hidden;overflow-wrap:break-word}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:var(--c-ink-a-text)}
+a:hover{text-decoration-color:var(--c-ink-b-text)}
+button{border-radius:var(--r)}
+img,canvas,svg{display:block;max-width:100%}
+:focus-visible{outline:var(--focus-w) solid var(--c-focus);outline-offset:var(--focus-o)}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--s-3);top:-4rem;z-index:20;background:var(--c-ink);color:var(--c-bg);padding:var(--s-2) var(--s-3)}
+.skip:focus{top:var(--s-3)}
+.wrap{max-width:var(--page);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.ia{fill:var(--c-ink-a)}
+.ib{fill:var(--c-ink-b);mix-blend-mode:var(--c-blend)}
+.sa{stroke:var(--c-ink-a)} .sb{stroke:var(--c-ink-b);mix-blend-mode:var(--c-blend)}
+.ink-b-key .ib{stroke:var(--c-ink-a);stroke-width:1px;vector-effect:non-scaling-stroke}
+.noscript{padding:var(--s-4)}
+
+/* ===== masthead ===== */
+.mast{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);padding-top:var(--s-3);padding-bottom:var(--s-3);border-bottom:2px solid var(--c-ink)}
+.brand{font:600 var(--t-1)/1 var(--f-text);letter-spacing:-.01em;text-decoration:none}
+.mast-sub{margin:0;flex:1 1 12rem;font-size:var(--t--1);color:var(--c-ink-2)}
+.theme{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink);background:none;border:2px solid var(--c-ink);min-height:var(--tap);padding:0 var(--s-3);display:inline-flex;gap:var(--s-2);align-items:center;cursor:pointer}
+.theme-box{width:var(--mk-s);height:var(--mk-s);border:2px solid currentColor}
+.theme[aria-pressed="true"] .theme-box{background:var(--c-ink-b)}
+
+/* ===== sections ===== */
+.sec{padding-top:var(--s-8)}
+.sec-h{display:flex;align-items:center;gap:var(--s-2);margin:0;padding-top:var(--s-3);border-top:2px solid var(--c-ink);font:600 var(--t-2)/var(--lh-tight) var(--f-text);letter-spacing:-.01em}
+.mark{width:var(--mk-m);height:calc(var(--mk-m) * .8);flex:none}
+.sec-sub{margin:var(--s-2) 0 0;max-width:var(--measure);color:var(--c-ink-2)}
+.brk{display:block;height:1.5rem;margin-top:var(--s-8);overflow:hidden}
+.brk svg{width:100%;height:1.5rem}
+.stamp{width:var(--mk-m);height:var(--mk-m);flex:none;fill:var(--c-ink-a);mix-blend-mode:var(--c-blend)}
+.empty{margin:var(--s-3) 0 0;max-width:var(--measure);font:400 var(--t-1)/1.4 var(--f-text)}
+/* ===== the list (same row as the issue page's guides list) ===== */
+.issues{list-style:none;margin:var(--s-5) 0 var(--s-9);padding:0;max-width:var(--measure);border-top:1px solid var(--c-ink)}
+.issues li{border-bottom:1px solid var(--c-rule)}
+.issues a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--s-3);min-height:var(--tap);padding:var(--s-2) 0;text-decoration:none}
+.issues a:hover .g-t{text-decoration:underline;text-decoration-color:var(--c-ink-b-text)}
+.g-t{font-weight:600}
+.g-d{font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+</style>
+<script>
+/* same stored choice as the issue pages */
+(function () {
+  var t = null; try { t = localStorage.getItem('cmv-theme'); } catch (e) { /* private mode */ }
+  if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#issues">Skip to the issues</a>
+<header class="mast wrap">
+  <a class="brand" href="../">Cemoverse</a>
+  <p class="mast-sub">NYC live music, one issue a week</p>
+</header>
+<main class="wrap">
+  <section class="sec" id="issues" aria-labelledby="issues-h" tabindex="-1">
+    <h1 id="issues-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> All issues</h1>
+    <p class="sec-sub">Every week stays up.</p>
+    <ol class="issues">
+      <li><a href="../w/2026-w53/"><span class="g-t">Week 53</span><span class="g-d">December 28, 2026–January 3, 2027</span></a></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

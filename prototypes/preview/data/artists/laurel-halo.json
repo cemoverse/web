@@ -1,0 +1,20 @@
+{
+ "appearances": [
+  {
+   "date": "2026-06-25",
+   "event_id": "20260625-pioneer-works-laurel-halo",
+   "title": "Laurel Halo + Ash Fure",
+   "venue": "Pioneer Works"
+  },
+  {
+   "date": "2026-12-31",
+   "event_id": "20261231-signal-signal-nye-weekender",
+   "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+   "venue": "Signal"
+  }
+ ],
+ "name": "Laurel Halo",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "laurel-halo"
+}

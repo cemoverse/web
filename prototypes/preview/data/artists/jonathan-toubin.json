@@ -1,0 +1,20 @@
+{
+ "appearances": [
+  {
+   "date": "2026-08-29",
+   "event_id": "20260829-tv-eye-abby-jeanne",
+   "title": "NY NIGHT TRAIN PRESENTS — Abby Jeanne & The Shadowband",
+   "venue": "TV Eye, The Ballroom"
+  },
+  {
+   "date": "2026-12-31",
+   "event_id": "20261231-tv-eye-wolfmanhattan-project",
+   "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+   "venue": "TV Eye"
+  }
+ ],
+ "name": "JONATHAN TOUBIN",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "jonathan-toubin"
+}

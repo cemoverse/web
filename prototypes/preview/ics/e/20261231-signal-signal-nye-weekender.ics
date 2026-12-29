@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cemoverse//Weekly picks//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cemoverse · Signal NYE Weekender: Roman Flügel\, Shonky\, Bi
+ nh\, Or:la\, Stella Zekri\, Clarisa Kimskii
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:20261231-signal-signal-nye-weekender@cemoverse
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20261231T220000
+DTEND;TZID=America/New_York:20270102T140000
+SUMMARY:Signal NYE Weekender: Roman Flügel\, Shonky\, Binh\, Or:la\, Stell
+ a Zekri\, Clarisa Kimskii
+LOCATION:Signal\, 175 Morgan Ave\, Brooklyn\, NY 11237
+DESCRIPTION:Two rooms\, Thursday night through Saturday: Primo and Janeret 
+ open\, Dust plays live at sunrise\, Laurel Halo and Or:la go overnight\, S
+ honky stretches out Saturday.\nhttps://ra.co/clubs/256148
+STATUS:CONFIRMED
+URL:https://ra.co/clubs/256148
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,1993 @@
+{
+ "albums": [],
+ "artists": {
+  "abby-jeanne-and-the-shadowband": {
+   "appearances": [
+    {
+     "date": "2026-08-29",
+     "event_id": "20260829-tv-eye-abby-jeanne",
+     "title": "NY NIGHT TRAIN PRESENTS — Abby Jeanne & The Shadowband",
+     "venue": "TV Eye, The Ballroom"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "ABBY JEANNE & THE SHADOWBAND",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "abby-jeanne-and-the-shadowband"
+  },
+  "alex-lore": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Alex LoRe",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "alex-lore"
+  },
+  "alex-wintz": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Alex Wintz",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "alex-wintz"
+  },
+  "alien-communications": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Alien Communications",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "alien-communications"
+  },
+  "andrew-gutauskas": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Andrew Gutauskas",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "andrew-gutauskas"
+  },
+  "anna-copa-cabanna": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "ANNA COPA CABANNA",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "anna-copa-cabanna"
+  },
+  "anthony-hervey": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Anthony Hervey",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "anthony-hervey"
+  },
+  "b-e-l-a": {
+   "appearances": [
+    {
+     "date": "2026-07-27",
+     "event_id": "20260727-barbes-b-e-l",
+     "title": "Tropical Vortex Presents: A.B.E.L.A",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-11-23",
+     "event_id": "20261123-barbes-b-e-l",
+     "title": "Tropical Vortex presents: A.B.E.L.A.",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-28",
+     "event_id": "20261228-barbes-b-e-l",
+     "title": "Tropical Vortex presents: A.B.E.L.A.",
+     "venue": "Barbès"
+    }
+   ],
+   "name": "A.B.E.L.A",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "b-e-l-a"
+  },
+  "binh": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Binh",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "binh"
+  },
+  "birdland-latin-jazz-orchestra": {
+   "appearances": [
+    {
+     "date": "2026-07-19",
+     "event_id": "20260719-birdland-birdland-latin-jazz-orchestra",
+     "title": "Birdland Latin Jazz Orchestra",
+     "venue": "Birdland"
+    },
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-birdland-birdland-latin-jazz-orchestra",
+     "title": "The Birdland Latin Jazz Orchestra",
+     "venue": "Birdland"
+    }
+   ],
+   "name": "Birdland Latin Jazz Orchestra",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "birdland-latin-jazz-orchestra"
+  },
+  "bloodshot-bill": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "BLOODSHOT BILL",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "bloodshot-bill"
+  },
+  "bob-bert": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "BOB BERT",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "bob-bert"
+  },
+  "chris-potter": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-village-vanguard-chris-potter",
+     "title": "NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM",
+     "venue": "Village Vanguard"
+    }
+   ],
+   "name": "Chris Potter",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "chris-potter"
+  },
+  "clarisa-kimskii": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Clarisa Kimskii",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "clarisa-kimskii"
+  },
+  "connor-mikami": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Connor Mikami",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "connor-mikami"
+  },
+  "connor-wrong": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Connor Wrong",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "connor-wrong"
+  },
+  "craig-taborn": {
+   "appearances": [
+    {
+     "date": "2026-06-25",
+     "event_id": "20260625-abrons-arts-center-craig-taborn",
+     "title": "Vision Festival 30 — Night Three: Craig Taborn / Tomeka Reid + James Brandon Lewis / Alexis Marcelo",
+     "venue": "Abrons Arts Center"
+    },
+    {
+     "date": "2026-07-22",
+     "event_id": "20260722-stone-larry-ochs",
+     "title": "Ochs Residency (4 nights): Larry Ochs w/ rotating ensembles",
+     "venue": "The Stone"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-village-vanguard-chris-potter",
+     "title": "NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM",
+     "venue": "Village Vanguard"
+    }
+   ],
+   "name": "Craig Taborn",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "craig-taborn"
+  },
+  "daniel-freedman": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-bar-lunatico-saha-gnawa",
+     "title": "New Year's Eve with Saha Gnawa — early show",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Daniel Freedman",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "daniel-freedman"
+  },
+  "davi-vieira": {
+   "appearances": [
+    {
+     "date": "2026-12-30",
+     "event_id": "20261230-bar-lunatico-earbones",
+     "title": "Earbones",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Davi Vieira",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "davi-vieira"
+  },
+  "david-dejesus": {
+   "appearances": [
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-birdland-birdland-latin-jazz-orchestra",
+     "title": "The Birdland Latin Jazz Orchestra",
+     "venue": "Birdland"
+    }
+   ],
+   "name": "David DeJesus",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "david-dejesus"
+  },
+  "dayna-c": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Dayna C",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "dayna-c"
+  },
+  "desmond-white": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Desmond White",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "desmond-white"
+  },
+  "dust": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Dust",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "dust"
+  },
+  "earbones": {
+   "appearances": [
+    {
+     "date": "2026-12-30",
+     "event_id": "20261230-bar-lunatico-earbones",
+     "title": "Earbones",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Earbones",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "earbones"
+  },
+  "eden-ladin": {
+   "appearances": [
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+     "venue": "Close Up"
+    }
+   ],
+   "name": "Eden Ladin",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "eden-ladin"
+  },
+  "emilio-modeste": {
+   "appearances": [
+    {
+     "date": "2027-01-02",
+     "event_id": "20270102-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Mark Shim — Rashaan Carter",
+     "venue": "Close Up"
+    },
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+     "venue": "Close Up"
+    }
+   ],
+   "name": "Emilio Modeste",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "emilio-modeste"
+  },
+  "felipe-hostins": {
+   "appearances": [
+    {
+     "date": "2026-12-30",
+     "event_id": "20261230-bar-lunatico-earbones",
+     "title": "Earbones",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Felipe Hostins",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "felipe-hostins"
+  },
+  "genre-is-death": {
+   "appearances": [
+    {
+     "date": "2026-03-13",
+     "event_id": "20260313-tv-eye-lydia-lunch",
+     "title": "Lydia Lunch / The Art Gray Noizz Quintet / Genre is Death / Skull Practitioners / Kilynn Lunsford / Weegee",
+     "venue": "TV Eye"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "GENRE IS DEATH",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "genre-is-death"
+  },
+  "gian-paul": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Gian-Paul",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "gian-paul"
+  },
+  "glenn-zaleski": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Glenn Zaleski",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "glenn-zaleski"
+  },
+  "guilherme-monteiro": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-bar-lunatico-saha-gnawa",
+     "title": "New Year's Eve with Saha Gnawa — early show",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Guilherme Monteiro",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "guilherme-monteiro"
+  },
+  "janeret": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Janeret",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "janeret"
+  },
+  "jason-lindner": {
+   "appearances": [
+    {
+     "date": "2026-11-29",
+     "event_id": "20261129-big-bar-miriam-elhajli",
+     "title": "Miriam Elhajli & Jason Lindner",
+     "venue": "Big Bar (75 E 7th St)"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-bar-lunatico-saha-gnawa",
+     "title": "New Year's Eve with Saha Gnawa — early show",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Jason Lindner",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "jason-lindner"
+  },
+  "jimmy-macbride": {
+   "appearances": [
+    {
+     "date": "2026-12-22",
+     "event_id": "20261222-jazz-gallery-jamile",
+     "title": "Jamile Quartet feat. Steve Wilson",
+     "venue": "The Jazz Gallery"
+    },
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Jimmy Macbride",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "jimmy-macbride"
+  },
+  "jonathan-toubin": {
+   "appearances": [
+    {
+     "date": "2026-08-29",
+     "event_id": "20260829-tv-eye-abby-jeanne",
+     "title": "NY NIGHT TRAIN PRESENTS — Abby Jeanne & The Shadowband",
+     "venue": "TV Eye, The Ballroom"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "JONATHAN TOUBIN",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "jonathan-toubin"
+  },
+  "kid-congo-powers": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "KID CONGO POWERS",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "kid-congo-powers"
+  },
+  "kush-abadey": {
+   "appearances": [
+    {
+     "date": "2027-01-02",
+     "event_id": "20270102-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Mark Shim — Rashaan Carter",
+     "venue": "Close Up"
+    },
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+     "venue": "Close Up"
+    }
+   ],
+   "name": "Kush Abadey",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "kush-abadey"
+  },
+  "laurel-halo": {
+   "appearances": [
+    {
+     "date": "2026-06-25",
+     "event_id": "20260625-pioneer-works-laurel-halo",
+     "title": "Laurel Halo + Ash Fure",
+     "venue": "Pioneer Works"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Laurel Halo",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "laurel-halo"
+  },
+  "liquid-earth": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Liquid Earth",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "liquid-earth"
+  },
+  "los-cumpleanos": {
+   "appearances": [
+    {
+     "date": "2026-07-31",
+     "event_id": "20260731-barbes-los-cumpleanos",
+     "title": "Los Cumpleaños",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-09-11",
+     "event_id": "20260911-barbes-los-cumpleanos",
+     "title": "Los Cumpleaños",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-barbes-los-cumpleanos",
+     "title": "New Year's Eve with Los Cumpleaños",
+     "venue": "Barbès"
+    }
+   ],
+   "name": "Los Cumpleaños",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "los-cumpleanos"
+  },
+  "lucas-pino": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Lucas Pino",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "lucas-pino"
+  },
+  "maalem-hassan-ben-jaafer": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-bar-lunatico-saha-gnawa",
+     "title": "New Year's Eve with Saha Gnawa — early show",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Maâlem Hassan Ben Jaafer",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "maalem-hassan-ben-jaafer"
+  },
+  "mala-vista": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "MALA VISTA",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "mala-vista"
+  },
+  "marcus-gilmore": {
+   "appearances": [
+    {
+     "date": "2026-05-01",
+     "event_id": "20260501-roulette-billy-hart",
+     "title": "Long Play Festival 2026 — Day 3: Billy Hart Quartet // BlankFor.ms with Jason Moran and Marcus Gilmore",
+     "venue": "Roulette"
+    },
+    {
+     "date": "2026-08-08",
+     "event_id": "20260808-lefrak-center-jason-moran",
+     "title": "BKLYN Jazz Festival (All-day)",
+     "venue": "LeFrak Center at Lakeside"
+    },
+    {
+     "date": "2026-09-09",
+     "event_id": "20260909-public-records-brandon-seabrook",
+     "title": "Brandon Seabrook: Utility Modern (w/ Bill Frisell, Marcus Gilmore, Rashaan Carter)",
+     "venue": "Public Records"
+    },
+    {
+     "date": "2026-09-19",
+     "event_id": "20260919-roulette-jason-moran",
+     "title": "Red Hook Records 5th Anniversary — Night 2: Jason Moran / BlankFor.ms / Marcus Gilmore + Caroline Davis / Qasim Naqvi / Grey Mcmurray",
+     "venue": "Roulette"
+    },
+    {
+     "date": "2026-10-16",
+     "event_id": "20261016-bric-house-bilal",
+     "title": "BRIC JazzFest 2026: Night 1 — Radical Joy",
+     "venue": "BRIC House"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-village-vanguard-chris-potter",
+     "title": "NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM",
+     "venue": "Village Vanguard"
+    }
+   ],
+   "name": "Marcus Gilmore",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "marcus-gilmore"
+  },
+  "mark-shim": {
+   "appearances": [
+    {
+     "date": "2027-01-02",
+     "event_id": "20270102-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Mark Shim — Rashaan Carter",
+     "venue": "Close Up"
+    }
+   ],
+   "name": "Mark Shim",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "mark-shim"
+  },
+  "mauro-refosco": {
+   "appearances": [
+    {
+     "date": "2026-12-30",
+     "event_id": "20261230-bar-lunatico-earbones",
+     "title": "Earbones",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Mauro Refosco",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "mauro-refosco"
+  },
+  "mick-collins": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "MICK COLLINS",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "mick-collins"
+  },
+  "new-years-nonstop": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-nowadays-nowadays",
+     "title": "Nowadays: New Years Nonstop",
+     "venue": "Nowadays"
+    }
+   ],
+   "name": "New Years Nonstop",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "new-years-nonstop"
+  },
+  "nick-finzer": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Nick Finzer",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "nick-finzer"
+  },
+  "nick-leon": {
+   "appearances": [
+    {
+     "date": "2026-08-12",
+     "event_id": "20260812-beatport-live-ela-minus",
+     "title": "Ela Minus b2b Nick León [DJ set]",
+     "venue": "Beatport Live (venue announced on registration)"
+    },
+    {
+     "date": "2026-12-30",
+     "event_id": "20261230-h0l0-shock-value",
+     "title": "Juliana Huxtable presents: SHOCK VALUE (feat. Nick León)",
+     "venue": "H0L0"
+    }
+   ],
+   "name": "Nick León",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "nick-leon"
+  },
+  "or": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Or",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "or"
+  },
+  "or-la": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Or:la",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "or-la"
+  },
+  "primo": {
+   "appearances": [
+    {
+     "date": "2026-07-18",
+     "event_id": "20260718-nowadays-nema-han",
+     "title": "Dripping Nonstop: Baby Leo, Cry, DJ Plead, Doula, Foodman, Isabella Koen, Mark Ernestus + more",
+     "venue": "Nowadays"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Primo",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "primo"
+  },
+  "rashaan-carter": {
+   "appearances": [
+    {
+     "date": "2026-04-14",
+     "event_id": "20260414-roulette-maria-grand",
+     "title": "Maria Grand Quartet // Nite Bjuti",
+     "venue": "Roulette"
+    },
+    {
+     "date": "2026-09-09",
+     "event_id": "20260909-public-records-brandon-seabrook",
+     "title": "Brandon Seabrook: Utility Modern (w/ Bill Frisell, Marcus Gilmore, Rashaan Carter)",
+     "venue": "Public Records"
+    },
+    {
+     "date": "2027-01-02",
+     "event_id": "20270102-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Mark Shim — Rashaan Carter",
+     "venue": "Close Up"
+    },
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+     "venue": "Close Up"
+    }
+   ],
+   "name": "Rashaan Carter",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "rashaan-carter"
+  },
+  "regularfantasy": {
+   "appearances": [
+    {
+     "date": "2026-05-09",
+     "event_id": "20260509-elsewhere-ross-from-friends",
+     "title": "Ross From Friends (DJ Set), Regularfantasy, Perna",
+     "venue": "Elsewhere (The Rooftop)"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Regularfantasy",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "regularfantasy"
+  },
+  "roman-flugel": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Roman Flügel",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "roman-flugel"
+  },
+  "saha-gnawa": {
+   "appearances": [
+    {
+     "date": "2026-04-11",
+     "event_id": "20260411-drom-saha-gnawa",
+     "title": "WMI Presents: Saha Gnawa x El Khat",
+     "venue": "DROM"
+    },
+    {
+     "date": "2026-08-01",
+     "event_id": "20260801-dance-floor-elida-almeida",
+     "title": "Lincoln Center Summer for the City — globalFEST",
+     "venue": "The Dance Floor (Lincoln Center)"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-bar-lunatico-saha-gnawa",
+     "title": "New Year's Eve with Saha Gnawa — early show",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Saha Gnawa",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "saha-gnawa"
+  },
+  "scott-colley": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-village-vanguard-chris-potter",
+     "title": "NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM",
+     "venue": "Village Vanguard"
+    }
+   ],
+   "name": "Scott Colley",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "scott-colley"
+  },
+  "shock-value": {
+   "appearances": [
+    {
+     "date": "2026-12-30",
+     "event_id": "20261230-h0l0-shock-value",
+     "title": "Juliana Huxtable presents: SHOCK VALUE (feat. Nick León)",
+     "venue": "H0L0"
+    }
+   ],
+   "name": "SHOCK VALUE",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "shock-value"
+  },
+  "shonky": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Shonky",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "shonky"
+  },
+  "shvili": {
+   "appearances": [
+    {
+     "date": "2026-09-05",
+     "event_id": "20260905-creekside-under-jeff-mills",
+     "title": "fabric: Jeff Mills, Ben UFO, Craig Richards, Helena Hauff, x3butterly, Shvili",
+     "venue": "Creekside — Under the K Bridge"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Shvili",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "shvili"
+  },
+  "slavic-soul-party": {
+   "appearances": [
+    {
+     "date": "2026-06-09",
+     "event_id": "20260609-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party! (Tuesday residency)",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-07-14",
+     "event_id": "20260714-barbes-slavic-soul-party-john",
+     "title": "Slavic Soul Party",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-09-08",
+     "event_id": "20260908-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party (weekly residency)",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-01",
+     "event_id": "20261201-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party!",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-08",
+     "event_id": "20261208-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party!",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-15",
+     "event_id": "20261215-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party!",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-22",
+     "event_id": "20261222-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party!",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party!",
+     "venue": "Barbès"
+    }
+   ],
+   "name": "Slavic Soul Party!",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "slavic-soul-party"
+  },
+  "space-octopus": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "SPACE OCTOPUS",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "space-octopus"
+  },
+  "stella-zekri": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-signal-signal-nye-weekender",
+     "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+     "venue": "Signal"
+    }
+   ],
+   "name": "Stella Zekri",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "stella-zekri"
+  },
+  "stones": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "THE STONES",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "stones"
+  },
+  "tim-watson": {
+   "appearances": [
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+     "venue": "Close Up"
+    }
+   ],
+   "name": "Tim Watson",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "tim-watson"
+  },
+  "tropical-vortex": {
+   "appearances": [
+    {
+     "date": "2026-12-28",
+     "event_id": "20261228-barbes-b-e-l",
+     "title": "Tropical Vortex presents: A.B.E.L.A.",
+     "venue": "Barbès"
+    }
+   ],
+   "name": "Tropical Vortex",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "tropical-vortex"
+  },
+  "vegyn": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-babys-all-right-silk-node-whop-nye",
+     "title": "Silk Node × Whop NYE: Vegyn",
+     "venue": "Baby’s All Right"
+    }
+   ],
+   "name": "Vegyn",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "vegyn"
+  },
+  "wolfmanhattan-project": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-tv-eye-wolfmanhattan-project",
+     "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+     "venue": "TV Eye"
+    }
+   ],
+   "name": "WOLFMANHATTAN PROJECT",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "wolfmanhattan-project"
+  }
+ },
+ "as_of": "2026-12-28",
+ "events": [
+  {
+   "artists": [
+    {
+     "name": "Los Cumpleaños",
+     "role": "headliner",
+     "slug": "los-cumpleanos"
+    }
+   ],
+   "date": "2026-12-31",
+   "doors": "20:00",
+   "free": false,
+   "ics": "ics/e/20261231-barbes-los-cumpleanos.ics",
+   "id": "20261231-barbes-los-cumpleanos",
+   "info_url": "https://viewcy.com/event/new_years_eve_with_l",
+   "note": "Cumbia with no seating: a standing-room party, not a dinner-and-a-show New Year's. Dancing shoes.",
+   "order": 1,
+   "owner_pick": false,
+   "slug": "20261231-barbes-los-cumpleanos",
+   "status": "scheduled",
+   "ticket_url": "https://viewcy.com/event/new_years_eve_with_l",
+   "time": "20:00",
+   "time_tbd": false,
+   "title": "New Year's Eve with Los Cumpleaños",
+   "venue": {
+    "borough": "Brooklyn",
+    "name": "Barbès",
+    "neighborhood": "Park Slope",
+    "slug": "barbes"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Saha Gnawa",
+     "role": "headliner",
+     "slug": "saha-gnawa"
+    },
+    {
+     "name": "Maâlem Hassan Ben Jaafer",
+     "role": "support",
+     "slug": "maalem-hassan-ben-jaafer"
+    },
+    {
+     "name": "Daniel Freedman",
+     "role": "support",
+     "slug": "daniel-freedman"
+    },
+    {
+     "name": "Jason Lindner",
+     "role": "support",
+     "slug": "jason-lindner"
+    },
+    {
+     "name": "Guilherme Monteiro",
+     "role": "support",
+     "slug": "guilherme-monteiro"
+    }
+   ],
+   "date": "2026-12-31",
+   "doors": "19:00",
+   "free": false,
+   "ics": "ics/e/20261231-bar-lunatico-saha-gnawa.ics",
+   "id": "20261231-bar-lunatico-saha-gnawa",
+   "info_url": "https://events.ticketleap.com/tickets/bar-lunatico/new-year-s-eve-lunatico-w-saha-gnawa-early-show",
+   "note": "Maâlem Hassan Ben Jaafer with Daniel Freedman, Jason Lindner and Guilherme Monteiro, in a jazz room.",
+   "order": 2,
+   "owner_pick": false,
+   "slug": "20261231-bar-lunatico-saha-gnawa",
+   "status": "scheduled",
+   "time": "20:30",
+   "time_tbd": false,
+   "title": "New Year's Eve with Saha Gnawa — early show",
+   "venue": {
+    "name": "Bar LunÀtico",
+    "slug": "bar-lunatico"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "WOLFMANHATTAN PROJECT",
+     "role": "headliner",
+     "slug": "wolfmanhattan-project"
+    },
+    {
+     "name": "BOB BERT",
+     "role": "support",
+     "slug": "bob-bert"
+    },
+    {
+     "name": "KID CONGO POWERS",
+     "role": "support",
+     "slug": "kid-congo-powers"
+    },
+    {
+     "name": "MICK COLLINS",
+     "role": "support",
+     "slug": "mick-collins"
+    },
+    {
+     "name": "BLOODSHOT BILL",
+     "role": "support",
+     "slug": "bloodshot-bill"
+    },
+    {
+     "name": "GENRE IS DEATH",
+     "role": "support",
+     "slug": "genre-is-death"
+    },
+    {
+     "name": "ABBY JEANNE & THE SHADOWBAND",
+     "role": "support",
+     "slug": "abby-jeanne-and-the-shadowband"
+    },
+    {
+     "name": "MALA VISTA",
+     "role": "support",
+     "slug": "mala-vista"
+    },
+    {
+     "name": "THE STONES",
+     "role": "support",
+     "slug": "stones"
+    },
+    {
+     "name": "JONATHAN TOUBIN",
+     "role": "support",
+     "slug": "jonathan-toubin"
+    },
+    {
+     "name": "ANNA COPA CABANNA",
+     "role": "support",
+     "slug": "anna-copa-cabanna"
+    },
+    {
+     "name": "SPACE OCTOPUS",
+     "role": "support",
+     "slug": "space-octopus"
+    }
+   ],
+   "date": "2026-12-31",
+   "doors": "19:00",
+   "free": false,
+   "genres": [
+    "experimental rock",
+    "noise",
+    "punk",
+    "underground"
+   ],
+   "ics": "ics/e/20261231-tv-eye-wolfmanhattan-project.ics",
+   "id": "20261231-tv-eye-wolfmanhattan-project",
+   "info_url": "https://www.tveyenyc.com/",
+   "note": "Wolfmanhattan Project's first full show in years, with Kid Congo Powers, Mick Collins and Bob Bert on the bill and three rooms of punk, noise and DJs.",
+   "order": 3,
+   "owner_pick": false,
+   "slug": "20261231-tv-eye-wolfmanhattan-project",
+   "status": "scheduled",
+   "time": "20:00",
+   "time_tbd": false,
+   "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
+   "venue": {
+    "borough": "Queens",
+    "name": "TV Eye",
+    "neighborhood": "Ridgewood",
+    "slug": "tv-eye"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "A.B.E.L.A",
+     "role": "headliner",
+     "slug": "b-e-l-a"
+    },
+    {
+     "name": "Tropical Vortex",
+     "role": "support",
+     "slug": "tropical-vortex"
+    }
+   ],
+   "date": "2026-12-28",
+   "free": false,
+   "ics": "ics/e/20261228-barbes-b-e-l.ics",
+   "id": "20261228-barbes-b-e-l",
+   "info_url": "https://viewcy.com/event/tropical_vortex_prese_250",
+   "note": "A collective of Latinx percussionists who treat technology as another ancestor, not a replacement for rhythm.",
+   "order": 4,
+   "owner_pick": false,
+   "slug": "20261228-barbes-b-e-l",
+   "status": "scheduled",
+   "ticket_url": "https://viewcy.com/event/tropical_vortex_prese_250",
+   "time": "21:00",
+   "time_tbd": false,
+   "title": "Tropical Vortex presents: A.B.E.L.A.",
+   "venue": {
+    "borough": "Brooklyn",
+    "name": "Barbès",
+    "neighborhood": "Park Slope",
+    "slug": "barbes"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "New Years Nonstop",
+     "role": "headliner",
+     "slug": "new-years-nonstop"
+    }
+   ],
+   "date": "2026-12-31",
+   "end": {
+    "date": "2027-01-04",
+    "time": "00:00"
+   },
+   "free": false,
+   "ics": "ics/e/20261231-nowadays-nowadays.ics",
+   "id": "20261231-nowadays-nowadays",
+   "info_url": "https://ra.co/events/2576544",
+   "note": "Ron Trent Friday afternoon, Objekt and Ben UFO on Saturday, Eris Drew and Octo Octa closing Sunday. Nonstop means it.",
+   "order": 5,
+   "owner_pick": false,
+   "slug": "20261231-nowadays-nowadays",
+   "status": "scheduled",
+   "ticket_url": "https://ra.co/events/2576544",
+   "time": "22:00",
+   "time_tbd": false,
+   "title": "Nowadays: New Years Nonstop",
+   "venue": {
+    "address": "56-06 Cooper Ave, Ridgewood",
+    "borough": "Queens",
+    "name": "Nowadays",
+    "neighborhood": "Ridgewood",
+    "slug": "nowadays"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Roman Flügel",
+     "role": "headliner",
+     "slug": "roman-flugel"
+    },
+    {
+     "name": "Shonky",
+     "role": "headliner",
+     "slug": "shonky"
+    },
+    {
+     "name": "Binh",
+     "role": "headliner",
+     "slug": "binh"
+    },
+    {
+     "name": "Or:la",
+     "role": "headliner",
+     "slug": "or-la"
+    },
+    {
+     "name": "Stella Zekri",
+     "role": "headliner",
+     "slug": "stella-zekri"
+    },
+    {
+     "name": "Clarisa Kimskii",
+     "role": "headliner",
+     "slug": "clarisa-kimskii"
+    },
+    {
+     "name": "Laurel Halo",
+     "role": "support",
+     "slug": "laurel-halo"
+    },
+    {
+     "name": "Or",
+     "role": "support",
+     "slug": "or"
+    },
+    {
+     "name": "Janeret",
+     "role": "support",
+     "slug": "janeret"
+    },
+    {
+     "name": "Liquid Earth",
+     "role": "support",
+     "slug": "liquid-earth"
+    },
+    {
+     "name": "Dust",
+     "role": "support",
+     "slug": "dust"
+    },
+    {
+     "name": "Primo",
+     "role": "support",
+     "slug": "primo"
+    },
+    {
+     "name": "regularfantasy",
+     "role": "support",
+     "slug": "regularfantasy"
+    },
+    {
+     "name": "Alien Communications",
+     "role": "support",
+     "slug": "alien-communications"
+    },
+    {
+     "name": "Shvili",
+     "role": "support",
+     "slug": "shvili"
+    },
+    {
+     "name": "Connor Mikami",
+     "role": "support",
+     "slug": "connor-mikami"
+    },
+    {
+     "name": "Connor Wrong",
+     "role": "support",
+     "slug": "connor-wrong"
+    },
+    {
+     "name": "Dayna C",
+     "role": "support",
+     "slug": "dayna-c"
+    },
+    {
+     "name": "Gian-Paul",
+     "role": "support",
+     "slug": "gian-paul"
+    }
+   ],
+   "date": "2026-12-31",
+   "end": {
+    "date": "2027-01-02",
+    "time": "14:00"
+   },
+   "free": false,
+   "ics": "ics/e/20261231-signal-signal-nye-weekender.ics",
+   "id": "20261231-signal-signal-nye-weekender",
+   "info_url": "https://ra.co/clubs/256148",
+   "note": "Two rooms, Thursday night through Saturday: Primo and Janeret open, Dust plays live at sunrise, Laurel Halo and Or:la go overnight, Shonky stretches out Saturday.",
+   "order": 6,
+   "owner_pick": false,
+   "slug": "20261231-signal-signal-nye-weekender",
+   "status": "scheduled",
+   "ticket_url": "https://ra.co/clubs/256148",
+   "time": "22:00",
+   "time_tbd": false,
+   "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
+   "venue": {
+    "address": "175 Morgan Ave, Brooklyn, NY 11237",
+    "name": "Signal",
+    "neighborhood": "3",
+    "slug": "signal"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Earbones",
+     "role": "headliner",
+     "slug": "earbones"
+    },
+    {
+     "name": "Mauro Refosco",
+     "role": "support",
+     "slug": "mauro-refosco"
+    },
+    {
+     "name": "Felipe Hostins",
+     "role": "support",
+     "slug": "felipe-hostins"
+    },
+    {
+     "name": "Davi Vieira",
+     "role": "support",
+     "slug": "davi-vieira"
+    }
+   ],
+   "date": "2026-12-30",
+   "free": false,
+   "ics": "ics/e/20261230-bar-lunatico-earbones.ics",
+   "id": "20261230-bar-lunatico-earbones",
+   "info_url": "https://barlunatico.com/music",
+   "note": "Forró with Mauro Refosco, Felipe Hostins and Davi Vieira. A dance session, not a seated set.",
+   "order": 7,
+   "owner_pick": false,
+   "slug": "20261230-bar-lunatico-earbones",
+   "status": "scheduled",
+   "time": "21:00",
+   "time_tbd": false,
+   "title": "Earbones",
+   "venue": {
+    "name": "Bar LunÀtico",
+    "slug": "bar-lunatico"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Slavic Soul Party!",
+     "role": "headliner",
+     "slug": "slavic-soul-party"
+    }
+   ],
+   "date": "2026-12-29",
+   "end": {
+    "date": "2026-12-29",
+    "time": "23:00"
+   },
+   "free": false,
+   "ics": "ics/e/20261229-barbes-slavic-soul-party.ics",
+   "id": "20261229-barbes-slavic-soul-party",
+   "info_url": "https://viewcy.com/event/slavic_soul_party_287",
+   "note": "Brooklyn brass band, Balkan brass run through funk and jazz.",
+   "order": 8,
+   "owner_pick": false,
+   "slug": "20261229-barbes-slavic-soul-party",
+   "status": "scheduled",
+   "ticket_url": "https://viewcy.com/event/slavic_soul_party_287",
+   "time": "21:00",
+   "time_tbd": false,
+   "title": "Slavic Soul Party!",
+   "venue": {
+    "address": "376 9th St, Brooklyn",
+    "borough": "Brooklyn",
+    "name": "Barbès",
+    "neighborhood": "Park Slope",
+    "slug": "barbes"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "SHOCK VALUE",
+     "role": "headliner",
+     "slug": "shock-value"
+    },
+    {
+     "name": "Nick León",
+     "role": "headliner",
+     "slug": "nick-leon"
+    }
+   ],
+   "date": "2026-12-30",
+   "end": {
+    "date": "2026-12-31",
+    "time": "06:00"
+   },
+   "free": false,
+   "ics": "ics/e/20261230-h0l0-shock-value.ics",
+   "id": "20261230-h0l0-shock-value",
+   "info_url": "https://ra.co/events/2592867",
+   "note": "Juliana Huxtable's high-concept club night, with Nick León on the bill.",
+   "order": 9,
+   "owner_pick": false,
+   "slug": "20261230-h0l0-shock-value",
+   "status": "scheduled",
+   "ticket_url": "https://ra.co/events/2592867",
+   "time": "22:00",
+   "time_tbd": false,
+   "title": "Juliana Huxtable presents: SHOCK VALUE (feat. Nick León)",
+   "venue": {
+    "address": "1090 Wyckoff Ave, Ridgewood, NY 11385",
+    "borough": "Queens",
+    "name": "H0L0",
+    "neighborhood": "Ridgewood",
+    "slug": "h0l0"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Kush Abadey",
+     "role": "headliner",
+     "slug": "kush-abadey"
+    },
+    {
+     "name": "Emilio Modeste",
+     "role": "support",
+     "slug": "emilio-modeste"
+    },
+    {
+     "name": "Mark Shim",
+     "role": "support",
+     "slug": "mark-shim"
+    },
+    {
+     "name": "Rashaan Carter",
+     "role": "support",
+     "slug": "rashaan-carter"
+    }
+   ],
+   "date": "2027-01-02",
+   "free": false,
+   "ics": "ics/e/20270102-close-up-kush-abadey.ics",
+   "id": "20270102-close-up-kush-abadey",
+   "info_url": "https://viewcy.com/event/kush_abadey_1",
+   "note": "Kush Abadey and Rashaan Carter with Emilio Modeste and Mark Shim: a quartet in a small room.",
+   "order": 10,
+   "owner_pick": false,
+   "slug": "20270102-close-up-kush-abadey",
+   "status": "scheduled",
+   "ticket_url": "https://viewcy.com/event/kush_abadey_1",
+   "time": "20:00",
+   "time_tbd": false,
+   "title": "Kush Abadey — Emilio Modeste — Mark Shim — Rashaan Carter",
+   "venue": {
+    "borough": "Manhattan",
+    "name": "Close Up",
+    "neighborhood": "Lower East Side",
+    "slug": "close-up"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Kush Abadey",
+     "role": "headliner",
+     "slug": "kush-abadey"
+    },
+    {
+     "name": "Emilio Modeste",
+     "role": "support",
+     "slug": "emilio-modeste"
+    },
+    {
+     "name": "Eden Ladin",
+     "role": "support",
+     "slug": "eden-ladin"
+    },
+    {
+     "name": "Tim Watson",
+     "role": "support",
+     "slug": "tim-watson"
+    },
+    {
+     "name": "Rashaan Carter",
+     "role": "support",
+     "slug": "rashaan-carter"
+    }
+   ],
+   "date": "2027-01-03",
+   "free": false,
+   "ics": "ics/e/20270103-close-up-kush-abadey.ics",
+   "id": "20270103-close-up-kush-abadey",
+   "info_url": "https://viewcy.com/event/kush_abadey_2",
+   "note": "Eden Ladin and Tim Watson join Kush Abadey, Emilio Modeste and Rashaan Carter for a quintet.",
+   "order": 11,
+   "owner_pick": false,
+   "slug": "20270103-close-up-kush-abadey",
+   "status": "scheduled",
+   "ticket_url": "https://viewcy.com/event/kush_abadey_2",
+   "time": "19:30",
+   "time_tbd": false,
+   "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+   "venue": {
+    "borough": "Manhattan",
+    "name": "Close Up",
+    "neighborhood": "Lower East Side",
+    "slug": "close-up"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Vegyn",
+     "role": "headliner",
+     "slug": "vegyn"
+    }
+   ],
+   "date": "2026-12-31",
+   "end": {
+    "date": "2027-01-01",
+    "time": "00:00"
+   },
+   "free": false,
+   "ics": "ics/e/20261231-babys-all-right-silk-node-whop-nye.ics",
+   "id": "20261231-babys-all-right-silk-node-whop-nye",
+   "info_url": "https://wl.eventim.us/event/silk-x-whop-nye/713217",
+   "order": 12,
+   "owner_pick": false,
+   "slug": "20261231-babys-all-right-silk-node-whop-nye",
+   "status": "scheduled",
+   "time": "22:00",
+   "time_tbd": false,
+   "title": "Silk Node × Whop NYE: Vegyn",
+   "venue": {
+    "address": "146 Broadway, Brooklyn, NY",
+    "borough": "Brooklyn",
+    "name": "Baby’s All Right",
+    "neighborhood": "Williamsburg",
+    "slug": "babys-all-right"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Lucas Pino",
+     "role": "headliner",
+     "slug": "lucas-pino"
+    },
+    {
+     "name": "Anthony Hervey",
+     "role": "support",
+     "slug": "anthony-hervey"
+    },
+    {
+     "name": "Alex LoRe",
+     "role": "support",
+     "slug": "alex-lore"
+    },
+    {
+     "name": "Nick Finzer",
+     "role": "support",
+     "slug": "nick-finzer"
+    },
+    {
+     "name": "Andrew Gutauskas",
+     "role": "support",
+     "slug": "andrew-gutauskas"
+    },
+    {
+     "name": "Alex Wintz",
+     "role": "support",
+     "slug": "alex-wintz"
+    },
+    {
+     "name": "Glenn Zaleski",
+     "role": "support",
+     "slug": "glenn-zaleski"
+    },
+    {
+     "name": "Desmond White",
+     "role": "support",
+     "slug": "desmond-white"
+    },
+    {
+     "name": "Jimmy Macbride",
+     "role": "support",
+     "slug": "jimmy-macbride"
+    }
+   ],
+   "date": "2026-12-29",
+   "free": false,
+   "ics": "ics/e/20261229-smalls-jazz-club-lucas-pino.ics",
+   "id": "20261229-smalls-jazz-club-lucas-pino",
+   "info_url": "https://smallslive.com/events/34635-lucas-pino-nonet",
+   "note": "Nine on the bandstand: Alex LoRe, Nick Finzer, Alex Wintz, Glenn Zaleski and Jimmy Macbride among them.",
+   "order": 13,
+   "owner_pick": false,
+   "slug": "20261229-smalls-jazz-club-lucas-pino",
+   "status": "scheduled",
+   "time": "21:00",
+   "time_tbd": false,
+   "title": "Lucas Pino Nonet",
+   "venue": {
+    "borough": "Manhattan",
+    "name": "Smalls Jazz Club",
+    "neighborhood": "Greenwich Village",
+    "slug": "smalls-jazz-club"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "The Birdland Latin Jazz Orchestra",
+     "role": "headliner",
+     "slug": "birdland-latin-jazz-orchestra"
+    },
+    {
+     "name": "David DeJesus",
+     "role": "support",
+     "slug": "david-dejesus"
+    }
+   ],
+   "date": "2027-01-03",
+   "doors": "19:30",
+   "free": false,
+   "ics": "ics/e/20270103-birdland-birdland-latin-jazz-orchestra.ics",
+   "id": "20270103-birdland-birdland-latin-jazz-orchestra",
+   "info_url": "https://birdlandjazz.com/tm-event/the-birdland-latin-jazz-orchestra-20",
+   "note": "Birdland's own Latin big band, with David DeJesus.",
+   "order": 14,
+   "owner_pick": false,
+   "slug": "20270103-birdland-birdland-latin-jazz-orchestra",
+   "status": "scheduled",
+   "time": "20:30",
+   "time_tbd": false,
+   "title": "The Birdland Latin Jazz Orchestra",
+   "venue": {
+    "borough": "Manhattan",
+    "name": "Birdland",
+    "neighborhood": "Midtown",
+    "slug": "birdland"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Chris Potter",
+     "role": "headliner",
+     "slug": "chris-potter"
+    },
+    {
+     "name": "Craig Taborn",
+     "role": "support",
+     "slug": "craig-taborn"
+    },
+    {
+     "name": "Scott Colley",
+     "role": "support",
+     "slug": "scott-colley"
+    },
+    {
+     "name": "Marcus Gilmore",
+     "role": "support",
+     "slug": "marcus-gilmore"
+    }
+   ],
+   "date": "2026-12-31",
+   "free": false,
+   "ics": "ics/e/20261231-village-vanguard-chris-potter.ics",
+   "id": "20261231-village-vanguard-chris-potter",
+   "info_url": "https://vv.squadup.com/artists/nye-2027-chris-potter-quartet",
+   "note": "Craig Taborn, Scott Colley and Marcus Gilmore: Potter's working quartet, two sets at the Vanguard.",
+   "order": 15,
+   "owner_pick": false,
+   "slug": "20261231-village-vanguard-chris-potter",
+   "status": "scheduled",
+   "ticket_url": "https://vv.squadup.com/artists/nye-2027-chris-potter-quartet",
+   "time": "21:00",
+   "time_tbd": false,
+   "title": "NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM",
+   "venue": {
+    "borough": "Manhattan",
+    "name": "Village Vanguard",
+    "neighborhood": "West Village",
+    "slug": "village-vanguard"
+   },
+   "week_id": "2026-w53"
+  }
+ ],
+ "previous": [],
+ "schema": "cemoverse-public/1",
+ "week": {
+  "days": {
+   "2026-12-29": {
+    "by": "cemoverse",
+    "text": "Balkan brass in Park Slope or a nine-piece at Smalls. Same start, two boroughs."
+   },
+   "2026-12-30": {
+    "by": "cemoverse",
+    "text": "Forró at Bar LunÀtico, then Juliana Huxtable's SHOCK VALUE at H0L0 until morning."
+   },
+   "2026-12-31": {
+    "by": "cemoverse",
+    "text": "Cumbia at Barbès, Gnawa at Bar LunÀtico, punk at TV Eye, Chris Potter at the Vanguard, or a club weekend that starts tonight."
+   },
+   "2027-01-03": {
+    "by": "cemoverse",
+    "text": "Kush Abadey's quintet in a small room or Birdland's Latin big band."
+   }
+  },
+  "ends": "2027-01-03",
+  "id": "2026-w53",
+  "label": "December 28, 2026–January 3, 2027",
+  "lede": "A short week that leans into New Year's Eve: Saha Gnawa at Bar LunÀtico, Los Cumpleaños at Barbès, Kid Congo Powers and Mick Collins at TV Eye, and Nowadays running nonstop into Sunday.",
+  "order": [
+   "20261231-barbes-los-cumpleanos",
+   "20261231-bar-lunatico-saha-gnawa",
+   "20261231-tv-eye-wolfmanhattan-project",
+   "20261228-barbes-b-e-l",
+   "20261231-nowadays-nowadays",
+   "20261231-signal-signal-nye-weekender",
+   "20261230-bar-lunatico-earbones",
+   "20261229-barbes-slavic-soul-party",
+   "20261230-h0l0-shock-value",
+   "20270102-close-up-kush-abadey",
+   "20270103-close-up-kush-abadey",
+   "20261231-babys-all-right-silk-node-whop-nye",
+   "20261229-smalls-jazz-club-lucas-pino",
+   "20270103-birdland-birdland-latin-jazz-orchestra",
+   "20261231-village-vanguard-chris-potter"
+  ],
+  "owner_picks": [],
+  "starts": "2026-12-28"
+ }
+}

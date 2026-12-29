@@ -1,0 +1,14 @@
+{
+ "appearances": [
+  {
+   "date": "2027-01-03",
+   "event_id": "20270103-birdland-birdland-latin-jazz-orchestra",
+   "title": "The Birdland Latin Jazz Orchestra",
+   "venue": "Birdland"
+  }
+ ],
+ "name": "David DeJesus",
+ "related": [],
+ "schema": "cemoverse-public/1",
+ "slug": "david-dejesus"
+}
