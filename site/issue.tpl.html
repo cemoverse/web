@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="description" content="@@DESCRIPTION@@">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cemoverse">
+<meta property="og:title" content="@@TITLE@@">
+<meta property="og:description" content="@@DESCRIPTION@@">
+@@ROBOTS@@
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Mono:wght@400&display=swap">
+<style>
+/* ===== tokens (mirrors grain-v3-tokens.md) ===== */
+:root{
+  --f-text:"Bricolage Grotesque",Arial,sans-serif;
+  --f-mono:"DM Mono","Courier New",monospace;
+  --b:.9375rem;
+  --t--1:calc(var(--b) / 1.2);
+  --t-0:var(--b);
+  --t-1:calc(var(--b) * 1.2);
+  --t-2:calc(var(--b) * 1.44);
+  --t-3:calc(var(--b) * 1.728);
+  --t-display:min(calc(var(--b) * 2.488), 2.4rem);
+  --lh-tight:1.15; --lh-text:1.5; --lh-prose:1.55;
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.25rem; --s-6:1.5rem; --s-7:2rem; --s-8:3rem; --s-9:4rem;
+  --r:0;
+  --m-fast:120ms; --m-sheet:240ms; --m-breath:10s;
+  --focus-w:3px; --focus-o:2px;
+  --rule-heavy:3px;
+  --tap:2.75rem;
+  --mk-s:.75rem; --mk-m:1.25rem;
+  --measure:68ch; --page:70rem; --gutter:1rem;
+  /* set per issue from the data; these are only defaults */
+  --c-ink-a:#0078BF; --c-ink-b:#FF48B0; --c-ink-a-text:#0068A6; --c-ink-b-text:#C40070;
+}
+[data-theme="light"]{
+  --c-bg:#EEF0F1; --c-surface:#E2E5E7; --c-ink:#141517; --c-ink-2:#4A4E53; --c-rule:#BAC0C5;
+  --c-focus:#141517; --c-blend:multiply; --c-scrim:rgba(20,21,23,.5);
+}
+[data-theme="dark"]{
+  --c-bg:#0D0D0E; --c-surface:#19191B; --c-ink:#ECEDEE; --c-ink-2:#A6A9AD; --c-rule:#2E2F32;
+  --c-focus:#ECEDEE; --c-blend:screen; --c-scrim:rgba(0,0,0,.6);
+  --c-ink-a-text:#0088D9; --c-ink-b-text:#FF4AB1;
+}
+@media (min-width:40rem){:root{--b:1rem; --gutter:2.5rem}}
+
+/* ===== base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--jump-h, 5.75rem) + var(--s-2))}
+body{margin:0;background:var(--c-bg);color:var(--c-ink);font:400 var(--t-0)/var(--lh-text) var(--f-text);font-optical-sizing:auto;overflow-x:hidden;overflow-wrap:break-word}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:var(--c-ink-a-text)}
+a:hover{text-decoration-color:var(--c-ink-b-text)}
+button{border-radius:var(--r)}
+img,canvas,svg{display:block;max-width:100%}
+:focus-visible{outline:var(--focus-w) solid var(--c-focus);outline-offset:var(--focus-o)}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--s-3);top:-4rem;z-index:20;background:var(--c-ink);color:var(--c-bg);padding:var(--s-2) var(--s-3)}
+.skip:focus{top:var(--s-3)}
+.wrap{max-width:var(--page);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.ia{fill:var(--c-ink-a)}
+.ib{fill:var(--c-ink-b);mix-blend-mode:var(--c-blend)}
+.sa{stroke:var(--c-ink-a)} .sb{stroke:var(--c-ink-b);mix-blend-mode:var(--c-blend)}
+.ink-b-key .ib{stroke:var(--c-ink-a);stroke-width:1px;vector-effect:non-scaling-stroke}
+.noscript{padding:var(--s-4)}
+
+/* ===== masthead ===== */
+.mast{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);padding-top:var(--s-3);padding-bottom:var(--s-3);border-bottom:2px solid var(--c-ink)}
+.brand{font:600 var(--t-1)/1 var(--f-text);letter-spacing:-.01em;text-decoration:none}
+.mast-sub{margin:0;flex:1 1 12rem;font-size:var(--t--1);color:var(--c-ink-2)}
+.theme{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink);background:none;border:2px solid var(--c-ink);min-height:var(--tap);padding:0 var(--s-3);display:inline-flex;gap:var(--s-2);align-items:center;cursor:pointer}
+.theme-box{width:var(--mk-s);height:var(--mk-s);border:2px solid currentColor}
+.theme[aria-pressed="true"] .theme-box{background:var(--c-ink-b)}
+
+/* ===== cover: the one display moment ===== */
+.cover{display:grid;gap:var(--s-6);padding-top:var(--s-6);padding-bottom:var(--s-7)}
+.print{margin:0}
+.print canvas{width:100%;aspect-ratio:2/1;height:auto;background:var(--c-surface);border:2px solid var(--c-ink)}
+.print-reg{display:flex;margin-top:var(--s-2)}
+.reg{position:relative;flex:none;width:var(--mk-s);height:var(--mk-s)}
+.reg svg{position:absolute;inset:0;width:var(--mk-s);height:var(--mk-s);fill:none;stroke-width:1.5}
+.issue{margin:0;font:700 var(--t-display)/1 var(--f-text);letter-spacing:-.02em}
+.issue-n{position:relative;display:inline-block;color:var(--c-ink-a-text)}
+.issue-dates{margin:var(--s-2) 0 0;font:600 var(--t-2)/1.2 var(--f-text)}
+.issue-count{margin:var(--s-2) 0 0;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.lede{margin:var(--s-5) 0 0;max-width:var(--measure)}
+.lede p{margin:0}
+.lede-t{font:400 var(--t-1)/1.45 var(--f-text)}
+.byline{margin-top:var(--s-1)!important;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.cal{margin:var(--s-5) 0 0;display:grid;gap:var(--s-2);justify-items:start}
+.btn{display:inline-flex;align-items:center;gap:var(--s-2);min-height:var(--tap);padding:0 var(--s-4);background:var(--c-ink);color:var(--c-bg);border:2px solid var(--c-ink);font:600 var(--t-0)/1.1 var(--f-text);text-decoration:none;transition:background-color var(--m-fast),color var(--m-fast)}
+.btn:hover{background:var(--c-bg);color:var(--c-ink)}
+.cal-note{font-size:var(--t--1);color:var(--c-ink-2);max-width:28rem}
+
+/* ===== day jump ===== */
+.dayjump{position:sticky;top:0;z-index:5;background:var(--c-bg);border-bottom:2px solid var(--c-ink)}
+.dayjump ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.dj a,.dj>span{display:grid;justify-items:center;padding:var(--s-2) 0;min-height:3.25rem;text-decoration:none;line-height:1.15}
+.dj-d{font-size:var(--t--1)}
+.dj-n{font:600 var(--t-1)/1 var(--f-text)}
+.dj-c{font:400 var(--t--1)/1.2 var(--f-mono);color:var(--c-ink-2)}
+.dj.is-empty,.dj.is-past{color:var(--c-ink-2)}
+.dj.is-today{background:var(--c-surface)}
+.dj.is-today .dj-n{text-decoration:underline;text-decoration-color:var(--c-ink-b);text-decoration-thickness:var(--rule-heavy);text-underline-offset:.15em}
+.ink-b-key .dj.is-today .dj-n{text-decoration-color:var(--c-ink-a)}
+.dj a:hover{background:var(--c-surface)}
+.dj-next{margin:0;padding:var(--s-2) 0;font-size:var(--t--1);border-top:1px solid var(--c-rule)}
+
+/* ===== sections ===== */
+.sec{padding-top:var(--s-8)}
+.sec-h{display:flex;align-items:center;gap:var(--s-2);margin:0;padding-top:var(--s-3);border-top:2px solid var(--c-ink);font:600 var(--t-2)/var(--lh-tight) var(--f-text);letter-spacing:-.01em}
+.mark{width:var(--mk-m);height:calc(var(--mk-m) * .8);flex:none}
+.sec-sub{margin:var(--s-2) 0 0;max-width:var(--measure);color:var(--c-ink-2)}
+.brk{display:block;height:1.5rem;margin-top:var(--s-8);overflow:hidden}
+.brk svg{width:100%;height:1.5rem}
+.stamp{width:var(--mk-m);height:var(--mk-m);flex:none;fill:var(--c-ink-a);mix-blend-mode:var(--c-blend)}
+.empty{margin:var(--s-3) 0 0;max-width:var(--measure);font:400 var(--t-1)/1.4 var(--f-text)}
+
+/* ===== the week ===== */
+.day{margin-top:var(--s-7)}
+.day-h{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);margin:0;font:600 var(--t-2)/1.1 var(--f-text)}
+.day-mark{width:var(--mk-m);height:auto;aspect-ratio:3/2;flex:none}
+.day-date{font-weight:400;color:var(--c-ink-2)}
+.day-today{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-bg);background:var(--c-ink);padding:var(--s-1) var(--s-2)}
+.day-note{margin:var(--s-2) 0 0;max-width:var(--measure);color:var(--c-ink-2);line-height:var(--lh-prose)}
+.day-none{margin:var(--s-2) 0 0;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.earlier{margin-top:var(--s-7);border-top:1px solid var(--c-rule);border-bottom:1px solid var(--c-rule)}
+.earlier>summary{display:flex;align-items:center;gap:var(--s-2);min-height:var(--tap);cursor:pointer;font:600 var(--t-0)/1.2 var(--f-text)}
+.earlier-n{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink-2)}
+.earlier[open]{padding-bottom:var(--s-5)}
+.earlier .day:first-of-type{margin-top:var(--s-3)}
+.rows{list-style:none;margin:var(--s-3) 0 0;padding:0;border-top:1px solid var(--c-ink)}
+.row{display:grid;grid-template-columns:3.75rem minmax(0,1fr);grid-template-areas:"t m" ". w" ". a" "e e";column-gap:var(--s-3);padding:var(--s-4) 0;border-bottom:1px solid var(--c-rule)}
+.r-time{grid-area:t;display:flex;flex-direction:column;font:400 var(--t-0)/1.3 var(--f-mono)}
+.r-day{font:400 var(--t--1)/1.3 var(--f-mono);margin-bottom:var(--s-1)}
+.r-doors,.r-tba{font:400 var(--t--1)/1.3 var(--f-mono);color:var(--c-ink-2)}
+.r-main{grid-area:m;min-width:0}
+.r-main p{margin:0}
+.r-series{margin-bottom:var(--s-1)!important;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.r-artists{font:600 var(--t-1)/1.25 var(--f-text)}
+.artist{text-decoration:none}
+.artist:hover{text-decoration:underline;text-decoration-color:var(--c-ink-b-text)}
+.r-support{display:block;margin-top:var(--s-1);font:400 var(--t-0)/1.4 var(--f-text);color:var(--c-ink-2)}
+.r-support .artist{color:var(--c-ink);display:inline-block;max-width:100%;padding-block:calc((var(--tap) - 1.4em) / 2);margin-block:calc((var(--tap) - 1.4em) / -2)}
+.r-where{margin-top:var(--s-1)!important}
+.r-venue{font-weight:600}
+.r-why{grid-area:w;margin:var(--s-3) 0 0;max-width:var(--measure);line-height:var(--lh-prose)}
+.r-why .rest{color:var(--c-ink-2)}
+.pick{display:inline-flex;align-items:center;gap:var(--s-1);margin-right:var(--s-2);font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink-a-text);vertical-align:.05em}
+.r-actions{grid-area:a;display:flex;flex-wrap:wrap;gap:0 var(--s-4);align-items:center;margin-top:var(--s-2)}
+.listen{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink);background:none;border:0;padding:0;min-height:var(--tap);display:inline-flex;gap:var(--s-2);align-items:center;cursor:pointer;text-decoration:underline;text-decoration-color:var(--c-ink-a-text);text-decoration-thickness:2px;text-underline-offset:.2em}
+.listen:hover{text-decoration-color:var(--c-ink-b-text)}
+.tri{width:0;height:0;border-style:solid;border-width:.3rem 0 .3rem .5rem;border-color:transparent transparent transparent currentColor}
+.listen[aria-expanded="true"] .tri{border-width:0;width:.5rem;height:.6rem;border-left:.18rem solid currentColor;border-right:.18rem solid currentColor}
+.out{font-size:var(--t--1);min-height:var(--tap);display:inline-flex;align-items:center}
+.embed{grid-area:e;margin-top:var(--s-3)}
+.embed-frame{border:2px dashed var(--c-ink);padding:var(--s-4);font-size:var(--t--1)}
+.embed-frame p{margin:0}
+details.more{display:inline}
+details.more summary{display:inline-block;cursor:pointer;padding-block:calc((var(--tap) - 1.4em) / 2);margin-block:calc((var(--tap) - 1.4em) / -2)}
+.cal-add{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink-2);background:none;border:0;padding:var(--s-2) 0;min-height:var(--tap);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.2em}
+.cal-add:hover,.cal-add:focus-visible{color:var(--c-ink);text-decoration-color:var(--c-ink-a-text)}
+.cal-add.is-done{color:var(--c-ink-2);text-decoration:none}
+
+/* ===== albums ===== */
+#albums-list{list-style:none;margin:var(--s-5) 0 0;padding:0;border-top:1px solid var(--c-ink)}
+.al{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2);padding:var(--s-5) 0;border-bottom:1px solid var(--c-rule)}
+.al-side{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-3);align-items:center}
+.al-meta,.al-hint{margin:0;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.al-hint{font-family:var(--f-text)}
+.al-body p{margin:0}
+.al-h{margin:0;font:600 var(--t-2)/1.2 var(--f-text);letter-spacing:-.01em}
+.al-artist{display:block;font:400 var(--t-0)/1.3 var(--f-text);letter-spacing:0}
+.al-cue{margin-top:var(--s-2)!important;max-width:var(--measure);line-height:var(--lh-prose)}
+.al-via{margin-top:var(--s-1)!important;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.al-rooms{margin-top:var(--s-3)!important;display:flex;gap:var(--s-2);align-items:baseline;padding:var(--s-2) var(--s-3);background:var(--c-surface);max-width:var(--measure)}
+.arrow{width:var(--mk-m);height:var(--mk-s);flex:none;align-self:center}
+.al-rooms-k{font-weight:600}
+.al-links{margin-top:var(--s-3)!important;font-weight:600}
+/* duotone: an SVG gradient map in this week's inks, plus a faint ink-B pass that drifts under 1px */
+.al-art{display:block;padding:0;border:0;background:none;cursor:pointer;width:5.5rem;flex:none}
+.al-art .duo{position:relative;display:block;aspect-ratio:1;background:var(--c-surface);overflow:hidden}
+.al-art img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--duo, grayscale(1))}
+.al-art .duo::after{content:"";position:absolute;inset:0;background:var(--art) center/cover no-repeat;filter:var(--duo-b, grayscale(1));mix-blend-mode:var(--c-blend);opacity:.3;pointer-events:none;will-change:transform;animation:duo-breath var(--m-breath) ease-in-out var(--ph, 0s) infinite alternate;animation-play-state:paused}
+.al-art.is-live .duo::after{animation-play-state:running}
+.al-art .duo::after{translate:var(--tilt-x, 0px) var(--tilt-y, 0px);transition:translate .4s ease-out}
+@keyframes duo-breath{0%{transform:translate(-.5px,.4px)}50%{transform:translate(.4px,-.6px)}100%{transform:translate(.7px,.3px)}}
+.al-art[aria-pressed="true"] img{filter:none}
+.al-art[aria-pressed="true"] .duo::after{display:none}
+
+/* ===== archive ===== */
+#archive-list{list-style:none;margin:var(--s-5) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5) var(--s-4)}
+.ar figure{margin:0}
+.ar a{display:block;text-decoration:none}
+.ar canvas{width:100%;aspect-ratio:4/3;height:auto;border:2px solid var(--c-ink);background:var(--c-surface)}
+.ar figcaption{display:grid;gap:var(--s-1);padding-top:var(--s-2);line-height:1.3}
+.ar-l{font:600 var(--t-0)/1.2 var(--f-text)}
+.ar-d{font:400 var(--t--1)/1.3 var(--f-mono)}
+.ar-s{font-size:var(--t--1);color:var(--c-ink-2)}
+
+/* ===== optional modules: each renders only when its data is present ===== */
+/* find me at this show: a note on the counter, after the cover */
+.meet{padding-bottom:var(--s-7)}
+.meet-in{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s-3);max-width:var(--measure);padding:var(--s-4);background:var(--c-surface);border-top:1px solid var(--c-ink)}
+.meet .day-mark{margin-top:.2em}
+.meet-k{margin:0;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.meet-show{margin:var(--s-1) 0 0;font:600 var(--t-1)/1.25 var(--f-text)}
+.meet-show a{display:inline-block;text-decoration:none;padding-block:calc((var(--tap) - 1.25em) / 2);margin-block:calc((var(--tap) - 1.25em) / -2)}
+.meet-show a:hover{text-decoration:underline;text-decoration-color:var(--c-ink-b-text)}
+.meet-note{margin:var(--s-2) 0 0;line-height:var(--lh-prose)}
+.meet-act{margin:var(--s-1) 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-4)}
+.meet-sig{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink-2)}
+.r-meet,.r-moved{display:flex;gap:var(--s-2);align-items:baseline;margin-top:var(--s-1)!important;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.r-meet svg{width:var(--mk-s);height:auto;aspect-ratio:3/2;flex:none;align-self:center}
+/* moved up: one quiet line, never a badge */
+.cr-moved{margin:var(--s-2) 0 0;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+/* guides: a short list between the albums and Previous transmissions */
+.guides ul{list-style:none;margin:var(--s-5) 0 0;padding:0;max-width:var(--measure);border-top:1px solid var(--c-ink)}
+.guides li{border-bottom:1px solid var(--c-rule)}
+.guides a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--s-3);min-height:var(--tap);padding:var(--s-2) 0;text-decoration:none}
+.guides a:hover .g-t{text-decoration:underline;text-decoration-color:var(--c-ink-b-text)}
+.g-t{font-weight:600}
+.g-d{font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+
+/* ===== colophon ===== */
+.colophon{padding-top:var(--s-8);padding-bottom:var(--s-9)}
+#colophon-body{margin-top:var(--s-4);font-size:var(--t--1)}
+.col-block h3{margin:0 0 var(--s-2);font:600 var(--t-0)/1.3 var(--f-text)}
+.col-block p{margin:0 0 var(--s-2);max-width:var(--measure)}
+
+/* ===== credits sheet ===== */
+dialog.sheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:90dvh;background:var(--c-bg);color:var(--c-ink);border-top:var(--rule-heavy) solid var(--c-ink);overflow:hidden}
+dialog.sheet::backdrop{background:var(--c-scrim)}
+dialog.sheet[open]{animation:sheet-up var(--m-sheet) ease-out}
+@keyframes sheet-up{from{transform:translateY(1.5rem);opacity:0}}
+@keyframes sheet-in{from{transform:translateX(1.5rem);opacity:0}}
+.sheet-in{overflow-y:auto;max-height:90dvh;padding:0 var(--gutter) var(--s-8)}
+.sheet-bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);padding:var(--s-2) 0;background:var(--c-bg);border-bottom:1px solid var(--c-rule)}
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-2);list-style:none;margin:0;padding:0;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+.crumbs button{font:inherit;color:var(--c-ink);background:none;border:0;padding:0;min-height:var(--tap);cursor:pointer;text-decoration:underline;text-decoration-color:var(--c-ink-a-text);text-decoration-thickness:2px;text-underline-offset:.18em}
+.crumbs [aria-current]{color:var(--c-ink)}
+.close{flex:none;font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink);background:none;border:2px solid var(--c-ink);min-height:var(--tap);padding:0 var(--s-3);cursor:pointer}
+.close-foot{display:block;width:100%;margin-top:var(--s-7)}
+.sheet-art{margin-top:var(--s-4)}
+.sheet-art canvas{width:100%;height:5rem;border:2px solid var(--c-ink);background:var(--c-surface)}
+.sheet-k{margin:var(--s-4) 0 0;font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink-2)}
+#cr-name{margin:var(--s-1) 0 0;font:600 var(--t-3)/1.1 var(--f-text);letter-spacing:-.01em}
+.cr-sec h3{margin:var(--s-6) 0 0;padding-bottom:var(--s-2);border-bottom:1px solid var(--c-ink);font:600 var(--t-0)/1.3 var(--f-text)}
+.cr-list{list-style:none;margin:0;padding:0}
+.cr-list li{padding:var(--s-2) 0;border-bottom:1px solid var(--c-rule)}
+.cr-list p{margin:var(--s-1) 0 0;max-width:var(--measure);line-height:var(--lh-prose)}
+.apps li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:var(--s-3)}
+.apps .d{font:400 var(--t--1)/1.6 var(--f-mono);color:var(--c-ink-2)}
+.apps .v{display:block;color:var(--c-ink-2);font-size:var(--t--1)}
+.rel{list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;gap:var(--s-2)}
+.relcard{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--c-surface);border:2px solid var(--c-surface);padding:var(--s-3) var(--s-4);cursor:pointer;transition:border-color var(--m-fast)}
+.relcard:hover{border-color:var(--c-ink)}
+.rel-name{display:block;font:600 var(--t-1)/1.2 var(--f-text)}
+.rel-last{display:block;margin-top:var(--s-1);font-size:var(--t--1);color:var(--c-ink-2)}
+
+/* ===== phones: a little riso looseness ===== */
+@media (max-width:39.99rem){
+  .dj-cw{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .issue-n::after{content:attr(data-n);content:attr(data-n) / "";position:absolute;left:.05em;top:.03em;color:var(--c-ink-b);mix-blend-mode:var(--c-blend);pointer-events:none}
+  .print canvas{transform:rotate(-.6deg)}
+  .reg .reg-b{transform:translate(2px,-1.5px)}
+  .stamp{transform:rotate(-9deg)}
+  .day-mark .ib{transform:translate(2px,1px)}
+  /* phone order: cover, cover meta, tonight line and day jump, lede, meetup, then the rest */
+  #issue{display:flex;flex-direction:column}
+  #issue>.cover,#issue .cover-meta{display:contents}
+  #issue .print{order:1;padding:var(--s-6) var(--gutter) 0}
+  #issue .cover-head{order:2;padding:var(--s-5) var(--gutter) var(--s-5)}
+  #issue>.dayjump{order:3}
+  #issue .lede{order:4;margin:0;padding:var(--s-5) var(--gutter) 0}
+  #issue .cal{order:4;margin:0;padding:var(--s-5) var(--gutter) 0}
+  #issue>.meet{order:5;padding-top:var(--s-6)}
+  #issue>.wrap{order:6;width:100%}
+}
+
+/* ===== 640px and up: calm, well-ordered grid ===== */
+@media (min-width:40rem){
+  .brk{display:none}
+  .cover{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-8);padding-top:var(--s-8);padding-bottom:var(--s-8);align-items:start}
+  .print canvas{aspect-ratio:4/3}
+  .sec{padding-top:var(--s-9)}
+  .row{grid-template-columns:5.5rem minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"t m w" ". a w" "e e e";column-gap:var(--s-6)}
+  .r-why{margin-top:0}
+  .embed{grid-column:2 / -1}
+  .al{grid-template-columns:11rem minmax(0,1fr);column-gap:var(--s-6)}
+  .al-side{flex-direction:column;align-items:flex-start}
+  .al-art{width:8rem}
+  #archive-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6)}
+  dialog.sheet{margin:0 0 0 auto;width:min(34rem,100vw);height:100dvh;max-height:100dvh;border-top:0;border-left:2px solid var(--c-ink)}
+  dialog.sheet[open]{animation-name:sheet-in}
+  .sheet-in{height:100%;max-height:100dvh;padding:0 var(--s-7) var(--s-8)}
+  .sheet-art canvas{height:6rem}
+  .close-foot{display:none}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ===== instagram link (mast + colophon) ===== */
+.ig{font:400 var(--t--1)/1 var(--f-mono);color:var(--c-ink-2);text-decoration:underline;text-decoration-color:var(--c-ink-a-text);text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:2.75rem}
+.ig:hover,.ig:focus-visible{color:var(--c-ink)}
+.mast .ig{margin-left:auto;margin-right:var(--s-4)}
+</style>
+</head>
+<body>
+<a class="skip" href="#week">Skip to the week</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5l2.9 7.1 7.6.6-5.8 4.9 1.8 7.5L12 17.6l-6.5 4 1.8-7.5-5.8-4.9 7.6-.6z"/></symbol>
+  <defs id="duo-defs"></defs>
+</svg>
+<header class="mast wrap" id="top">
+  <a class="brand" href="#top">Cemoverse</a>
+  <p class="mast-sub">NYC live music, one issue a week</p>
+  <a class="ig" id="ig-mast" href="https://www.instagram.com/cemoverse.xyz/" rel="noopener" target="_blank">Instagram</a>
+  <button type="button" id="theme-toggle" class="theme" aria-pressed="false"><span class="theme-box" aria-hidden="true"></span>Dark mode</button>
+</header>
+
+<main id="issue">
+  <section class="cover wrap" aria-labelledby="issue-title">
+    <div class="print">
+      <canvas id="cover-canvas" aria-hidden="true"></canvas>
+      <div class="print-reg" aria-hidden="true">
+        <span class="reg">
+          <svg viewBox="0 0 16 16" class="reg-a"><circle class="sa" cx="8" cy="8" r="4.5"/><path class="sa" d="M8 0v16M0 8h16"/></svg>
+          <svg viewBox="0 0 16 16" class="reg-b"><circle class="sb" cx="8" cy="8" r="4.5"/><path class="sb" d="M8 0v16M0 8h16"/></svg>
+        </span>
+      </div>
+    </div>
+    <div class="cover-meta">
+      <div class="cover-head">
+        <h1 id="issue-title" class="issue">Week <span class="issue-n" id="issue-num" data-n="@@WEEK_NO@@">@@WEEK_NO@@</span></h1>
+        <p class="issue-dates" id="issue-dates">@@WEEK_LABEL@@</p>
+        <p class="issue-count" id="issue-count"></p>
+      </div>
+      <div class="lede"><p class="lede-t" id="lede"></p><p class="byline">Cemoverse</p></div>
+      <!--@@picks{@@--><p class="cal" id="cal"><a class="btn" id="cal-link" href="@@ROOT@@ics/picks.ics">Add&nbsp;<span aria-hidden="true">★</span><span class="vh">starred</span>&nbsp;picks to my calendar</a><span class="cal-note">One subscription. New ★ picks appear on their own each week.</span></p><!--@@}picks@@-->
+    </div>
+  </section>
+
+<!--@@meetup{@@-->
+  <aside class="meet wrap" id="meetup" aria-labelledby="meet-h" hidden></aside>
+<!--@@}meetup@@-->
+
+  <nav class="dayjump" aria-label="Jump to a day"><div class="wrap" id="dayjump"></div></nav>
+
+  <div class="wrap">
+<!--@@picks{@@-->
+    <div class="brk" aria-hidden="true"></div>
+    <section class="sec" id="picks" aria-labelledby="picks-h">
+      <h2 id="picks-h" class="sec-h"><svg class="stamp" aria-hidden="true"><use href="#i-star"/></svg> Cem’s picks</h2>
+      <div id="picks-body"></div>
+    </section>
+<!--@@}picks@@-->
+
+    <div class="brk" aria-hidden="true"></div>
+    <section class="sec" id="week" aria-labelledby="week-h" tabindex="-1">
+      <h2 id="week-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> This week</h2>
+      <p class="sec-sub" id="week-meta"></p>
+      <div id="week-days"></div>
+    </section>
+
+<!--@@albums{@@-->
+    <div class="brk" aria-hidden="true"></div>
+    <section class="sec" id="albums" aria-labelledby="albums-h">
+      <h2 id="albums-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> Albums of the week</h2>
+      <p class="sec-sub" id="albums-meta"></p>
+      <ol id="albums-list"></ol>
+    </section>
+<!--@@}albums@@-->
+
+<!--@@guides{@@-->
+    <div class="brk" aria-hidden="true"></div>
+    <section class="sec guides" id="guides" aria-labelledby="guides-h">
+      <h2 id="guides-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> Guides</h2>
+      <ul id="guides-list"></ul>
+    </section>
+<!--@@}guides@@-->
+
+<!--@@archive{@@-->
+    <div class="brk" aria-hidden="true"></div>
+    <section class="sec" id="archive" aria-labelledby="archive-h">
+      <h2 id="archive-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> Previous transmissions</h2>
+      <p class="sec-sub">Every week stays up.</p>
+      <ol id="archive-list"></ol>
+      <p class="sec-sub"><a href="@@ROOT@@archive/">All issues</a></p>
+    </section>
+<!--@@}archive@@-->
+
+    <footer class="colophon" id="colophon" aria-labelledby="colophon-h">
+      <h2 id="colophon-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> Colophon</h2>
+      <div id="colophon-body"></div>
+    </footer>
+  </div>
+</main>
+
+<p class="vh" id="cal-live" aria-live="polite"></p>
+
+<dialog id="credits" class="sheet" aria-labelledby="cr-name">
+  <div class="sheet-in">
+    <div class="sheet-bar">
+      <nav class="crumbs" aria-label="Your trail" id="crumbs"></nav>
+      <button type="button" class="close" id="sheet-close">Close</button>
+    </div>
+    <div class="sheet-art"><canvas id="artist-canvas" aria-hidden="true"></canvas></div>
+    <p class="sheet-k">Credits</p>
+    <h2 id="cr-name" tabindex="-1"></h2>
+    <p class="cr-moved" id="cr-moved" hidden></p>
+    <div id="cr-body"></div>
+    <button type="button" class="close close-foot" id="sheet-close-foot">Close</button>
+  </div>
+</dialog>
+<noscript><p class="noscript">This issue needs JavaScript to load.</p></noscript>
+
+<script>
+window.CMV_DATA = /*@@DATA@@*/;
+</script>
+<script>
+(function () {
+  function hx(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
+  var FRAG = [
+    'precision mediump float;',
+    'uniform vec2 uRes;uniform float uTime;uniform float uSeed;uniform float uMis;uniform vec3 uPtr;uniform vec2 uScr;uniform vec2 uTilt;',
+    'uniform vec4 uShows[16];uniform float uCount;uniform vec3 uA;uniform vec3 uB;uniform vec3 uBg;uniform float uDark;',
+    'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+    'float vn(vec2 p){vec2 i=floor(p);vec2 f=fract(p);vec2 u=f*f*(3.0-2.0*f);',
+    ' return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),u.x),mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),u.x),u.y);}',
+    'float fbm(vec2 p){float s=0.0;float a=0.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.07+vec2(3.1,7.7);a*=0.5;}return s;}',
+    'float dots(vec2 px,float ang,float cell,float dens){',
+    ' float c=cos(ang);float s=sin(ang);vec2 g=vec2(c*px.x-s*px.y,s*px.x+c*px.y)/cell;',
+    ' vec2 f=fract(g)-0.5;float r=sqrt(clamp(dens,0.0,0.72))*0.66;',
+    ' float aa=1.2/cell;return 1.0-smoothstep(r-aa,r+aa,length(f));}',
+    'void main(){',
+    ' vec2 px=gl_FragCoord.xy;vec2 uv=px/uRes;float asp=uRes.x/uRes.y;vec2 p=vec2(uv.x*asp,uv.y);',
+    ' float cell=max(5.0,min(uRes.x,uRes.y)/34.0);',
+    ' vec2 o=vec2(uSeed*41.0,uSeed*17.0);',
+    ' float da=fbm(p*2.2+o)*0.55-0.12;float db=fbm(p*1.7+o+9.0)*0.5-0.15;',
+    ' for(int i=0;i<16;i++){',
+    '  if(float(i)>=uCount) break;',
+    '  vec4 s=uShows[i];',
+    '  vec2 c=vec2((0.1+0.8*s.x)*asp,0.15+0.7*(1.0-s.y));',
+    '  vec2 d=p-c;float r=0.10+0.12*s.z+0.06*s.w;',
+    '  float b=exp(-dot(d,d)/(r*r));',
+    '  float late=smoothstep(0.35,0.65,s.y);',
+    '  da+=b*(1.0-late)*0.8+b*0.04;db+=b*late*0.8+b*0.04;',
+    ' }',
+    ' vec2 dp=p-uPtr.xy/uRes.y;float pr=exp(-dot(dp,dp)/0.02)*uPtr.z;',
+    ' vec2 push=dp/(length(dp)+0.02)*pr*cell*1.4;',
+    ' da+=pr*0.42;db+=pr*0.28;',
+    ' float br=0.035*sin(uTime*0.5+p.x*2.0+p.y*1.3);',
+    ' vec2 tilt=uTilt*cell*1.5;',
+    ' vec2 mis=vec2(cell*0.22,-cell*0.13)*(0.5+uSeed)*uMis+vec2(cell*0.55,-cell*0.35)*uScr.y+push*0.6+uTilt*cell*0.3;',
+    ' vec2 sa=vec2(0.0,uScr.x*cell*5.0)+tilt;vec2 sb=vec2(0.0,-uScr.x*cell*3.0)-tilt;',
+    ' float a=dots(px-push+mis+sa,0.2618,cell,da+br);',
+    ' float b=dots(px-push*0.7+sb,1.3090,cell*1.06,db-br);',
+    ' float grain=(h21(px*0.73+fract(uSeed)*50.0)-0.5)*0.06;',
+    ' vec3 onPaper=uBg*mix(vec3(1.0),uA,a*0.92)*mix(vec3(1.0),uB,b*0.92);',
+    ' vec3 onBlack=uBg+(1.0-uBg)*(1.0-(1.0-uA*a*0.85)*(1.0-uB*b*0.85));',
+    ' vec3 col=mix(onPaper,onBlack,uDark)+grain;',
+    ' gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);',
+    '}'
+  ].join('\n');
+
+  // Riso inks; tl/td are the type tints of each ink for light / dark paper.
+  var INKS = {"Blue": {"name": "Blue", "hex": "#0078BF", "tl": "#0068A6", "td": "#0088D9"}, "Fluorescent Pink": {"name": "Fluorescent Pink", "hex": "#FF48B0", "tl": "#C40070", "td": "#FF4AB1"}, "Teal": {"name": "Teal", "hex": "#00838A", "tl": "#006F75", "td": "#009199"}, "Orange": {"name": "Orange", "hex": "#FF6C2F", "tl": "#B83600", "td": "#FF6D30"}, "Federal Blue": {"name": "Federal Blue", "hex": "#3D5588", "tl": "#3D5588", "td": "#6984BC"}, "Sunflower": {"name": "Sunflower", "hex": "#FFB511", "tl": "#875D00", "td": "#FFB512"}, "Burgundy": {"name": "Burgundy", "hex": "#914E72", "tl": "#904E71", "td": "#B16F93"}, "Mint": {"name": "Mint", "hex": "#82D8D5", "tl": "#236F6C", "td": "#83D8D5"}, "Hunter Green": {"name": "Hunter Green", "hex": "#407060", "tl": "#3F6E5F", "td": "#528F7A"}, "Bright Red": {"name": "Bright Red", "hex": "#F15060", "tl": "#C91022", "td": "#F15060"}, "Purple": {"name": "Purple", "hex": "#765BA7", "tl": "#7257A3", "td": "#8F79B7"}, "Yellow": {"name": "Yellow", "hex": "#FFE800", "tl": "#706600", "td": "#FFE800"}, "Medium Blue": {"name": "Medium Blue", "hex": "#3255A4", "tl": "#3154A2", "td": "#5F81CE"}, "Fluorescent Orange": {"name": "Fluorescent Orange", "hex": "#FF7477", "tl": "#CC0004", "td": "#FF7578"}, "Lake": {"name": "Lake", "hex": "#235BA8", "tl": "#235BA8", "td": "#5C86BF"}, "Bubble Gum": {"name": "Bubble Gum", "hex": "#F984CA", "tl": "#934E77", "td": "#F984CA"}, "Aqua": {"name": "Aqua", "hex": "#5EC8E5", "tl": "#156C84", "td": "#5FC8E5"}, "Plum": {"name": "Plum", "hex": "#845991", "tl": "#7F558B", "td": "#9A77A5"}, "Kelly Green": {"name": "Kelly Green", "hex": "#67B346", "tl": "#40702C", "td": "#67B446"}, "Marine Red": {"name": "Marine Red", "hex": "#D2515E", "tl": "#BA303E", "td": "#D55B67"}, "Cornflower": {"name": "Cornflower", "hex": "#62A8E5", "tl": "#1C67A8", "td": "#64A9E5"}, "Moss": {"name": "Moss", "hex": "#68724D", "tl": "#5E6746", "td": "#7D895D"}, "Brown": {"name": "Brown", "hex": "#925F52", "tl": "#89594D", "td": "#AB7669"}, "Grape": {"name": "Grape", "hex": "#6C5D80", "tl": "#6C5D80", "td": "#8B7F9B"}, "Melon": {"name": "Melon", "hex": "#FFAE3B", "tl": "#875C1F", "td": "#FFAE3B"}, "Green": {"name": "Green", "hex": "#00A95C", "tl": "#00733E", "td": "#00AB5D"}, "Crimson": {"name": "Crimson", "hex": "#E45D50", "tl": "#A9453B", "td": "#E45D50"}, "Indigo": {"name": "Indigo", "hex": "#484D7A", "tl": "#484D7A", "td": "#7D81A1"}, "Turquoise": {"name": "Turquoise", "hex": "#00AA93", "tl": "#007262", "td": "#00AA93"}};
+  // 20 two-ink combos, rotated weekly: combo = (ISO week + 8) % 20, unless the week data fixes one (week.inks.combo, 0-19). Ink A is always the darker ink.
+  var COMBOS = [["Blue", "Fluorescent Pink"], ["Teal", "Orange"], ["Federal Blue", "Sunflower"], ["Burgundy", "Mint"], ["Hunter Green", "Bright Red"], ["Purple", "Yellow"], ["Medium Blue", "Fluorescent Orange"], ["Lake", "Bubble Gum"], ["Burgundy", "Aqua"], ["Plum", "Kelly Green"], ["Marine Red", "Cornflower"], ["Moss", "Fluorescent Pink"], ["Brown", "Aqua"], ["Grape", "Melon"], ["Blue", "Sunflower"], ["Purple", "Green"], ["Crimson", "Mint"], ["Brown", "Cornflower"], ["Federal Blue", "Kelly Green"], ["Indigo", "Turquoise"]];
+  var PAPER = { light: '#EEF0F1', dark: '#0D0D0E' };
+  var CUR = window.CMV_DATA.week, CUR_WEEK = +String(CUR.id).split('-w')[1];
+  function fixed(inks) { var c = inks && inks.combo; return typeof c === 'number' && c >= 0 && c < COMBOS.length ? Math.floor(c) : -1; }
+  var COMBO_PREVIEW = (function () { try { var m = /[?&]combo=(\d+)/.exec(location.search); return m ? (+m[1] - 1) % 20 : -1; } catch (e) { return -1; } })();
+  function comboIndex(week, archive, inks) {
+    if (COMBO_PREVIEW >= 0 && !archive) return COMBO_PREVIEW;
+    var f = fixed(archive ? inks : CUR.inks); if (f >= 0) return f;
+    return (((week || CUR_WEEK) + 8) % 20 + 20) % 20;
+  }
+  function pick(mix) {
+    var w = mix && mix.week; var c = COMBOS[comboIndex(w, w && w !== CUR_WEEK, mix && mix.inks)];
+    return [INKS[c[0]], INKS[c[1]]];
+  }
+  function lum(h) {
+    return hx(h).map(function (c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); })
+      .reduce(function (s, c, i) { return s + c * [0.2126, 0.7152, 0.0722][i]; }, 0);
+  }
+  function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function palette(theme, mix) {
+    var k = pick(mix), d = theme === 'dark';
+    return { bg: hx(d ? PAPER.dark : PAPER.light), a: hx(k[0].hex), b: hx(k[1].hex), dark: d ? 1 : 0, inks: k };
+  }
+  function cssVars(theme, u) {
+    var k = pick(u.mix), d = theme === 'dark';
+    return { '--c-ink-a': k[0].hex, '--c-ink-b': k[1].hex, '--c-ink-a-text': d ? k[0].td : k[0].tl, '--c-ink-b-text': d ? k[1].td : k[1].tl };
+  }
+  function css(c, a) { return 'rgba(' + c.map(function (v) { return Math.round(v * 255); }).join(',') + ',' + a + ')'; }
+  function fallback2D(ctx, w, h, u) {
+    var p = u.pal, dark = p.dark > 0.5, asp = w / h, cell = Math.max(5, Math.min(w, h) / 34), mis = u.mis == null ? 1 : u.mis;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = css(p.bg, 1); ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+    function dens(x, y, late) {
+      var v = 0.12 + 0.18 * Math.sin((x * 3 + u.seed * 9) * 1.7) * Math.cos((y * 2 + u.seed * 5) * 1.3);
+      u.shows.forEach(function (s) {
+        var cx = (0.1 + 0.8 * s[0]) * asp, cy = 0.15 + 0.7 * (1 - s[1]), dx = x * asp - cx, dy = y - cy;
+        var r = 0.10 + 0.12 * s[2] + 0.06 * s[3], b = Math.exp(-(dx * dx + dy * dy) / (r * r));
+        var lt = s[1] > 0.5 ? 1 : 0;
+        v += b * (late ? lt : 1 - lt) * 0.8 + b * 0.04;
+      });
+      return Math.min(0.72, Math.max(0, v));
+    }
+    [[p.a, 0.2618, 0, cell * 0.22 * (0.5 + u.seed) * mis], [p.b, 1.309, 1, 0]].forEach(function (L) {
+      var ang = L[1], c = Math.cos(ang), s = Math.sin(ang), cs = L[2] ? cell * 1.06 : cell;
+      ctx.fillStyle = css(L[0], dark ? 0.85 : 0.92);
+      var R = Math.hypot(w, h) / cs + 2;
+      for (var i = -R; i < R; i++) for (var j = -R; j < R; j++) {
+        var gx = (i + 0.5) * cs, gy = (j + 0.5) * cs;
+        var x = c * gx + s * gy - L[3], y = -s * gx + c * gy;
+        if (x < -cs || y < -cs || x > w + cs || y > h + cs) continue;
+        var d = dens(x / w, y / h, L[2]); if (d < 0.02) continue;
+        ctx.beginPath(); ctx.arc(x, h - y, Math.sqrt(d) * 0.66 * cs, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  window.CMV_DIR = { name: 'grain-v3', frag: FRAG, palette: palette, cssVars: cssVars, fallback2D: fallback2D, pick: pick, inks: INKS, combos: COMBOS, comboIndex: comboIndex, lum: lum, contrast: contrast, paper: PAPER };
+})();
+</script>
+<script>
+/* Cemoverse Grain v3 runtime. Raw WebGL, no libraries. */
+(function () {
+  'use strict';
+  var D = window.CMV_DATA, DIR = window.CMV_DIR;
+  var doc = document, root = doc.documentElement;
+
+  /* ---------- utils ---------- */
+  function $(s, r) { return (r || doc).querySelector(s); }
+  function $all(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function md(s) { return esc(s).replace(/\*([^*]+)\*/g, function (m, t) { return '<i>' + t + '</i>'; }); }
+  function hash(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0) % 100000) / 100000;
+  }
+  function rng(seed) { var s = Math.floor(seed * 2147483646) + 1; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+  var STAR_SVG = '<svg class="stamp" aria-hidden="true"><use href="#i-star"/></svg>';
+  var STAR = '<span aria-hidden="true">★</span><span class="vh">star</span>';
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  function d8(s) { return new Date(s + 'T12:00:00Z'); }
+  function dow(s) { return DAYS[d8(s).getUTCDay()]; }
+  function mdShort(s) { var d = d8(s); return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
+  function mdYear(s) { var d = d8(s); return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(); }
+  function addDays(s, n) { var d = d8(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function fmtTime(t) {
+    if (!t) return '';
+    var p = t.split(':'), h = +p[0], m = p[1];
+    return (h % 12 || 12) + (m !== '00' ? ':' + m : '') + '\u00a0' + (h >= 12 ? 'pm' : 'am');
+  }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  // the note's first sentence leads, the rest follows quietly
+  function splitWhy(s) {
+    var m = String(s).match(/^(.+?[.!?])\s+(?=[A-Z\u201C"])/);
+    if (!m || (m[1].split('*').length - 1) % 2) return [s, ''];
+    return [m[1], s.slice(m[0].length)];
+  }
+  function mq(q) { return window.matchMedia ? window.matchMedia(q) : { matches: false }; }
+  var mqReduce = mq('(prefers-reduced-motion: reduce)');
+  var mqDark = mq('(prefers-color-scheme: dark)');
+  var mqPhone = mq('(max-width: 39.99rem)');
+  function onChange(m, fn) { if (m.addEventListener) m.addEventListener('change', fn); }
+  function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
+
+  // "today" is the reader's date in New York, worked out on the device
+  function nyToday() {
+    if (window.CMV_TODAY) return window.CMV_TODAY;
+    try {
+      var g = {};
+      new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' })
+        .formatToParts(new Date()).forEach(function (x) { g[x.type] = x.value; });
+      if (g.year && g.month && g.day) return g.year + '-' + g.month + '-' + g.day;
+    } catch (e) { /* old engines */ }
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  var BUCKETS = [
+    ['jazz', /jazz|bop|ensemble|trumpet|harp|vocal/],
+    ['drone', /drone|experimental|film|ambient|minimal|noise/],
+    ['club', /house|club|dance|dj|disco|techno/],
+    ['diaspora', /persian|diaspora|brazil|latin|cumbia|colombian|dominican/]
+  ];
+  function genreMix(lists) {
+    var c = [0, 0, 0, 0], n = 0;
+    lists.forEach(function (gs) { (gs || []).forEach(function (g) { BUCKETS.forEach(function (b, i) { if (b[1].test(g)) { c[i]++; n++; } }); }); });
+    return n ? c.map(function (v) { return v / n; }) : [0.25, 0.25, 0.25, 0.25];
+  }
+  function hourNorm(e) {
+    var t = e.time || e.doors; if (!t) return 0.55;
+    var h = +t.split(':')[0] + (+t.split(':')[1]) / 60; if (h < 12) h += 24;
+    return Math.min(1, Math.max(0, (h - 12) / 16));
+  }
+  function weekUniforms(week, events, label) {
+    var shows = [], nights = {}, stars = 0;
+    events.slice(0, 16).forEach(function (e) {
+      var di = (d8(e.date) - d8(week.starts)) / 864e5;
+      nights[e.date] = 1; if (e.owner_pick) stars++;
+      shows.push([di / 6, hourNorm(e), e.owner_pick ? 1 : 0.8, e.owner_pick ? 1 : 0]);
+    });
+    var mix = genreMix(events.map(function (e) { return e.genres; })); mix.week = +String(week.id).split('-w')[1]; mix.inks = week.inks;
+    var nN = Object.keys(nights).length;
+    var seedStr = week.id + ':' + events.length + ':' + nN + ':' + stars + ':' + mix.map(function (m) { return Math.round(m * 100); }).join('-');
+    return { seed: hash(seedStr), seedStr: label || seedStr, mix: mix, shows: shows, count: shows.length, nights: nN, stars: stars };
+  }
+  function artistUniforms(slug) {
+    var a = D.artists[slug] || { appearances: [], related: [] };
+    var shows = a.appearances.slice(-16).map(function (ap) {
+      var d = d8(ap.date), doy = (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5;
+      var inWeek = ap.date >= D.week.starts && ap.date <= D.week.ends;
+      return [doy / 365, hash(ap.venue), inWeek ? 1 : 0.7, inWeek ? 1 : 0];
+    });
+    var gl = [];
+    D.events.forEach(function (e) { if (e.artists.some(function (x) { return x.slug === slug; })) gl.push(e.genres); });
+    (a.related || []).forEach(function (r) { gl.push(r.because); });
+    return { seed: hash(slug), seedStr: 'artist:' + slug, mix: genreMix(gl), shows: shows, count: shows.length, nights: shows.length, stars: shows.filter(function (s) { return s[3]; }).length };
+  }
+
+  /* ---------- input: pointer, scroll and (phones) tilt ---------- */
+  var POINTER = { x: 0, y: 0, on: false }, ACT = { t: -1e9 };
+  function poke() { ACT.t = now(); }
+  window.addEventListener('pointermove', function (e) { POINTER.x = e.clientX; POINTER.y = e.clientY; POINTER.on = true; poke(); }, { passive: true });
+  window.addEventListener('pointerdown', function (e) { POINTER.x = e.clientX; POINTER.y = e.clientY; POINTER.on = true; poke(); }, { passive: true });
+  window.addEventListener('scroll', poke, { passive: true });
+  doc.documentElement.addEventListener('pointerleave', function () { POINTER.on = false; });
+  window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') POINTER.on = false; }, { passive: true });
+  function pointerIn(canvas) {
+    if (!POINTER.on) return false;
+    var r = canvas.getBoundingClientRect();
+    return !!r.width && POINTER.x >= r.left && POINTER.x <= r.right && POINTER.y >= r.top && POINTER.y <= r.bottom;
+  }
+  // tilt is read relative to how the phone was first held, so any resting angle is neutral; +-20deg reaches full travel
+  var TILT = { x: 0, y: 0, base: null, on: false, asked: false, nudge: '' };
+  function tiltAllowed() { return mqPhone.matches && !mqReduce.matches; }
+  function onTilt(e) {
+    if (e.beta == null || e.gamma == null) return;
+    if (!tiltAllowed()) { TILT.x = TILT.y = 0; return; }
+    if (!TILT.base) TILT.base = { b: e.beta, g: e.gamma };
+    TILT.x = clamp((e.gamma - TILT.base.g) / 20, -1, 1);
+    TILT.y = clamp((e.beta - TILT.base.b) / 20, -1, 1);
+    var n = (TILT.x * 0.5).toFixed(1) + 'px ' + (TILT.y * 0.5).toFixed(1) + 'px';
+    if (n !== TILT.nudge) {
+      TILT.nudge = n;
+      var al = doc.getElementById('albums-list');
+      if (al) { al.style.setProperty('--tilt-x', (TILT.x * 0.5).toFixed(1) + 'px'); al.style.setProperty('--tilt-y', (TILT.y * 0.5).toFixed(1) + 'px'); }
+    }
+  }
+  function enableTilt() {
+    if (TILT.on) return;
+    TILT.on = true;
+    window.addEventListener('deviceorientation', onTilt, { passive: true });
+  }
+  function setupTilt() {
+    var DOE = window.DeviceOrientationEvent;
+    if (!DOE || !tiltAllowed()) return;
+    if (typeof DOE.requestPermission !== 'function') { enableTilt(); return; }
+    // iOS asks once, and only from a tap on the cover itself
+    var cv = $('#cover-canvas');
+    if (cv) cv.addEventListener('click', function () {
+      if (TILT.asked) return;
+      TILT.asked = true;
+      try { DOE.requestPermission().then(function (s) { if (s === 'granted') enableTilt(); }, function () {}); } catch (e) { /* unavailable */ }
+    });
+  }
+
+  /* ---------- WebGL ---------- */
+  var VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+  function compile(gl, type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn('[cmv] shader:', gl.getShaderInfoLog(s)); return null; }
+    return s;
+  }
+  function makeRenderer(canvas, preserve) {
+    var gl = null;
+    try { gl = canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: !!preserve, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+    if (!gl) return null;
+    var vs = compile(gl, gl.VERTEX_SHADER, VERT), fs = compile(gl, gl.FRAGMENT_SHADER, DIR.frag);
+    if (!vs || !fs) return null;
+    var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('[cmv] link:', gl.getProgramInfoLog(pr)); return null; }
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var L = {};
+    ['uRes', 'uTime', 'uSeed', 'uMis', 'uShows', 'uCount', 'uA', 'uB', 'uBg', 'uDark', 'uPtr', 'uScr', 'uTilt'].forEach(function (n) {
+      L[n] = gl.getUniformLocation(pr, n) || gl.getUniformLocation(pr, n + '[0]');
+    });
+    var showBuf = new Float32Array(64), str = 0, vel = 0, lastY = window.scrollY || 0, tx = 0, ty = 0;
+    return {
+      busy: function () { return str > 0.01 || Math.abs(vel) > 0.3 || Math.abs(TILT.x - tx) > 0.005 || Math.abs(TILT.y - ty) > 0.005; },
+      draw: function (u, t, live, keepScroll) {
+        var w = canvas.width, h = canvas.height, pal = u.pal, px = 0, py = 0, inside = 0, drift = 0, y = window.scrollY || 0;
+        if (live) {
+          if (pointerIn(canvas)) {
+            var r = canvas.getBoundingClientRect();
+            inside = 1; px = (POINTER.x - r.left) / r.width * w; py = (1 - (POINTER.y - r.top) / r.height) * h;
+            this.px = px; this.py = py;
+          } else { px = this.px || 0; py = this.py || 0; }
+          vel = vel * 0.88 + (y - lastY) * 0.12; lastY = y;
+          str += (inside - str) * 0.08; drift = y * 0.0018;
+          tx += (TILT.x - tx) * 0.1; ty += (TILT.y - ty) * 0.1;
+        } else { str = 0; vel = 0; lastY = y; drift = keepScroll ? y * 0.0018 : 0; }
+        gl.viewport(0, 0, w, h);
+        showBuf.fill(0);
+        u.shows.forEach(function (s, i) { if (i < 16) showBuf.set(s, i * 4); });
+        if (L.uRes) gl.uniform2f(L.uRes, w, h);
+        if (L.uTime) gl.uniform1f(L.uTime, t);
+        if (L.uSeed) gl.uniform1f(L.uSeed, u.seed);
+        if (L.uMis) gl.uniform1f(L.uMis, u.mis);
+        if (L.uShows) gl.uniform4fv(L.uShows, showBuf);
+        if (L.uCount) gl.uniform1f(L.uCount, Math.min(16, u.count));
+        if (L.uA) gl.uniform3fv(L.uA, pal.a);
+        if (L.uB) gl.uniform3fv(L.uB, pal.b);
+        if (L.uBg) gl.uniform3fv(L.uBg, pal.bg);
+        if (L.uDark) gl.uniform1f(L.uDark, pal.dark);
+        if (L.uPtr) gl.uniform3f(L.uPtr, px, py, live ? str : 0);
+        if (L.uScr) gl.uniform2f(L.uScr, drift, live ? Math.min(1, Math.abs(vel) / 30) : 0);
+        if (L.uTilt) gl.uniform2f(L.uTilt, live && tiltAllowed() ? tx : 0, live && tiltAllowed() ? -ty : 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    };
+  }
+  function currentTheme() { return root.getAttribute('data-theme') || 'light'; }
+  function withPalette(u) { u.pal = DIR.palette(currentTheme(), u.mix); u.mis = mqPhone.matches ? 1 : 0.45; return u; }
+
+  /* A Stage breathes one canvas while it is visible: full frame rate while pointer, scroll or tilt act on it,
+     about 12fps otherwise. Reduced motion gets one still frame; no WebGL gets a 2D still. */
+  var IDLE_MS = 1500, IDLE_FRAME = 1000 / 12;
+  var Stage = (function () {
+    var all = [];
+    function Stage(canvas, getU) {
+      this.canvas = canvas; this.getU = getU; this.visible = true; this.raf = 0; this.paused = false; this.t = null;
+      this.r = window.CMV_FORCE_NO_GL ? null : makeRenderer(canvas, false);
+      if (!this.r && canvas.parentNode) { // a canvas that handed out a WebGL context can't give a 2D one
+        var fresh = canvas.cloneNode(false); canvas.parentNode.replaceChild(fresh, canvas); this.canvas = canvas = fresh;
+      }
+      this.mode = this.r ? 'webgl' : 'fallback';
+      canvas.setAttribute('data-render', this.mode);
+      var self = this;
+      if ('IntersectionObserver' in window) {
+        this.io = new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; self.sync(); }, { threshold: 0 });
+        this.io.observe(canvas);
+      }
+      if ('ResizeObserver' in window) { this.ro = new ResizeObserver(function () { self.resize(); }); this.ro.observe(canvas); }
+      all.push(this); this.resize();
+    }
+    Stage.prototype.time = function () { if (this.t == null) this.t = 40 + this.getU().seed * 100; return this.t; };
+    Stage.prototype.resize = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var w = Math.max(1, Math.round((this.canvas.clientWidth || 300) * dpr));
+      var h = Math.max(1, Math.round((this.canvas.clientHeight || 150) * dpr));
+      if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
+      this.still(); this.sync();
+    };
+    Stage.prototype.still = function () {
+      var u = withPalette(this.getU());
+      if (this.r) this.r.draw(u, mqReduce.matches ? 40 + u.seed * 100 : this.time(), false, !mqReduce.matches);
+      else { var ctx = this.canvas.getContext('2d'); if (ctx) DIR.fallback2D(ctx, this.canvas.width, this.canvas.height, u); }
+    };
+    Stage.prototype.sync = function () {
+      var should = this.r && this.visible && !mqReduce.matches && !doc.hidden && !this.paused;
+      var self = this;
+      if (should && !this.raf) {
+        var last = now(), lastDraw = -1e9;
+        var loop = function (ts) {
+          self.raf = requestAnimationFrame(loop);
+          var n = typeof ts === 'number' ? ts : now();
+          self.time(); self.t += Math.max(0, Math.min(0.1, (n - last) / 1000)); last = n;
+          var active = pointerIn(self.canvas) || now() - ACT.t < IDLE_MS || self.r.busy();
+          if (!active && n - lastDraw < IDLE_FRAME) return;
+          lastDraw = n;
+          self.u = self.u || withPalette(self.getU());
+          self.r.draw(self.u, self.t, true);
+        };
+        this.raf = requestAnimationFrame(loop);
+      } else if (!should && this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; this.still(); }
+    };
+    Stage.prototype.refresh = function () { this.u = null; this.still(); };
+    Stage.refreshAll = function () { all.forEach(function (s) { s.refresh(); }); };
+    Stage.syncAll = function () { all.forEach(function (s) { s.sync(); }); };
+    onChange(mqReduce, function () { Stage.syncAll(); });
+    doc.addEventListener('visibilitychange', function () { Stage.syncAll(); });
+    return Stage;
+  })();
+
+  var thumbR, thumbCanvas;
+  function paintStill(target, u) {
+    var w = target.width, h = target.height, ctx = target.getContext('2d');
+    if (!ctx) return 'none';
+    if (!window.CMV_FORCE_NO_GL && thumbR !== null) {
+      if (!thumbR) { thumbCanvas = doc.createElement('canvas'); thumbR = makeRenderer(thumbCanvas, true) || null; }
+      if (thumbR) {
+        thumbCanvas.width = w; thumbCanvas.height = h;
+        thumbR.draw(withPalette(u), 40 + u.seed * 100);
+        ctx.drawImage(thumbCanvas, 0, 0);
+        return 'webgl';
+      }
+    }
+    DIR.fallback2D(ctx, w, h, withPalette(u));
+    return 'fallback';
+  }
+
+  /* ---------- album duotone: a gradient map in this week's inks, rebuilt per theme ---------- */
+  var duoN = 0;
+  function rgb01(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
+  function duoFilter(id, stops) {
+    var ch = [0, 1, 2].map(function (i) { return stops.map(function (h) { return rgb01(h)[i].toFixed(3); }).join(' '); });
+    return '<filter id="' + id + '" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/>' +
+      '<feComponentTransfer><feFuncR type="table" tableValues="' + ch[0] + '"/><feFuncG type="table" tableValues="' + ch[1] + '"/><feFuncB type="table" tableValues="' + ch[2] + '"/></feComponentTransfer></filter>';
+  }
+  function buildDuo(theme) {
+    var host = $('#duo-defs'); if (!host) return;
+    var k = DIR.pick(weekU.mix), dark = theme === 'dark', paper = dark ? DIR.paper.dark : DIR.paper.light;
+    var A = k[0].hex, B = k[1].hex, aDarker = DIR.lum(A) <= DIR.lum(B);
+    var lo = aDarker ? A : B, hi = aDarker ? B : A;
+    duoN++;
+    host.innerHTML = duoFilter('cmv-duo-' + duoN, dark ? [paper, lo, hi] : [lo, hi, paper]) + duoFilter('cmv-duob-' + duoN, dark ? [paper, B] : [B, paper]);
+    root.style.setProperty('--duo', 'url(#cmv-duo-' + duoN + ')');
+    root.style.setProperty('--duo-b', 'url(#cmv-duob-' + duoN + ')');
+  }
+
+  /* ---------- theme ---------- */
+  var THEME_KEY = 'cmv-theme';
+  function storedTheme() { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
+  function setTheme(t, persist) {
+    root.setAttribute('data-theme', t);
+    var b = $('#theme-toggle');
+    if (b) b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    if (persist) { try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* private mode */ } }
+    var cv = DIR.cssVars(t, weekU);
+    Object.keys(cv).forEach(function (k) { root.style.setProperty(k, cv[k]); });
+    var inkB = DIR.pick(weekU.mix)[1].hex, paper = t === 'dark' ? DIR.paper.dark : DIR.paper.light;
+    root.classList.toggle('ink-b-key', DIR.contrast(inkB, paper) < 1.8);
+    buildDuo(t);
+    Stage.refreshAll();
+    renderArchive();
+  }
+
+  /* ---------- halftone break (phones only, via CSS) ---------- */
+  function halftoneBreak(seed) {
+    var r = rng(seed), out = '';
+    [['ia', 0, 4], ['ib', 4, 10]].forEach(function (L) {
+      for (var row = 0; row < 3; row++) for (var col = 0; col < 50; col++) {
+        var k = 1 - col / 50, rad = Math.max(0, 3.1 * Math.sqrt(k) * (0.75 + 0.25 * r()));
+        if (rad < 0.35) continue;
+        out += '<circle class="' + L[0] + '" cx="' + (col * 8 + L[1] + (row % 2) * 4).toFixed(1) + '" cy="' + (L[2] + row * 5).toFixed(1) + '" r="' + rad.toFixed(2) + '"/>';
+      }
+    });
+    return '<svg viewBox="0 0 400 24" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">' + out + '</svg>';
+  }
+  var DAY_MARK = '<svg class="day-mark" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><circle class="ia" cx="7" cy="8" r="6"/><circle class="ib" cx="15" cy="8" r="6"/></svg>';
+  var ARROW = '<svg class="arrow" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><path class="ib" d="M0 4.5h10V0l6 6-6 6V7.5H0z"/></svg>';
+
+  /* ---------- rendering ---------- */
+  var W = D.week, EV = D.events, weekNo = +W.id.split('-w')[1];
+  var weekU = weekUniforms(W, EV);
+  var eventsByDay = {};
+  EV.forEach(function (e) { (eventsByDay[e.date] = eventsByDay[e.date] || []).push(e); });
+  var dayList = []; for (var i = 0; i < 7; i++) dayList.push(addDays(W.starts, i));
+  var TODAY = nyToday(), IN_WEEK = TODAY >= W.starts && TODAY <= W.ends;
+  var PAST = IN_WEEK ? dayList.filter(function (d) { return d < TODAY; }) : [];
+  var NEXT = dayList.filter(function (d) { return d >= TODAY && eventsByDay[d]; })[0];
+
+  /* ---------- optional modules: absent data renders nothing ---------- */
+  // find me at this show: one show a month; ?meetup=0 previews the issue without it
+  var MEET = (function () {
+    var m = D.meetup;
+    if (!m || /[?&]meetup=0(&|$)/.test(location.search)) return null;
+    var e = EV.filter(function (x) { return x.id === m.event_id; })[0];
+    return e ? { m: m, e: e } : null;
+  })();
+  function meetNote(m, e) {
+    if (m.note) return m.note;
+    var lead = (e.artists.filter(function (a) { return a.role === 'headliner'; })[0] || e.artists[0] || {}).name;
+    return 'Come say hi. I’ll be at ' + (m.meet_spot || e.venue.name) + (m.meet_time ? ' from ' + fmtTime(m.meet_time).replace('\u00a0', ' ') : '') + (lead ? ', before ' + lead : '') + '.';
+  }
+  function renderMeetup() {
+    var host = $('#meetup');
+    // the note comes down once the show has passed; the row marker stays
+    if (!host) return;
+    if (!MEET || (IN_WEEK && MEET.e.date < TODAY)) { host.hidden = true; host.innerHTML = ''; return; }
+    var m = MEET.m, e = MEET.e;
+    host.innerHTML = '<div class="meet-in">' + DAY_MARK + '<div>' +
+      '<h2 class="meet-k" id="meet-h">Find me at this show</h2>' +
+      '<p class="meet-show"><a href="#e-' + esc(e.id) + '">' + dow(e.date) + ' ' + mdShort(e.date) + ' · ' + esc(e.venue.name) + '</a></p>' +
+      '<p class="meet-note">' + md(meetNote(m, e)) + '</p>' +
+      '<p class="meet-act">' + (m.rsvp_url ? '<a class="out" href="' + esc(m.rsvp_url) + '" rel="noopener" target="_blank">DM me on Instagram<span class="vh"> (opens in a new tab)</span></a>' : '') + '<span class="meet-sig">Cem</span></p>' +
+      '</div></div>';
+    host.hidden = false;
+  }
+  var MEET_DOT = '<svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><circle class="ia" cx="7" cy="8" r="6"/><circle class="ib" cx="15" cy="8" r="6"/></svg>';
+  function meetMarker(e) {
+    if (!MEET || MEET.e.id !== e.id) return '';
+    return '<p class="r-meet">' + MEET_DOT + '<span>Find me here' + (MEET.m.meet_time ? ' from ' + fmtTime(MEET.m.meet_time) : '') + '</span></p>';
+  }
+  // moved up: the export sets artist.moved_up only when this room is a bigger size tier than the last one
+  function movedText(a) { var u = a && a.moved_up; return u && u.venue ? 'Last on Cemoverse at ' + u.venue + (u.year ? ', ' + u.year : '') + '.' : ''; }
+  function movedLine(e) {
+    var hit = e.artists.filter(function (a) { return movedText(D.artists[a.slug]); })[0];
+    if (!hit) return '';
+    var t = movedText(D.artists[hit.slug]);
+    return '<p class="r-moved">' + (hit.role === 'headliner' ? esc(t) : esc(hit.name) + ': ' + esc(t.charAt(0).toLowerCase() + t.slice(1))) + '</p>';
+  }
+  function renderGuides() {
+    var host = $('#guides'), gs = (D.guides || []).filter(function (g) { return g && g.title && g.href; });
+    if (!host) return;
+    $('#guides-list').innerHTML = gs.map(function (g) {
+      var dt = g.dates && g.dates.start ? mdShort(g.dates.start) + (g.dates.end && g.dates.end !== g.dates.start ? '–' + mdShort(g.dates.end) : '') : '';
+      return '<li><a href="' + esc(g.href) + '"><span class="g-t">' + esc(g.title) + '</span>' + (dt ? '<span class="g-d">' + dt + '</span>' : '') + '</a></li>';
+    }).join('');
+  }
+
+  function timeCell(e) {
+    if (e.time && !e.time_tbd) return '<time datetime="' + e.date + 'T' + e.time + '">' + fmtTime(e.time) + '</time>' + (e.doors ? '<span class="r-doors">doors ' + fmtTime(e.doors) + '</span>' : '');
+    if (e.doors) return '<span class="r-tba">Doors</span><time datetime="' + e.date + 'T' + e.doors + '">' + fmtTime(e.doors) + '</time>';
+    return '<span class="r-tba">Time TBA</span>';
+  }
+  function artistLink(a, cls) {
+    if (!D.artists[a.slug]) return '<span class="' + (cls || '') + '">' + esc(a.name) + '</span>';
+    return '<a class="artist ' + (cls || '') + '" href="#/artist/' + esc(a.slug) + '">' + esc(a.name) + '</a>';
+  }
+  function pickLabel(e) { return e.owner_pick ? '<span class="pick">' + STAR_SVG + 'Cem’s pick</span>' : ''; }
+  function why(e) {
+    var w = splitWhy(e.note || '');
+    return pickLabel(e) + md(w[0]) + (w[1] ? ' <span class="rest">' + md(w[1]) + '</span>' : '');
+  }
+  // inPicks: the copy in Cem's picks carries no ids and links to the show's row in the week
+  function row(e, inPicks) {
+    inPicks = inPicks === true;
+    var head = e.artists.filter(function (a) { return a.role === 'headliner'; });
+    var sup = e.artists.filter(function (a) { return a.role !== 'headliner'; });
+    var supHtml = '';
+    if (sup.length) {
+      var rest = sup.slice(3);
+      supHtml = '<span class="r-support">with ' + sup.slice(0, 3).map(function (a) { return artistLink(a, 'sup'); }).join(', ') + (rest.length
+        ? ' <details class="more"><summary>+' + rest.length + ' more</summary>' + rest.map(function (a) { return artistLink(a, 'sup'); }).join(', ') + '</details>' : '') + '</span>';
+    }
+    var link = e.ticket_url || e.info_url;
+    var names = e.artists.map(function (a) { return a.name; }), lead = head[0] ? head[0].name : (names[0] || e.title);
+    return '<li class="row"' + (inPicks ? '' : ' id="e-' + esc(e.id) + '"') + '>' +
+      '<div class="r-time">' + (inPicks ? '<a class="r-day" href="#e-' + esc(e.id) + '">' + dow(e.date) + ' ' + mdShort(e.date) + '</a>' : '') + timeCell(e) + '</div>' +
+      '<div class="r-main">' +
+      (e.series ? '<p class="r-series">' + esc(e.series) + '</p>' : '') +
+      '<div class="r-artists">' + head.map(function (a) { return artistLink(a, 'head'); }).join(', ') + supHtml + '</div>' +
+      '<p class="r-where"><span class="r-venue">' + esc(e.venue.name) + '</span>' + (e.venue.neighborhood ? ' · ' + esc(e.venue.neighborhood) : '') + '</p>' +
+      movedLine(e) + meetMarker(e) +
+      '</div>' +
+      '<p class="r-why">' + why(e) + '</p>' +
+      '<div class="r-actions">' +
+      // each show's calendar file is a static text/calendar file; the build makes its path relative to this page
+      (e.ics ? '<a class="cal-add" href="' + esc(e.ics) + '"><span aria-hidden="true">+</span> Calendar<span class="vh"> for ' + esc(e.title) + '</span></a>' : '') +
+      // Listen appears only when the data carries a link to listen to
+      (e.listen_url ? '<a class="listen" href="' + esc(e.listen_url) + '" rel="noopener" target="_blank"><span class="tri" aria-hidden="true"></span>Listen<span class="vh"> to ' + esc(lead) + ' (opens in a new tab)</span></a>' : '') +
+      (link ? '<a class="out" href="' + esc(link) + '" rel="noopener" target="_blank">Tickets &amp; info<span class="vh"> for ' + esc(e.title) + ' (opens venue site)</span></a>' : '') +
+      '</div></li>';
+  }
+  function daySection(d) {
+    var es = eventsByDay[d] || [], note = W.days[d];
+    return '<section class="day" id="d-' + d + '" aria-labelledby="h-' + d + '">' +
+      '<h3 class="day-h" id="h-' + d + '">' + DAY_MARK + '<span class="day-dow">' + dow(d) + '</span> <span class="day-date">' + mdShort(d) + '</span>' + (d === TODAY ? ' <span class="day-today">today</span>' : '') + '</h3>' +
+      (note ? '<p class="day-note">' + md(note.text) + '</p>' : '') +
+      (es.length ? '<ol class="rows">' + es.map(function (e) { return row(e); }).join('') + '</ol>' : '<p class="day-none">Quiet night.</p>') +
+      '</section>';
+  }
+
+  function renderIssue() {
+    // cover
+    $('#issue-num').textContent = weekNo; $('#issue-num').setAttribute('data-n', weekNo);
+    $('#issue-dates').innerHTML = '<time datetime="' + W.starts + '">' + esc(W.label.split('–')[0]) + '</time>–<time datetime="' + W.ends + '">' + esc(W.label.split('–')[1]) + '</time>';
+    var picks = EV.filter(function (e) { return e.owner_pick; });
+    $('#issue-count').innerHTML = EV.length + ' shows · ' + weekU.nights + ' nights' + (picks.length ? ' · ' + picks.length + ' ' + STAR + (picks.length === 1 ? ' pick' : ' picks') : '');
+    $('#lede').innerHTML = md(W.lede);
+    // the picks subscription (present only when the week has a pick) opens in the calendar app when served over http
+    var cl = $('#cal-link'); if (cl && /^https?:/.test(cl.href)) cl.href = cl.href.replace(/^https?:/, 'webcal:');
+    var brk = halftoneBreak(weekU.seed);
+    $all('.brk').forEach(function (b) { b.innerHTML = brk; });
+    // day jump
+    $('#dayjump').innerHTML = '<ol>' + dayList.map(function (d) {
+      var n = (eventsByDay[d] || []).length, today = d === TODAY;
+      var cls = (today ? ' is-today' : '') + (n ? '' : ' is-empty') + (PAST.indexOf(d) >= 0 ? ' is-past' : '');
+      var lab = '<span class="dj-d">' + dow(d) + '</span><span class="dj-n">' + d8(d).getUTCDate() + '</span><span class="dj-c">' + (n ? n + '<span class="dj-cw">' + (n > 1 ? ' shows' : ' show') + '</span>' : '–<span class="vh">no shows</span>') + '</span>';
+      return '<li class="dj' + cls + '">' + (n ? '<a href="#d-' + d + '"' + (today ? ' aria-current="date"' : '') + '>' + lab + '</a>' : '<span>' + lab + '</span>') + '</li>';
+    }).join('') + '</ol>' +
+      '<p class="dj-next">' + (IN_WEEK && NEXT === TODAY ? 'Tonight: <a href="#d-' + NEXT + '">' + plural(eventsByDay[NEXT].length, 'show', 'shows') + '</a>' :
+      (IN_WEEK && !eventsByDay[TODAY] ? 'Nothing tonight. ' : '') +
+      (NEXT ? 'Next: <a href="#d-' + NEXT + '">' + dow(NEXT) + ' ' + mdShort(NEXT) + ', ' + plural(eventsByDay[NEXT].length, 'show', 'shows') + '</a>' : 'That’s the week.')) + '</p>';
+    // picks
+    if ($('#picks-body')) $('#picks-body').innerHTML = '<ol class="rows">' + picks.map(function (e) { return row(e, true); }).join('') + '</ol>';
+    // the week: past nights fold away
+    $('#week-meta').textContent = plural(EV.length, 'show', 'shows') + ', ' + plural(weekU.nights, 'night', 'nights') + '. Tap an artist for their history here.';
+    var html = '';
+    if (PAST.length) {
+      var pn = PAST.reduce(function (n, d) { return n + (eventsByDay[d] || []).length; }, 0);
+      html += '<details class="earlier" id="earlier"><summary>Earlier this week <span class="earlier-n">' + plural(pn, 'show', 'shows') + '</span></summary>' + PAST.map(daySection).join('') + '</details>';
+    }
+    html += dayList.filter(function (d) { return PAST.indexOf(d) < 0; }).map(daySection).join('');
+    $('#week-days').innerHTML = html;
+    // albums
+    var nA = D.albums.length;
+    if ($('#albums-list')) $('#albums-meta').textContent = (NUM[nA] || nA) + (nA === 1 ? ' record' : ' records') + ' for the week, and where to start.';
+    var hinted = false;
+    if ($('#albums-list')) $('#albums-list').innerHTML = D.albums.map(function (a, n) {
+      var rooms = '';
+      (a.related_event_ids || []).forEach(function (id) {
+        var e = EV.filter(function (x) { return x.id === id; })[0];
+        if (e) rooms += '<p class="al-rooms">' + ARROW + '<span><span class="al-rooms-k">On stage this week:</span> <a href="#e-' + esc(e.id) + '">' + dow(e.date) + ' ' + mdShort(e.date) + ' · ' + esc(e.venue.name) + (e.time ? ' · ' + fmtTime(e.time) : '') + '</a>' +
+          (D.artists[a.related_artist_slugs[0]] ? ' · <a href="#/artist/' + esc(a.related_artist_slugs[0]) + '">credits</a>' : '') + '</span></p>';
+      });
+      if (!rooms) (a.related_artist_slugs || []).forEach(function (s) {
+        var ar = D.artists[s]; if (!ar) return;
+        var lastAp = ar.appearances.slice(-1)[0];
+        rooms += '<p class="al-rooms">' + ARROW + '<span><span class="al-rooms-k">Lineage:</span> <a href="#/artist/' + esc(s) + '">' + esc(ar.name) + '</a>' + (lastAp ? ', last seen at ' + esc(lastAp.venue) + ', ' + mdShort(lastAp.date) : '') + '</span></p>';
+      });
+      var year = a.year_original + (a.reissue ? ' (reissued ' + a.reissue.year + ')' : '');
+      var listen = a.links.apple || a.links.official, art = '';
+      if (a.artwork) {
+        art = '<button type="button" class="al-art" aria-pressed="false" aria-label="Show the cover of ' + esc(a.title) + ' in full color" style="--ph:-' + (n * 3.7 % 10).toFixed(1) + 's">' +
+          '<span class="duo" style="--art:url(&quot;' + esc(a.artwork) + '&quot;)"><img src="' + esc(a.artwork) + '" alt="" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></button>' +
+          (hinted ? '' : '<p class="al-hint">Tap a cover for color</p>');
+        hinted = true;
+      }
+      return '<li class="al">' +
+        '<div class="al-side">' + art + '<p class="al-meta">' + esc(a.label) + ' · ' + esc(year) + '</p></div>' +
+        '<div class="al-body">' +
+        '<h3 class="al-h"><span class="al-artist">' + esc(a.artist) + '</span> <span class="al-title">' + esc(a.title) + '</span></h3>' +
+        '<p class="al-cue">' + esc(a.blurb) + '</p>' + (a.via ? '<p class="al-via">via ' + esc(a.via) + '</p>' : '') + rooms +
+        (listen ? '<p class="al-links"><a href="' + esc(listen) + '" rel="noopener" target="_blank">Listen<span class="vh"> to ' + esc(a.title) + '</span></a></p>' : '') +
+        '</div></li>';
+    }).join('');
+    watchAlbumArt();
+    renderMeetup();
+    renderGuides();
+    renderColophon();
+  }
+  // album covers breathe only while on screen
+  function watchAlbumArt() {
+    var arts = $all('.al-art');
+    if (!('IntersectionObserver' in window)) { arts.forEach(function (b) { b.classList.add('is-live'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle('is-live', x.isIntersecting); }); });
+    arts.forEach(function (b) { io.observe(b); });
+  }
+  /* the one social link; set the handle here */
+  var SITE = { instagram: 'https://www.instagram.com/cemoverse.xyz/' };
+  (function () { var a = document.getElementById('ig-mast'); if (a) { if (SITE.instagram) a.href = SITE.instagram; else a.setAttribute('aria-disabled', 'true'); } })();
+  function renderColophon() {
+    var k = DIR.pick(weekU.mix);
+    $('#colophon-body').innerHTML = '<div class="col-block"><h3>Made in New York</h3>' +
+      '<p>Cemoverse is Cem’s weekly short list of NYC shows.</p>' +
+      '<p>Printed in two riso inks, a new pair each week. This week: ' + esc(k[0].name) + ' and ' + esc(k[1].name) + '.</p>' +
+      (D.albums.length ? '<p>Album artwork from Apple Music.</p>' : '') +
+      '<p><a class="ig" href="' + esc(SITE.instagram || '#') + '" rel="noopener" target="_blank">Follow on Instagram</a></p></div>';
+  }
+
+  /* archive covers */
+  function renderArchive() {
+    var host = $('#archive-list'); if (!host) return;
+    if (!host._tiles) {
+      // every earlier week with a page gets a tile drawn from that week's shows; with none, the build leaves the section out
+      var tiles = [];
+      D.archive.slice().reverse().forEach(function (a) {
+        tiles.push({ label: 'Week ' + (+a.id.split('-w')[1]), dates: a.label.replace(/, \d{4}/g, ''), u: weekUniforms(a, a.shows, a.id), href: a.href });
+      });
+      host.innerHTML = tiles.map(function (t, i) {
+        return '<li class="ar"><figure><a href="' + esc(t.href) + '" aria-label="' + esc(t.label + ', ' + t.dates) + '"><canvas width="320" height="240" aria-hidden="true" data-tile="' + i + '"></canvas><figcaption><span class="ar-l">' + esc(t.label) + '</span><span class="ar-d">' + esc(t.dates) + '</span></figcaption></a></figure></li>';
+      }).join('');
+      host._tiles = tiles;
+    }
+    $all('canvas[data-tile]', host).forEach(function (cv) {
+      cv.setAttribute('data-render', paintStill(cv, host._tiles[+cv.getAttribute('data-tile')].u));
+    });
+  }
+
+  /* ---------- credits sheet ---------- */
+  var dlg = $('#credits'), trail = [], lastTrigger = null, artistStage = null, coverStage = null, currentSlug = null, skipFocusReturn = false;
+  var booting = true, suppressRoute = false, suppressTimer = 0, curDepth = 0;
+  function sheetOpen() { return dlg.hasAttribute('open'); }
+  function renderCredits(slug) {
+    var a = D.artists[slug];
+    $('#crumbs').innerHTML = '<ol>' + trail.map(function (s, i) {
+      var nm = esc(D.artists[s].name);
+      return i < trail.length - 1 ? '<li><button type="button" data-crumb="' + esc(s) + '">' + nm + '</button> <span aria-hidden="true">→</span></li>' : '<li><span aria-current="page">' + nm + '</span></li>';
+    }).join('') + '</ol>';
+    $('#cr-name').textContent = a.name;
+    var mv = movedText(a), mvEl = $('#cr-moved');
+    mvEl.textContent = mv; mvEl.hidden = !mv;
+    var here = EV.filter(function (e) { return e.artists.some(function (x) { return x.slug === slug; }); });
+    var html = '';
+    if (here.length) html += '<section class="cr-sec"><h3>This week</h3><ul class="cr-list">' + here.map(function (e) {
+      return '<li><a href="#e-' + esc(e.id) + '">' + dow(e.date) + ' ' + mdShort(e.date) + ' · ' + esc(e.venue.name) + (e.time ? ' · ' + fmtTime(e.time) : '') + '</a><p>' + pickLabel(e) + md(e.note || '') + '</p></li>';
+    }).join('') + '</ul></section>';
+    var n = a.appearances.length;
+    html += '<section class="cr-sec"><h3>On Cemoverse ' + (n === 1 ? 'once' : n + ' times') + '</h3><ol class="cr-list apps">' + a.appearances.slice().reverse().map(function (ap) {
+      return '<li><span class="d"><time datetime="' + ap.date + '">' + mdYear(ap.date) + '</time></span><span>' + md(ap.title) + '<span class="v">' + esc(ap.venue) + '</span></span></li>';
+    }).join('') + '</ol></section>';
+    if (D.show_related) {
+      var rel = (a.related || []).filter(function (r) { return r.show; });
+      html += '<section class="cr-sec"><h3>If you like ' + esc(a.name) + '</h3>' + (rel.length ? '<ul class="rel">' + rel.map(function (r) {
+        var inner = '<span class="rel-name">' + esc(r.name) + '</span>' + (r.last_seen ? '<span class="rel-last">Last seen: ' + esc(r.last_seen.venue) + ', ' + mdYear(r.last_seen.date) + '</span>' : '');
+        return '<li>' + (D.artists[r.slug] ? '<button type="button" class="relcard" data-artist="' + esc(r.slug) + '">' + inner + '</button>' : '<div class="relcard">' + inner + '</div>') + '</li>';
+      }).join('') + '</ul>' : '<p class="rel-last">More soon.</p>') + '</section>';
+    }
+    $('#cr-body').innerHTML = html;
+  }
+  function openArtist(slug) {
+    if (!D.artists[slug]) return false;
+    if (!sheetOpen()) trail = [];
+    var i = trail.indexOf(slug);
+    trail = i >= 0 ? trail.slice(0, i + 1) : trail.concat(slug);
+    currentSlug = slug;
+    renderCredits(slug);
+    if (!sheetOpen()) {
+      if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    }
+    if (!artistStage) artistStage = new Stage($('#artist-canvas'), function () { return artistUniforms(currentSlug); });
+    artistStage.paused = false; artistStage.refresh(); artistStage.resize();
+    if (coverStage) { coverStage.paused = true; coverStage.sync(); }
+    $('.sheet-in').scrollTop = 0;
+    $('#cr-name').focus({ preventScroll: true });
+    return true;
+  }
+  function closeSheet(returnFocus) {
+    skipFocusReturn = !returnFocus;
+    if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+    else { dlg.removeAttribute('open'); onClosed(); }
+  }
+  function sheetDepth() { var s = history.state; return s && typeof s.cmvDepth === 'number' ? s.cmvDepth : 0; }
+  // closing walks back over every history entry the sheet added, so Back never reopens it
+  function onClosed() {
+    trail = [];
+    if (artistStage) { artistStage.paused = true; artistStage.sync(); }
+    if (coverStage) { coverStage.paused = false; coverStage.sync(); }
+    if (/^#\/artist\//.test(location.hash)) {
+      var n = sheetDepth();
+      if (n > 0 && history.go) {
+        suppressRoute = true; clearTimeout(suppressTimer);
+        suppressTimer = setTimeout(function () { suppressRoute = false; }, 1000);
+        history.go(-n);
+      } else if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    }
+    curDepth = 0;
+    if (!skipFocusReturn && lastTrigger && doc.body.contains(lastTrigger)) lastTrigger.focus();
+    skipFocusReturn = false;
+  }
+  dlg.addEventListener('close', onClosed);
+  function goArtist(slug) { location.hash = '#/artist/' + slug; }
+
+  function route() {
+    if (suppressRoute) { suppressRoute = false; clearTimeout(suppressTimer); return; }
+    var h = location.hash, m = h.match(/^#\/artist\/([a-z0-9-]+)/);
+    if (m) {
+      var wasOpen = sheetOpen(), prev = wasOpen ? curDepth : 0;
+      if (!openArtist(m[1])) { if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); return; }
+      var st = history.state;
+      if (!(st && typeof st.cmvDepth === 'number') && history.replaceState) {
+        try { history.replaceState({ cmvDepth: wasOpen ? prev + 1 : (booting ? 0 : 1) }, '', location.href); } catch (e) { /* sandboxed */ }
+      }
+      curDepth = sheetDepth();
+      return;
+    }
+    if (sheetOpen()) closeSheet(false);
+    if (h.length > 1 && h !== '#top') {
+      var t = doc.getElementById(h.slice(1));
+      if (t) {
+        var fold = t.closest && t.closest('details');
+        if (fold && !fold.open) fold.open = true;
+        t.scrollIntoView(); if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  /* ---------- events ---------- */
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t.closest) return;
+    var a = t.closest('a[href^="#/artist/"]');
+    if (a && !sheetOpen()) { lastTrigger = a; return; }
+    var r = t.closest('[data-artist]'); if (r) { goArtist(r.getAttribute('data-artist')); return; }
+    var c = t.closest('[data-crumb]'); if (c) { goArtist(c.getAttribute('data-crumb')); return; }
+    if (t.closest('#sheet-close, #sheet-close-foot') || t === dlg) closeSheet(true);
+  });
+
+  /* ---------- layout helpers ---------- */
+  function measureJump() {
+    var j = $('.dayjump');
+    if (j && j.offsetHeight) root.style.setProperty('--jump-h', j.offsetHeight + 'px');
+  }
+  // on a fresh visit during the week, open on tonight (or the next night with shows)
+  function openOnTonight() {
+    if (location.hash || !IN_WEEK || !NEXT || (window.scrollY || 0) > 10) return;
+    // the week's first night is right under the cover: nothing to skip, so stay on the cover
+    if (NEXT === dayList.filter(function (d) { return eventsByDay[d]; })[0]) return;
+    var el = doc.getElementById('d-' + NEXT);
+    if (el && el.scrollIntoView) { measureJump(); el.scrollIntoView({ behavior: mqReduce.matches ? 'auto' : 'smooth', block: 'start' }); }
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    root.setAttribute('data-theme', storedTheme() || (mqDark.matches ? 'dark' : 'light'));
+    $('#theme-toggle').addEventListener('click', function () { setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); });
+    onChange(mqDark, function (e) { if (!storedTheme()) setTheme(e.matches ? 'dark' : 'light', false); });
+    onChange(mqPhone, function () { Stage.refreshAll(); renderArchive(); measureJump(); });
+    coverStage = new Stage($('#cover-canvas'), function () { return weekU; });
+    root.setAttribute('data-cover-render', coverStage.mode);
+    renderIssue();
+    setTheme(currentTheme(), false);
+    measureJump();
+    setupTilt();
+    window.addEventListener('resize', measureJump, { passive: true });
+    window.addEventListener('hashchange', route);
+    if (location.hash) route();
+    booting = false;
+    if (doc.readyState === 'complete') openOnTonight(); else window.addEventListener('load', openOnTonight);
+  }
+  window.CMV = { weekU: weekU, weekUniforms: weekUniforms, artistUniforms: artistUniforms, genreMix: genreMix, Stage: Stage, route: route, openArtist: openArtist, closeSheet: closeSheet, splitWhy: splitWhy, today: TODAY };
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script>
+/* Album art toggle, and feedback when a show's calendar file is opened. */
+(function () {
+  function announce(msg) {
+    var live = document.getElementById('cal-live'); if (!live) return;
+    live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 50);
+  }
+  document.addEventListener('click', function (ev) {
+    var art = ev.target.closest && ev.target.closest('.al-art');
+    if (art) { art.setAttribute('aria-pressed', art.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); return; }
+    var b = ev.target.closest && ev.target.closest('.cal-add');
+    if (!b) return;
+    b.classList.add('is-done'); b.firstChild.textContent = '✓';
+    announce('Added to calendar');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cemoverse · All issues</title>
+<meta name="description" content="Every weekly issue of Cemoverse, newest first.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cemoverse">
+<meta property="og:title" content="Cemoverse · All issues">
+<meta property="og:description" content="Every weekly issue of Cemoverse, newest first.">
+@@ROBOTS@@
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Mono:wght@400&display=swap">
+<style>
+/*@@CSS@@*/
+/* ===== the list (same row as the issue page's guides list) ===== */
+.issues{list-style:none;margin:var(--s-5) 0 var(--s-9);padding:0;max-width:var(--measure);border-top:1px solid var(--c-ink)}
+.issues li{border-bottom:1px solid var(--c-rule)}
+.issues a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--s-3);min-height:var(--tap);padding:var(--s-2) 0;text-decoration:none}
+.issues a:hover .g-t{text-decoration:underline;text-decoration-color:var(--c-ink-b-text)}
+.g-t{font-weight:600}
+.g-d{font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
+</style>
+<script>
+/* same stored choice as the issue pages */
+(function () {
+  var t = null; try { t = localStorage.getItem('cmv-theme'); } catch (e) { /* private mode */ }
+  if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#issues">Skip to the issues</a>
+<header class="mast wrap">
+  <a class="brand" href="../">Cemoverse</a>
+  <p class="mast-sub">NYC live music, one issue a week</p>
+</header>
+<main class="wrap">
+  <section class="sec" id="issues" aria-labelledby="issues-h" tabindex="-1">
+    <h1 id="issues-h" class="sec-h"><svg class="mark" viewBox="0 0 20 16" aria-hidden="true"><rect class="ia" x="0" y="0" width="12" height="12"/><rect class="ib" x="7" y="4" width="12" height="12"/></svg> All issues</h1>
+    <p class="sec-sub">Every week stays up.</p>
+    <ol class="issues">
+@@ISSUES@@
+    </ol>
+  </section>
+</main>
+</body>
+</html>

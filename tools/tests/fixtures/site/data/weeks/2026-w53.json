@@ -1,0 +1,840 @@
+{
+ "albums": [],
+ "artists": {
+  "alex-lore": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Alex LoRe",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "alex-lore"
+  },
+  "alex-wintz": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Alex Wintz",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "alex-wintz"
+  },
+  "andrew-gutauskas": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Andrew Gutauskas",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "andrew-gutauskas"
+  },
+  "anthony-hervey": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Anthony Hervey",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "anthony-hervey"
+  },
+  "b-e-l-a": {
+   "appearances": [
+    {
+     "date": "2026-07-27",
+     "event_id": "20260727-barbes-b-e-l",
+     "title": "Tropical Vortex Presents: A.B.E.L.A",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-11-23",
+     "event_id": "20261123-barbes-b-e-l",
+     "title": "Tropical Vortex presents: A.B.E.L.A.",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-28",
+     "event_id": "20261228-barbes-b-e-l",
+     "title": "Tropical Vortex presents: A.B.E.L.A.",
+     "venue": "Barbès"
+    }
+   ],
+   "name": "A.B.E.L.A",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "b-e-l-a"
+  },
+  "chris-potter": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-village-vanguard-chris-potter",
+     "title": "NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM",
+     "venue": "Village Vanguard"
+    }
+   ],
+   "name": "Chris Potter",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "chris-potter"
+  },
+  "craig-taborn": {
+   "appearances": [
+    {
+     "date": "2026-06-25",
+     "event_id": "20260625-abrons-arts-center-craig-taborn",
+     "title": "Vision Festival 30 — Night Three: Craig Taborn / Tomeka Reid + James Brandon Lewis / Alexis Marcelo",
+     "venue": "Abrons Arts Center"
+    },
+    {
+     "date": "2026-07-22",
+     "event_id": "20260722-stone-larry-ochs",
+     "title": "Ochs Residency (4 nights): Larry Ochs w/ rotating ensembles",
+     "venue": "The Stone"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-village-vanguard-chris-potter",
+     "title": "NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM",
+     "venue": "Village Vanguard"
+    }
+   ],
+   "name": "Craig Taborn",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "craig-taborn"
+  },
+  "daniel-freedman": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-bar-lunatico-saha-gnawa",
+     "title": "New Year's Eve with Saha Gnawa — early show",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Daniel Freedman",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "daniel-freedman"
+  },
+  "desmond-white": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Desmond White",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "desmond-white"
+  },
+  "eden-ladin": {
+   "appearances": [
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+     "venue": "Close Up"
+    }
+   ],
+   "name": "Eden Ladin",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "eden-ladin"
+  },
+  "emilio-modeste": {
+   "appearances": [
+    {
+     "date": "2027-01-02",
+     "event_id": "20270102-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Mark Shim — Rashaan Carter",
+     "venue": "Close Up"
+    },
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+     "venue": "Close Up"
+    }
+   ],
+   "name": "Emilio Modeste",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "emilio-modeste"
+  },
+  "glenn-zaleski": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Glenn Zaleski",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "glenn-zaleski"
+  },
+  "guilherme-monteiro": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-bar-lunatico-saha-gnawa",
+     "title": "New Year's Eve with Saha Gnawa — early show",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Guilherme Monteiro",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "guilherme-monteiro"
+  },
+  "jason-lindner": {
+   "appearances": [
+    {
+     "date": "2026-11-29",
+     "event_id": "20261129-big-bar-miriam-elhajli",
+     "title": "Miriam Elhajli & Jason Lindner",
+     "venue": "Big Bar (75 E 7th St)"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-bar-lunatico-saha-gnawa",
+     "title": "New Year's Eve with Saha Gnawa — early show",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Jason Lindner",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "jason-lindner"
+  },
+  "jimmy-macbride": {
+   "appearances": [
+    {
+     "date": "2026-12-22",
+     "event_id": "20261222-jazz-gallery-jamile",
+     "title": "Jamile Quartet feat. Steve Wilson",
+     "venue": "The Jazz Gallery"
+    },
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Jimmy Macbride",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "jimmy-macbride"
+  },
+  "kush-abadey": {
+   "appearances": [
+    {
+     "date": "2027-01-02",
+     "event_id": "20270102-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Mark Shim — Rashaan Carter",
+     "venue": "Close Up"
+    },
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+     "venue": "Close Up"
+    }
+   ],
+   "name": "Kush Abadey",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "kush-abadey"
+  },
+  "lucas-pino": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Lucas Pino",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "lucas-pino"
+  },
+  "maalem-hassan-ben-jaafer": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-bar-lunatico-saha-gnawa",
+     "title": "New Year's Eve with Saha Gnawa — early show",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Maâlem Hassan Ben Jaafer",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "maalem-hassan-ben-jaafer"
+  },
+  "marcus-gilmore": {
+   "appearances": [
+    {
+     "date": "2026-05-01",
+     "event_id": "20260501-roulette-billy-hart",
+     "title": "Long Play Festival 2026 — Day 3: Billy Hart Quartet // BlankFor.ms with Jason Moran and Marcus Gilmore",
+     "venue": "Roulette"
+    },
+    {
+     "date": "2026-08-08",
+     "event_id": "20260808-lefrak-center-jason-moran",
+     "title": "BKLYN Jazz Festival (All-day)",
+     "venue": "LeFrak Center at Lakeside"
+    },
+    {
+     "date": "2026-09-09",
+     "event_id": "20260909-public-records-brandon-seabrook",
+     "title": "Brandon Seabrook: Utility Modern (w/ Bill Frisell, Marcus Gilmore, Rashaan Carter)",
+     "venue": "Public Records"
+    },
+    {
+     "date": "2026-09-19",
+     "event_id": "20260919-roulette-jason-moran",
+     "title": "Red Hook Records 5th Anniversary — Night 2: Jason Moran / BlankFor.ms / Marcus Gilmore + Caroline Davis / Qasim Naqvi / Grey Mcmurray",
+     "venue": "Roulette"
+    },
+    {
+     "date": "2026-10-16",
+     "event_id": "20261016-bric-house-bilal",
+     "title": "BRIC JazzFest 2026: Night 1 — Radical Joy",
+     "venue": "BRIC House"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-village-vanguard-chris-potter",
+     "title": "NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM",
+     "venue": "Village Vanguard"
+    }
+   ],
+   "name": "Marcus Gilmore",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "marcus-gilmore"
+  },
+  "nick-finzer": {
+   "appearances": [
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-smalls-jazz-club-lucas-pino",
+     "title": "Lucas Pino Nonet",
+     "venue": "Smalls Jazz Club"
+    }
+   ],
+   "name": "Nick Finzer",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "nick-finzer"
+  },
+  "rashaan-carter": {
+   "appearances": [
+    {
+     "date": "2026-04-14",
+     "event_id": "20260414-roulette-maria-grand",
+     "title": "Maria Grand Quartet // Nite Bjuti",
+     "venue": "Roulette"
+    },
+    {
+     "date": "2026-09-09",
+     "event_id": "20260909-public-records-brandon-seabrook",
+     "title": "Brandon Seabrook: Utility Modern (w/ Bill Frisell, Marcus Gilmore, Rashaan Carter)",
+     "venue": "Public Records"
+    },
+    {
+     "date": "2027-01-02",
+     "event_id": "20270102-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Mark Shim — Rashaan Carter",
+     "venue": "Close Up"
+    },
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+     "venue": "Close Up"
+    }
+   ],
+   "name": "Rashaan Carter",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "rashaan-carter"
+  },
+  "saha-gnawa": {
+   "appearances": [
+    {
+     "date": "2026-04-11",
+     "event_id": "20260411-drom-saha-gnawa",
+     "title": "WMI Presents: Saha Gnawa x El Khat",
+     "venue": "DROM"
+    },
+    {
+     "date": "2026-08-01",
+     "event_id": "20260801-dance-floor-elida-almeida",
+     "title": "Lincoln Center Summer for the City — globalFEST",
+     "venue": "The Dance Floor (Lincoln Center)"
+    },
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-bar-lunatico-saha-gnawa",
+     "title": "New Year's Eve with Saha Gnawa — early show",
+     "venue": "Bar LunÀtico"
+    }
+   ],
+   "name": "Saha Gnawa",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "saha-gnawa"
+  },
+  "scott-colley": {
+   "appearances": [
+    {
+     "date": "2026-12-31",
+     "event_id": "20261231-village-vanguard-chris-potter",
+     "title": "NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM",
+     "venue": "Village Vanguard"
+    }
+   ],
+   "name": "Scott Colley",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "scott-colley"
+  },
+  "slavic-soul-party": {
+   "appearances": [
+    {
+     "date": "2026-06-09",
+     "event_id": "20260609-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party! (Tuesday residency)",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-07-14",
+     "event_id": "20260714-barbes-slavic-soul-party-john",
+     "title": "Slavic Soul Party",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-09-08",
+     "event_id": "20260908-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party (weekly residency)",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-01",
+     "event_id": "20261201-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party!",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-08",
+     "event_id": "20261208-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party!",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-15",
+     "event_id": "20261215-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party!",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-22",
+     "event_id": "20261222-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party!",
+     "venue": "Barbès"
+    },
+    {
+     "date": "2026-12-29",
+     "event_id": "20261229-barbes-slavic-soul-party",
+     "title": "Slavic Soul Party!",
+     "venue": "Barbès"
+    }
+   ],
+   "name": "Slavic Soul Party!",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "slavic-soul-party"
+  },
+  "tim-watson": {
+   "appearances": [
+    {
+     "date": "2027-01-03",
+     "event_id": "20270103-close-up-kush-abadey",
+     "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+     "venue": "Close Up"
+    }
+   ],
+   "name": "Tim Watson",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "tim-watson"
+  },
+  "tropical-vortex": {
+   "appearances": [
+    {
+     "date": "2026-12-28",
+     "event_id": "20261228-barbes-b-e-l",
+     "title": "Tropical Vortex presents: A.B.E.L.A.",
+     "venue": "Barbès"
+    }
+   ],
+   "name": "Tropical Vortex",
+   "related": [],
+   "schema": "cemoverse-public/1",
+   "slug": "tropical-vortex"
+  }
+ },
+ "as_of": "2026-12-28",
+ "events": [
+  {
+   "artists": [
+    {
+     "name": "Saha Gnawa",
+     "role": "headliner",
+     "slug": "saha-gnawa"
+    },
+    {
+     "name": "Maâlem Hassan Ben Jaafer",
+     "role": "support",
+     "slug": "maalem-hassan-ben-jaafer"
+    },
+    {
+     "name": "Daniel Freedman",
+     "role": "support",
+     "slug": "daniel-freedman"
+    },
+    {
+     "name": "Jason Lindner",
+     "role": "support",
+     "slug": "jason-lindner"
+    },
+    {
+     "name": "Guilherme Monteiro",
+     "role": "support",
+     "slug": "guilherme-monteiro"
+    }
+   ],
+   "date": "2026-12-31",
+   "doors": "19:00",
+   "free": false,
+   "ics": "ics/e/20261231-bar-lunatico-saha-gnawa.ics",
+   "id": "20261231-bar-lunatico-saha-gnawa",
+   "info_url": "https://events.ticketleap.com/tickets/bar-lunatico/new-year-s-eve-lunatico-w-saha-gnawa-early-show",
+   "note": "Maâlem Hassan Ben Jaafer with Daniel Freedman, Jason Lindner and Guilherme Monteiro, in a jazz room.",
+   "order": 2,
+   "owner_pick": false,
+   "slug": "20261231-bar-lunatico-saha-gnawa",
+   "status": "scheduled",
+   "time": "20:30",
+   "time_tbd": false,
+   "title": "New Year's Eve with Saha Gnawa — early show",
+   "venue": {
+    "name": "Bar LunÀtico",
+    "slug": "bar-lunatico"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "A.B.E.L.A",
+     "role": "headliner",
+     "slug": "b-e-l-a"
+    },
+    {
+     "name": "Tropical Vortex",
+     "role": "support",
+     "slug": "tropical-vortex"
+    }
+   ],
+   "date": "2026-12-28",
+   "free": false,
+   "ics": "ics/e/20261228-barbes-b-e-l.ics",
+   "id": "20261228-barbes-b-e-l",
+   "info_url": "https://viewcy.com/event/tropical_vortex_prese_250",
+   "note": "A collective of Latinx percussionists who treat technology as another ancestor, not a replacement for rhythm.",
+   "order": 4,
+   "owner_pick": false,
+   "slug": "20261228-barbes-b-e-l",
+   "status": "scheduled",
+   "ticket_url": "https://viewcy.com/event/tropical_vortex_prese_250",
+   "time": "21:00",
+   "time_tbd": false,
+   "title": "Tropical Vortex presents: A.B.E.L.A.",
+   "venue": {
+    "borough": "Brooklyn",
+    "name": "Barbès",
+    "neighborhood": "Park Slope",
+    "slug": "barbes"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Slavic Soul Party!",
+     "role": "headliner",
+     "slug": "slavic-soul-party"
+    }
+   ],
+   "date": "2026-12-29",
+   "end": {
+    "date": "2026-12-29",
+    "time": "23:00"
+   },
+   "free": false,
+   "ics": "ics/e/20261229-barbes-slavic-soul-party.ics",
+   "id": "20261229-barbes-slavic-soul-party",
+   "info_url": "https://viewcy.com/event/slavic_soul_party_287",
+   "note": "Brooklyn brass band, Balkan brass run through funk and jazz.",
+   "order": 8,
+   "owner_pick": false,
+   "slug": "20261229-barbes-slavic-soul-party",
+   "status": "scheduled",
+   "ticket_url": "https://viewcy.com/event/slavic_soul_party_287",
+   "time": "21:00",
+   "time_tbd": false,
+   "title": "Slavic Soul Party!",
+   "venue": {
+    "address": "376 9th St, Brooklyn",
+    "borough": "Brooklyn",
+    "name": "Barbès",
+    "neighborhood": "Park Slope",
+    "slug": "barbes"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Kush Abadey",
+     "role": "headliner",
+     "slug": "kush-abadey"
+    },
+    {
+     "name": "Emilio Modeste",
+     "role": "support",
+     "slug": "emilio-modeste"
+    },
+    {
+     "name": "Eden Ladin",
+     "role": "support",
+     "slug": "eden-ladin"
+    },
+    {
+     "name": "Tim Watson",
+     "role": "support",
+     "slug": "tim-watson"
+    },
+    {
+     "name": "Rashaan Carter",
+     "role": "support",
+     "slug": "rashaan-carter"
+    }
+   ],
+   "date": "2027-01-03",
+   "free": false,
+   "ics": "ics/e/20270103-close-up-kush-abadey.ics",
+   "id": "20270103-close-up-kush-abadey",
+   "info_url": "https://viewcy.com/event/kush_abadey_2",
+   "note": "Eden Ladin and Tim Watson join Kush Abadey, Emilio Modeste and Rashaan Carter for a quintet.",
+   "order": 11,
+   "owner_pick": false,
+   "slug": "20270103-close-up-kush-abadey",
+   "status": "scheduled",
+   "ticket_url": "https://viewcy.com/event/kush_abadey_2",
+   "time": "19:30",
+   "time_tbd": false,
+   "title": "Kush Abadey — Emilio Modeste — Eden Ladin — Tim Watson — Rashaan Carter",
+   "venue": {
+    "borough": "Manhattan",
+    "name": "Close Up",
+    "neighborhood": "Lower East Side",
+    "slug": "close-up"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Lucas Pino",
+     "role": "headliner",
+     "slug": "lucas-pino"
+    },
+    {
+     "name": "Anthony Hervey",
+     "role": "support",
+     "slug": "anthony-hervey"
+    },
+    {
+     "name": "Alex LoRe",
+     "role": "support",
+     "slug": "alex-lore"
+    },
+    {
+     "name": "Nick Finzer",
+     "role": "support",
+     "slug": "nick-finzer"
+    },
+    {
+     "name": "Andrew Gutauskas",
+     "role": "support",
+     "slug": "andrew-gutauskas"
+    },
+    {
+     "name": "Alex Wintz",
+     "role": "support",
+     "slug": "alex-wintz"
+    },
+    {
+     "name": "Glenn Zaleski",
+     "role": "support",
+     "slug": "glenn-zaleski"
+    },
+    {
+     "name": "Desmond White",
+     "role": "support",
+     "slug": "desmond-white"
+    },
+    {
+     "name": "Jimmy Macbride",
+     "role": "support",
+     "slug": "jimmy-macbride"
+    }
+   ],
+   "date": "2026-12-29",
+   "free": false,
+   "ics": "ics/e/20261229-smalls-jazz-club-lucas-pino.ics",
+   "id": "20261229-smalls-jazz-club-lucas-pino",
+   "info_url": "https://smallslive.com/events/34635-lucas-pino-nonet",
+   "note": "Nine on the bandstand: Alex LoRe, Nick Finzer, Alex Wintz, Glenn Zaleski and Jimmy Macbride among them.",
+   "order": 13,
+   "owner_pick": false,
+   "slug": "20261229-smalls-jazz-club-lucas-pino",
+   "status": "scheduled",
+   "time": "21:00",
+   "time_tbd": false,
+   "title": "Lucas Pino Nonet",
+   "venue": {
+    "borough": "Manhattan",
+    "name": "Smalls Jazz Club",
+    "neighborhood": "Greenwich Village",
+    "slug": "smalls-jazz-club"
+   },
+   "week_id": "2026-w53"
+  },
+  {
+   "artists": [
+    {
+     "name": "Chris Potter",
+     "role": "headliner",
+     "slug": "chris-potter"
+    },
+    {
+     "name": "Craig Taborn",
+     "role": "support",
+     "slug": "craig-taborn"
+    },
+    {
+     "name": "Scott Colley",
+     "role": "support",
+     "slug": "scott-colley"
+    },
+    {
+     "name": "Marcus Gilmore",
+     "role": "support",
+     "slug": "marcus-gilmore"
+    }
+   ],
+   "date": "2026-12-31",
+   "free": false,
+   "ics": "ics/e/20261231-village-vanguard-chris-potter.ics",
+   "id": "20261231-village-vanguard-chris-potter",
+   "info_url": "https://vv.squadup.com/artists/nye-2027-chris-potter-quartet",
+   "note": "Craig Taborn, Scott Colley and Marcus Gilmore: Potter's working quartet, two sets at the Vanguard.",
+   "order": 15,
+   "owner_pick": false,
+   "slug": "20261231-village-vanguard-chris-potter",
+   "status": "scheduled",
+   "ticket_url": "https://vv.squadup.com/artists/nye-2027-chris-potter-quartet",
+   "time": "21:00",
+   "time_tbd": false,
+   "title": "NYE 2027: Chris Potter Quartet — 9:00 and 11:00 PM",
+   "venue": {
+    "borough": "Manhattan",
+    "name": "Village Vanguard",
+    "neighborhood": "West Village",
+    "slug": "village-vanguard"
+   },
+   "week_id": "2026-w53"
+  }
+ ],
+ "previous": [],
+ "schema": "cemoverse-public/1",
+ "week": {
+  "days": {
+   "2026-12-29": {
+    "by": "cemoverse",
+    "text": "Balkan brass in Park Slope or a nine-piece at Smalls. Same start, two boroughs."
+   },
+   "2026-12-30": {
+    "by": "cemoverse",
+    "text": "Forró at Bar LunÀtico, then Juliana Huxtable's SHOCK VALUE at H0L0 until morning."
+   },
+   "2026-12-31": {
+    "by": "cemoverse",
+    "text": "Cumbia at Barbès, Gnawa at Bar LunÀtico, punk at TV Eye, Chris Potter at the Vanguard, or a club weekend that starts tonight."
+   },
+   "2027-01-03": {
+    "by": "cemoverse",
+    "text": "Kush Abadey's quintet in a small room or Birdland's Latin big band."
+   }
+  },
+  "ends": "2027-01-03",
+  "id": "2026-w53",
+  "label": "December 28, 2026–January 3, 2027",
+  "lede": "A short week that leans into New Year's Eve: Saha Gnawa at Bar LunÀtico, Los Cumpleaños at Barbès, Kid Congo Powers and Mick Collins at TV Eye, and Nowadays running nonstop into Sunday.",
+  "order": [
+   "20261231-bar-lunatico-saha-gnawa",
+   "20261228-barbes-b-e-l",
+   "20261229-barbes-slavic-soul-party",
+   "20270103-close-up-kush-abadey",
+   "20261229-smalls-jazz-club-lucas-pino",
+   "20261231-village-vanguard-chris-potter"
+  ],
+  "owner_picks": [],
+  "starts": "2026-12-28"
+ }
+}
