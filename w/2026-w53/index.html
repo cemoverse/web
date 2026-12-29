@@ -221,9 +221,10 @@ details.more summary{display:inline-block;cursor:pointer;padding-block:calc((var
 .cr-moved{margin:var(--s-2) 0 0;font:400 var(--t--1)/1.4 var(--f-mono);color:var(--c-ink-2)}
 /* guides: a short list between the albums and Previous transmissions */
 .insta-row{display:flex;gap:var(--s-4);margin-top:var(--s-5);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s-3);-webkit-overflow-scrolling:touch}
-.insta-row > *{flex:0 0 min(20.5rem,86vw);scroll-snap-align:start;min-width:0}
-.insta-row .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:100%!important;border:2px solid var(--c-ink)!important;border-radius:0!important;box-shadow:none!important}
-.insta-row a.insta-link{display:flex;align-items:center;min-height:var(--tap)}
+/* Instagram's own embed page in a frame, cut off below the picture: its 54px header, then the picture (4:5 unless
+   instagram.json says another ratio). No Instagram script on the page. */
+.insta-item{flex:none;width:328px;height:calc(54px + 328px * var(--ar,1.25));overflow:hidden;scroll-snap-align:start;border:2px solid var(--c-ink);box-sizing:content-box;background:#fff}
+.insta-item iframe{display:block;width:328px;height:60rem;border:0}
 .guides ul{list-style:none;margin:var(--s-5) 0 0;padding:0;max-width:var(--measure);border-top:1px solid var(--c-ink)}
 .guides li{border-bottom:1px solid var(--c-rule)}
 .guides a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--s-3);min-height:var(--tap);padding:var(--s-2) 0;text-decoration:none}
@@ -416,12 +417,16 @@ window.CMV_DATA = {"albums":[],"archive":[],"artists":{"abby-jeanne-and-the-shad
     ' vec2 px=gl_FragCoord.xy;vec2 uv=px/uRes;float asp=uRes.x/uRes.y;vec2 p=vec2(uv.x*asp,uv.y);',
     ' float cell=max(5.0,min(uRes.x,uRes.y)/34.0);',
     ' vec2 o=vec2(uSeed*41.0,uSeed*17.0);',
-    ' float da=fbm(p*2.2+o)*0.55-0.12;float db=fbm(p*1.7+o+9.0)*0.5-0.15;',
+    // lava lamp: the wash under the dots drifts and each show's blob wanders on its own slow orbit (a minute or so a lap)
+    ' vec2 fl=vec2(sin(uTime*0.050),cos(uTime*0.043))*0.38;',
+    ' float da=fbm(p*2.2+o+fl)*0.55-0.12;float db=fbm(p*1.7+o+9.0-fl.yx*1.2)*0.5-0.15;',
     ' for(int i=0;i<16;i++){',
     '  if(float(i)>=uCount) break;',
     '  vec4 s=uShows[i];',
     '  vec2 c=vec2((0.1+0.8*s.x)*asp,0.15+0.7*(1.0-s.y));',
-    '  vec2 d=p-c;float r=0.10+0.12*s.z+0.06*s.w;',
+    '  float ph=float(i)*2.4+uSeed*6.283;',
+    '  c+=vec2(sin(uTime*0.110+ph)+0.5*sin(uTime*0.063+ph*2.3),cos(uTime*0.087+ph*1.7)+0.5*cos(uTime*0.071+ph*0.6))*0.055;',
+    '  vec2 d=p-c;float r=(0.10+0.12*s.z+0.06*s.w)*(1.0+0.14*sin(uTime*0.075+ph*0.9));',
     '  float b=exp(-dot(d,d)/(r*r));',
     '  float late=smoothstep(0.35,0.65,s.y);',
     '  da+=b*(1.0-late)*0.8+b*0.04;db+=b*late*0.8+b*0.04;',
@@ -1039,18 +1044,18 @@ window.CMV_DATA = {"albums":[],"archive":[],"artists":{"abby-jeanne-and-the-shad
   /* the one social link; set the handle here */
   var SITE = { instagram: 'https://www.instagram.com/cemoverse.xyz/' };
   /* Latest posts: instagram.json at the site root lists up to four post links. No links, a bad file or no network:
-     the section stays hidden and Instagram's script is never loaded. */
+     the section stays hidden and nothing is loaded from Instagram. */
   (function () {
     var sec = document.getElementById('insta'); if (!sec || !window.fetch) return;
     fetch(sec.getAttribute('data-src'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       var posts = ((d && d.posts) || []).filter(function (u) { return typeof u === 'string' && /^https:\/\/www\.instagram\.com\/(p|reel)\/[\w-]+\/?$/.test(u); }).slice(0, 4);
       if (!posts.length) return;
-      document.getElementById('insta-row').innerHTML = posts.map(function (u) {
-        return '<blockquote class="instagram-media" data-instgrm-permalink="' + u + '" data-instgrm-version="14"><a class="insta-link" href="' + u + '" rel="noopener">See this post on Instagram</a></blockquote>';
+      document.getElementById('insta-row').innerHTML = posts.map(function (u, i) {
+        return '<div class="insta-item"><iframe src="' + u.replace(/\/?$/, '/') + 'embed/" title="Cemoverse on Instagram, post ' + (i + 1) + '" loading="lazy" scrolling="no"></iframe></div>';
       }).join('');
       document.getElementById('insta-all').href = SITE.instagram;
       sec.hidden = false;
-      var js = document.createElement('script'); js.async = true; js.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(js);
+      if (+d.ratio >= 0.5 && +d.ratio <= 2) sec.style.setProperty('--ar', +d.ratio);
     }).catch(function () {});
   })();
   (function () { var a = document.getElementById('ig-mast'); if (a) { if (SITE.instagram) a.href = SITE.instagram; else a.setAttribute('aria-disabled', 'true'); } })();
