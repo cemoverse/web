@@ -8,7 +8,7 @@ usage: /usr/bin/python3 tools/build.py [--root DIR] [--check]
           <root>/archive/index.html    every week, newest first
   --check writes nothing and exits 1 if a build would change a file.
 Deterministic: no clock, sorted keys, and a file is written only when its bytes change.
-exit: 0 ok · 1 --check found changes · 2 bad input, or a page that breaks a rule in lint() (nothing is written)
+exit: 0 ok · 1 --check found changes · 2 bad input, a template that breaks a rule in lint(), or a price/age field in the data (nothing is written)
 
 The page script reads window.CMV_DATA. page_data() builds it from the export field by field, so nothing else in the
 export reaches a page:
@@ -37,13 +37,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(os.path.dirname(HERE), "site")
 ROBOTS = '<meta name="robots" content="noindex">'
 
-# Rules every built page must pass, checked on the whole HTML source (markup, script, comments and data).
+# Rules for the templates' own source (markup, script, comments): what we write must never say these. The show data
+# is not word-checked here: an act can be called "Spider" or "Model", and the copy was approved upstream.
 RULES = [
     ("word list", re.compile(r"\b(spiders?|agents?|bots?|models?|personas?|boards?|shortlists?|registr(?:y|ies)|curation)\b", re.I)),
     ("word list", re.compile(r"\bA\.?I\b\.?")),
     ("price", re.compile(r"[$€£]\s?\d|\b\d+\s?(?:usd|dollars|bucks)\b|\"(?:price|free|cost)\w*\"\s*:", re.I)),
     ("age limit", re.compile(r"(?<![\w.])(?:16|18|19|21)\+(?![\w(.])|\ball[- ]ages\b|\b(?:16|18|19|21)\s?(?:and|&)\s?(?:over|up|older)\b|\"age\w*\"\s*:", re.I)),
 ]
+
+
+# The one check on a built page's data: the export never carries price or age fields.
+DATA_KEYS = re.compile(r"\"(?:price|cost|age)\w*\"\s*:", re.I)
 
 
 class Stop(Exception):
@@ -198,7 +203,8 @@ def build(root):
         out["w/%s/index.html" % doc["week"]["id"]] = issue_page(issue_tpl, doc, weeks[:i], "../../", "../")
     out["index.html"] = issue_page(issue_tpl, weeks[-1], weeks[:-1], "", "w/")
     out["archive/index.html"] = archive_page(archive_tpl, issue_tpl, weeks)
-    bad = ["%s: %s" % (path, p) for path in sorted(out) for p in lint(out[path])]
+    bad = ["site/%s: %s" % (n, p) for n, t in (("issue.tpl.html", issue_tpl), ("archive.tpl.html", archive_tpl)) for p in lint(t)]
+    bad += ["%s: data key %s" % (path, m.group(0)) for path in sorted(out) for m in DATA_KEYS.finditer(out[path])]
     if bad:
         raise Stop("a page breaks a rule, nothing written\n  " + "\n  ".join(bad[:20]))
     return out

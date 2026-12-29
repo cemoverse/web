@@ -23,8 +23,8 @@ pages are relative, so the site works under `/web/` and at a domain root.
 - `site/archive.tpl.html` is the list of issues; it takes its tokens and type from the issue template.
 - `tools/build.py` fills the templates. Its docstring lists, field by field, what goes from the export into a page.
   A module with no data (Cem's picks, the meetup note, albums, guides, earlier weeks) is left out of the page.
-- The build stops, and writes nothing, if a page would carry a price, an age limit, or one of the words
-  listed in `RULES`.
+- The build stops, and writes nothing, if a template carries one of the words listed in `RULES`, or if a
+  price or age field reaches a page. Show titles, names and notes are published as approved, never word-checked.
 - Pages carry `<meta name="robots" content="noindex">` while `NOINDEX` in `tools/build.py` is `True`.
 
 Tests: `/usr/bin/python3 -m unittest discover -s tools/tests` (the script syntax check needs `node`).

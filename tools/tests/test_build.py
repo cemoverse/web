@@ -127,11 +127,14 @@ class BuildFromSample(SiteCase):
 
 
 class Rules(SiteCase):
-    def test_built_pages_pass_every_rule(self):
+    def test_templates_pass_every_rule_and_pages_carry_no_price_or_age_field(self):
+        for name in ("issue.tpl.html", "archive.tpl.html"):
+            with open(os.path.join(build.SITE, name), encoding="utf-8") as f:
+                self.assertEqual(build.lint(f.read()), [], name)
         self.add_earlier_week()
         run(self.root)
         for path, page in self.pages().items():
-            self.assertEqual(build.lint(page), [], path)
+            self.assertIsNone(build.DATA_KEYS.search(page), path)
             self.assertNotIn("@@", page, path)
             self.assertNotIn("<!--", page, path)
 
@@ -146,17 +149,17 @@ class Rules(SiteCase):
         for text in fine:
             self.assertEqual(build.lint(text), [], text)
 
-    def test_a_forbidden_word_in_the_data_stops_the_build(self):
+    def test_an_act_named_like_a_listed_word_still_publishes(self):
+        """The word list is for our own templates. Show data is never word-checked: the copy was approved upstream."""
         path = os.path.join(self.root, "data", "weeks", "2026-w53.json")
         with open(path, encoding="utf-8") as f:
             doc = json.load(f)
-        doc["events"][0]["note"] = "Picked by the bots."
+        doc["events"][0]["title"] = "Spider Model with DJ Agent"
         with open(path, "w", encoding="utf-8") as f:
             json.dump(doc, f)
         code, out = run(self.root)
-        self.assertEqual(code, 2)
-        self.assertIn("word list", out)
-        self.assertFalse(os.path.exists(os.path.join(self.root, "index.html")))
+        self.assertEqual(code, 0, out)
+        self.assertIn("Spider Model with DJ Agent", self.pages()["index.html"])
 
     def test_only_listed_fields_reach_the_page(self):
         """The only prose about shows is the lede, the day notes and each event's note; no price or age field."""
