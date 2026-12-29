@@ -1,5 +1,6 @@
 """Tests for tools/build.py. Run: /usr/bin/python3 -m unittest discover -s tools/tests"""
 import copy
+import datetime
 import io
 import json
 import os
@@ -123,12 +124,15 @@ class BuildFromSample(SiteCase):
         self.addCleanup(setattr, build, "NOINDEX", build.NOINDEX)
         build.NOINDEX = False
         for path, page in build.build(self.root).items():
-            self.assertNotIn("robots", page, path)
+            if path.startswith("cards/"):   # pictures for Instagram, never a search result
+                self.assertEqual(page.count(build.ROBOTS), 1, path)
+            else:
+                self.assertNotIn("robots", page, path)
 
 
 class Rules(SiteCase):
     def test_templates_pass_every_rule_and_pages_carry_no_price_or_age_field(self):
-        for name in ("issue.tpl.html", "archive.tpl.html"):
+        for name in ("issue.tpl.html", "archive.tpl.html", "cards.tpl.html"):
             with open(os.path.join(build.SITE, name), encoding="utf-8") as f:
                 self.assertEqual(build.lint(f.read()), [], name)
         self.add_earlier_week()
@@ -239,6 +243,110 @@ class Rules(SiteCase):
         page = read(self.root, W53)
         self.assertIn("CUR.inks", page)
         self.assertIn("[?&]combo=", page)
+
+
+CARDS = "cards/2026-w53/index.html"
+
+
+def cards_data(page):
+    return json.loads(re.search(r"window\.CMV_CARDS = (.*);\n", page).group(1))
+
+
+class Cards(SiteCase):
+    def week(self, edit=None):
+        path = os.path.join(self.root, "data", "weeks", "2026-w53.json")
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        if edit:
+            edit(doc)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(doc, f, ensure_ascii=False)
+        return doc
+
+    def test_cover_one_card_per_day_with_shows_and_a_closing_card(self):
+        doc = self.week()
+        self.assertEqual(run(self.root)[0], 0)
+        page = read(self.root, CARDS)
+        data = cards_data(page)
+        self.assertEqual([c["kind"] for c in data["cards"]], ["cover", "day", "day", "day", "day", "close"])
+        self.assertEqual([c["date"] for c in data["cards"][1:-1]], ["2026-12-28", "2026-12-29", "2026-12-31", "2027-01-03"])
+        self.assertEqual(data["week"], {"id": "2026-w53", "label": doc["week"]["label"], "lede": doc["week"]["lede"], "no": 53})
+        self.assertEqual([i["name"] for i in data["inks"]], ["Teal", "Orange"])  # week 53 in the page's rotation
+        nye = data["cards"][3]
+        self.assertEqual(nye["note"], doc["week"]["days"]["2026-12-31"]["text"])
+        self.assertEqual([(s["time"], s["lead"], s["venue"]) for s in nye["shows"]],
+                         [("8:30 pm", "Saha Gnawa", "Bar LunÀtico"), ("9 pm", "Chris Potter", "Village Vanguard")])
+        self.assertEqual(set(nye["shows"][0]), {"time", "lead", "venue", "at", "pick"})
+        self.assertFalse(any(s["pick"] for c in data["cards"] if c["kind"] == "day" for s in c["shows"]))
+        self.assertIn("<title>Cemoverse · Week 53 · cards</title>", page)
+        self.assertIn("--c-bg:#EEF0F1", page)                       # the issue page's own tokens
+        self.assertIn('data-theme="light"', page)
+        self.assertNotIn("WebGL", page)
+        self.assertNotIn("requestAnimationFrame", page)
+        self.assertNotIn("animation", page)
+
+    def test_inks_follow_the_week_and_picks_get_the_star_data(self):
+        def edit(doc):
+            doc["week"]["inks"] = {"combo": 14}
+            doc["events"][0]["owner_pick"] = True
+            doc["events"][1]["status"] = "cancelled"
+        self.week(edit)
+        run(self.root)
+        data = cards_data(read(self.root, CARDS))
+        self.assertEqual([(i["name"], i["hex"]) for i in data["inks"]], [("Blue", "#0078BF"), ("Sunflower", "#FFB511")])
+        shows = [s for c in data["cards"] if c["kind"] == "day" for s in c["shows"]]
+        self.assertEqual([s["lead"] for s in shows if s["pick"]], ["Saha Gnawa"])
+        self.assertEqual(len(shows), 5)  # the cancelled show has no line, and its day no card
+        self.assertEqual([c["date"] for c in data["cards"] if c["kind"] == "day"], ["2026-12-29", "2026-12-31", "2027-01-03"])
+
+    def busy(self, days):
+        """A week whose first day has eight shows, on `days` days in all."""
+        def edit(doc):
+            base = doc["events"][0]
+            doc["events"] = []
+            for n in range(8 + days - 1):
+                e = copy.deepcopy(base)
+                day = 0 if n < 8 else n - 7
+                e.update(id="e%d" % n, title="Show %d" % n, date=(datetime.date(2026, 12, 28) + datetime.timedelta(day)).isoformat(), time="%02d:00" % (23 - n % 8))
+                e["artists"] = [{"name": "Act %d" % n, "slug": "act-%d" % n, "role": "headliner"}] * (4 if n == 0 else 1)
+                doc["events"].append(e)
+        self.week(edit)
+        run(self.root)
+        return cards_data(read(self.root, CARDS))["cards"]
+
+    def test_a_busy_day_splits_while_there_is_room(self):
+        cards = self.busy(days=3)
+        self.assertEqual([c["kind"] for c in cards], ["cover", "day", "day", "day", "day", "close"])
+        first, second = cards[1], cards[2]
+        self.assertEqual((first["part"], second["part"], first["date"], second["date"]), ([1, 2], [2, 2], "2026-12-28", "2026-12-28"))
+        self.assertEqual([s["lead"] for s in first["shows"] + second["shows"]], ["Act %d" % n for n in range(7, 0, -1)] + ["Act 0, Act 0"])
+        self.assertEqual(second["shows"][-1]["extra"], 2)  # four headliners: two named, "+2"
+        self.assertNotIn("more", first)
+        self.assertNotIn("more", second)
+
+    def test_a_full_week_truncates_and_never_passes_eight_cards(self):
+        cards = self.busy(days=6)
+        self.assertEqual(len(cards), build.CARDS_MAX)
+        self.assertEqual([c["kind"] for c in cards], ["cover"] + ["day"] * 6 + ["close"])
+        first = cards[1]
+        self.assertEqual((len(first["shows"]), first["more"]), (build.CARD_ROWS, 3))
+        self.assertEqual([s["lead"] for s in first["shows"]], ["Act 4", "Act 3", "Act 2", "Act 1", "Act 0, Act 0"])  # the issue's first five, by time
+        cards = self.busy(days=7)
+        self.assertEqual([c["kind"] for c in cards], ["cover"] + ["day"] * 7)  # seven days: the cover's footer signs off
+        self.assertIn("more on the site", read(self.root, CARDS))
+
+    def test_only_listed_fields_reach_the_cards(self):
+        def edit(doc):
+            doc["events"][0].update(description="LEAK-1", price={"min": 1}, age="LEAK-2")
+            doc["week"]["summary"] = "LEAK-3"
+        doc = self.week(edit)
+        run(self.root)
+        page = read(self.root, CARDS)
+        self.assertNotIn("LEAK", page)
+        for e in doc["events"]:
+            self.assertNotIn(e["note"], page)  # cards carry the lede and the day notes; show notes stay on the site
+            self.assertNotIn(e.get("ticket_url") or "no-link", page)
+        self.assertEqual(set(cards_data(page)), {"week", "cards", "field", "inks"})
 
 
 class Links(SiteCase):
