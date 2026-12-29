@@ -6,7 +6,7 @@ usage: /usr/bin/python3 tools/build.py [--root DIR] [--check]
   writes  <root>/w/<week>/index.html   one page per week
           <root>/index.html            the newest week
           <root>/archive/index.html    every week, newest first
-          <root>/cards/<week>/index.html   the issue as 1080x1350 cards for Instagram: ?card=N shows one, no
+          <root>/cards/<week>/index.html   the issue as 1080x1350 cards for Instagram: ?card=N shows one, ?card=week the whole week on one picture, no
                                        parameter shows them all in a row; always noindex (cards_data() below)
   --check writes nothing and exits 1 if a build would change a file.
 Deterministic: no clock, sorted keys, and a file is written only when its bytes change.
@@ -36,6 +36,7 @@ import sys
 
 NOINDEX = True          # one switch: every built page carries <meta name="robots" content="noindex"> while this is True
 ARCHIVE_TILES = 8       # earlier weeks shown under an issue; archive/ lists them all
+ONE_ROWS = 18           # shows on the single picture of the week
 CARDS_MAX = 8           # Instagram cards per issue: cover + days + closing
 CARD_ROWS = 5           # show lines on one day card
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -193,12 +194,20 @@ def cards_data(doc, inks):
             cards.append(card)
     if close:
         cards.append({"kind": "close"})
+    # the whole week on one picture (?card=week): the owner's picks when the week has any, else every show
+    picks = [e for e in live(doc) if e.get("owner_pick")]
+    chosen = sorted(picks or live(doc), key=lambda e: (e["date"], e.get("time") or e.get("doors") or "99"))[:ONE_ROWS]
+    one = {"picks": bool(picks), "more": len(live(doc)) - len(chosen), "days": []}
+    for e in chosen:
+        if not one["days"] or one["days"][-1]["date"] != e["date"]:
+            one["days"].append({"date": e["date"], "shows": []})
+        one["days"][-1]["shows"].append(take(card_show(e), ("lead", "extra", "venue", "pick")))
     day0 = datetime.date.fromisoformat(w["starts"])
     field = [[round((datetime.date.fromisoformat(e["date"]) - day0).days / 6.0, 3), hour(e), 1 if e.get("owner_pick") else 0]
              for e in live(doc)[:16]]
     combo = (w.get("inks") or {}).get("combo")
     pair = inks["combos"][combo if isinstance(combo, int) and 0 <= combo < len(inks["combos"]) else (week_no(doc) + 8) % 20]
-    return {"week": dict(take(w, ("id", "label", "lede")), no=week_no(doc)), "cards": cards, "field": field,
+    return {"week": dict(take(w, ("id", "label", "lede")), no=week_no(doc)), "cards": cards, "one": one, "field": field,
             "inks": [take(inks["inks"][n], ("name", "hex", "tl")) for n in pair]}
 
 
