@@ -4,12 +4,6 @@
   "abby-jeanne-and-the-shadowband": {
    "appearances": [
     {
-     "date": "2026-08-29",
-     "event_id": "20260829-tv-eye-abby-jeanne",
-     "title": "NY NIGHT TRAIN PRESENTS — Abby Jeanne & The Shadowband",
-     "venue": "TV Eye, The Ballroom"
-    },
-    {
      "date": "2026-12-31",
      "event_id": "20261231-tv-eye-wolfmanhattan-project",
      "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
@@ -108,18 +102,6 @@
   "b-e-l-a": {
    "appearances": [
     {
-     "date": "2026-07-27",
-     "event_id": "20260727-barbes-b-e-l",
-     "title": "Tropical Vortex Presents: A.B.E.L.A",
-     "venue": "Barbès"
-    },
-    {
-     "date": "2026-11-23",
-     "event_id": "20261123-barbes-b-e-l",
-     "title": "Tropical Vortex presents: A.B.E.L.A.",
-     "venue": "Barbès"
-    },
-    {
      "date": "2026-12-28",
      "event_id": "20261228-barbes-b-e-l",
      "title": "Tropical Vortex presents: A.B.E.L.A.",
@@ -147,12 +129,6 @@
   },
   "birdland-latin-jazz-orchestra": {
    "appearances": [
-    {
-     "date": "2026-07-19",
-     "event_id": "20260719-birdland-birdland-latin-jazz-orchestra",
-     "title": "Birdland Latin Jazz Orchestra",
-     "venue": "Birdland"
-    },
     {
      "date": "2027-01-03",
      "event_id": "20270103-birdland-birdland-latin-jazz-orchestra",
@@ -251,18 +227,6 @@
   },
   "craig-taborn": {
    "appearances": [
-    {
-     "date": "2026-06-25",
-     "event_id": "20260625-abrons-arts-center-craig-taborn",
-     "title": "Vision Festival 30 — Night Three: Craig Taborn / Tomeka Reid + James Brandon Lewis / Alexis Marcelo",
-     "venue": "Abrons Arts Center"
-    },
-    {
-     "date": "2026-07-22",
-     "event_id": "20260722-stone-larry-ochs",
-     "title": "Ochs Residency (4 nights): Larry Ochs w/ rotating ensembles",
-     "venue": "The Stone"
-    },
     {
      "date": "2026-12-31",
      "event_id": "20261231-village-vanguard-chris-potter",
@@ -424,12 +388,6 @@
   "genre-is-death": {
    "appearances": [
     {
-     "date": "2026-03-13",
-     "event_id": "20260313-tv-eye-lydia-lunch",
-     "title": "Lydia Lunch / The Art Gray Noizz Quintet / Genre is Death / Skull Practitioners / Kilynn Lunsford / Weegee",
-     "venue": "TV Eye"
-    },
-    {
      "date": "2026-12-31",
      "event_id": "20261231-tv-eye-wolfmanhattan-project",
      "title": "NY Night Train 18th Annual Dusk ‘Til Dawn NEW YEARS BALL!",
@@ -500,12 +458,6 @@
   "jason-lindner": {
    "appearances": [
     {
-     "date": "2026-11-29",
-     "event_id": "20261129-big-bar-miriam-elhajli",
-     "title": "Miriam Elhajli & Jason Lindner",
-     "venue": "Big Bar (75 E 7th St)"
-    },
-    {
      "date": "2026-12-31",
      "event_id": "20261231-bar-lunatico-saha-gnawa",
      "title": "New Year's Eve with Saha Gnawa — early show",
@@ -520,12 +472,6 @@
   "jimmy-macbride": {
    "appearances": [
     {
-     "date": "2026-12-22",
-     "event_id": "20261222-jazz-gallery-jamile",
-     "title": "Jamile Quartet feat. Steve Wilson",
-     "venue": "The Jazz Gallery"
-    },
-    {
      "date": "2026-12-29",
      "event_id": "20261229-smalls-jazz-club-lucas-pino",
      "title": "Lucas Pino Nonet",
@@ -539,12 +485,6 @@
   },
   "jonathan-toubin": {
    "appearances": [
-    {
-     "date": "2026-08-29",
-     "event_id": "20260829-tv-eye-abby-jeanne",
-     "title": "NY NIGHT TRAIN PRESENTS — Abby Jeanne & The Shadowband",
-     "venue": "TV Eye, The Ballroom"
-    },
     {
      "date": "2026-12-31",
      "event_id": "20261231-tv-eye-wolfmanhattan-project",
@@ -594,12 +534,6 @@
   "laurel-halo": {
    "appearances": [
     {
-     "date": "2026-06-25",
-     "event_id": "20260625-pioneer-works-laurel-halo",
-     "title": "Laurel Halo + Ash Fure",
-     "venue": "Pioneer Works"
-    },
-    {
      "date": "2026-12-31",
      "event_id": "20261231-signal-signal-nye-weekender",
      "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
@@ -627,18 +561,6 @@
   },
   "los-cumpleanos": {
    "appearances": [
-    {
-     "date": "2026-07-31",
-     "event_id": "20260731-barbes-los-cumpleanos",
-     "title": "Los Cumpleaños",
-     "venue": "Barbès"
-    },
-    {
-     "date": "2026-09-11",
-     "event_id": "20260911-barbes-los-cumpleanos",
-     "title": "Los Cumpleaños",
-     "venue": "Barbès"
-    },
     {
      "date": "2026-12-31",
      "event_id": "20261231-barbes-los-cumpleanos",
@@ -695,36 +617,6 @@
   },
   "marcus-gilmore": {
    "appearances": [
-    {
-     "date": "2026-05-01",
-     "event_id": "20260501-roulette-billy-hart",
-     "title": "Long Play Festival 2026 — Day 3: Billy Hart Quartet // BlankFor.ms with Jason Moran and Marcus Gilmore",
-     "venue": "Roulette"
-    },
-    {
-     "date": "2026-08-08",
-     "event_id": "20260808-lefrak-center-jason-moran",
-     "title": "BKLYN Jazz Festival (All-day)",
-     "venue": "LeFrak Center at Lakeside"
-    },
-    {
-     "date": "2026-09-09",
-     "event_id": "20260909-public-records-brandon-seabrook",
-     "title": "Brandon Seabrook: Utility Modern (w/ Bill Frisell, Marcus Gilmore, Rashaan Carter)",
-     "venue": "Public Records"
-    },
-    {
-     "date": "2026-09-19",
-     "event_id": "20260919-roulette-jason-moran",
-     "title": "Red Hook Records 5th Anniversary — Night 2: Jason Moran / BlankFor.ms / Marcus Gilmore + Caroline Davis / Qasim Naqvi / Grey Mcmurray",
-     "venue": "Roulette"
-    },
-    {
-     "date": "2026-10-16",
-     "event_id": "20261016-bric-house-bilal",
-     "title": "BRIC JazzFest 2026: Night 1 — Radical Joy",
-     "venue": "BRIC House"
-    },
     {
      "date": "2026-12-31",
      "event_id": "20261231-village-vanguard-chris-potter",
@@ -810,12 +702,6 @@
   "nick-leon": {
    "appearances": [
     {
-     "date": "2026-08-12",
-     "event_id": "20260812-beatport-live-ela-minus",
-     "title": "Ela Minus b2b Nick León [DJ set]",
-     "venue": "Beatport Live (venue announced on registration)"
-    },
-    {
      "date": "2026-12-30",
      "event_id": "20261230-h0l0-shock-value",
      "title": "Juliana Huxtable presents: SHOCK VALUE (feat. Nick León)",
@@ -858,12 +744,6 @@
   "primo": {
    "appearances": [
     {
-     "date": "2026-07-18",
-     "event_id": "20260718-nowadays-nema-han",
-     "title": "Dripping Nonstop: Baby Leo, Cry, DJ Plead, Doula, Foodman, Isabella Koen, Mark Ernestus + more",
-     "venue": "Nowadays"
-    },
-    {
      "date": "2026-12-31",
      "event_id": "20261231-signal-signal-nye-weekender",
      "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
@@ -877,18 +757,6 @@
   },
   "rashaan-carter": {
    "appearances": [
-    {
-     "date": "2026-04-14",
-     "event_id": "20260414-roulette-maria-grand",
-     "title": "Maria Grand Quartet // Nite Bjuti",
-     "venue": "Roulette"
-    },
-    {
-     "date": "2026-09-09",
-     "event_id": "20260909-public-records-brandon-seabrook",
-     "title": "Brandon Seabrook: Utility Modern (w/ Bill Frisell, Marcus Gilmore, Rashaan Carter)",
-     "venue": "Public Records"
-    },
     {
      "date": "2027-01-02",
      "event_id": "20270102-close-up-kush-abadey",
@@ -909,12 +777,6 @@
   },
   "regularfantasy": {
    "appearances": [
-    {
-     "date": "2026-05-09",
-     "event_id": "20260509-elsewhere-ross-from-friends",
-     "title": "Ross From Friends (DJ Set), Regularfantasy, Perna",
-     "venue": "Elsewhere (The Rooftop)"
-    },
     {
      "date": "2026-12-31",
      "event_id": "20261231-signal-signal-nye-weekender",
@@ -943,18 +805,6 @@
   },
   "saha-gnawa": {
    "appearances": [
-    {
-     "date": "2026-04-11",
-     "event_id": "20260411-drom-saha-gnawa",
-     "title": "WMI Presents: Saha Gnawa x El Khat",
-     "venue": "DROM"
-    },
-    {
-     "date": "2026-08-01",
-     "event_id": "20260801-dance-floor-elida-almeida",
-     "title": "Lincoln Center Summer for the City — globalFEST",
-     "venue": "The Dance Floor (Lincoln Center)"
-    },
     {
      "date": "2026-12-31",
      "event_id": "20261231-bar-lunatico-saha-gnawa",
@@ -1012,12 +862,6 @@
   "shvili": {
    "appearances": [
     {
-     "date": "2026-09-05",
-     "event_id": "20260905-creekside-under-jeff-mills",
-     "title": "fabric: Jeff Mills, Ben UFO, Craig Richards, Helena Hauff, x3butterly, Shvili",
-     "venue": "Creekside — Under the K Bridge"
-    },
-    {
      "date": "2026-12-31",
      "event_id": "20261231-signal-signal-nye-weekender",
      "title": "Signal NYE Weekender: Roman Flügel, Shonky, Binh, Or:la, Stella Zekri, Clarisa Kimskii",
@@ -1031,48 +875,6 @@
   },
   "slavic-soul-party": {
    "appearances": [
-    {
-     "date": "2026-06-09",
-     "event_id": "20260609-barbes-slavic-soul-party",
-     "title": "Slavic Soul Party! (Tuesday residency)",
-     "venue": "Barbès"
-    },
-    {
-     "date": "2026-07-14",
-     "event_id": "20260714-barbes-slavic-soul-party-john",
-     "title": "Slavic Soul Party",
-     "venue": "Barbès"
-    },
-    {
-     "date": "2026-09-08",
-     "event_id": "20260908-barbes-slavic-soul-party",
-     "title": "Slavic Soul Party (weekly residency)",
-     "venue": "Barbès"
-    },
-    {
-     "date": "2026-12-01",
-     "event_id": "20261201-barbes-slavic-soul-party",
-     "title": "Slavic Soul Party!",
-     "venue": "Barbès"
-    },
-    {
-     "date": "2026-12-08",
-     "event_id": "20261208-barbes-slavic-soul-party",
-     "title": "Slavic Soul Party!",
-     "venue": "Barbès"
-    },
-    {
-     "date": "2026-12-15",
-     "event_id": "20261215-barbes-slavic-soul-party",
-     "title": "Slavic Soul Party!",
-     "venue": "Barbès"
-    },
-    {
-     "date": "2026-12-22",
-     "event_id": "20261222-barbes-slavic-soul-party",
-     "title": "Slavic Soul Party!",
-     "venue": "Barbès"
-    },
     {
      "date": "2026-12-29",
      "event_id": "20261229-barbes-slavic-soul-party",
